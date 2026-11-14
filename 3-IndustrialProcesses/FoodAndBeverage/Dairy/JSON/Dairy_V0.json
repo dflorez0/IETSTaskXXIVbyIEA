@@ -1842,7 +1842,7 @@
             "description": "Salt for the brine"
         },
         {
-            "var_name": "WATER_FOR_BRINING_flow",
+            "var_name": "BRINING_WATER_flow",
             "type": "LITERATURE",
             "full_name": "Water for brining",
             "user_grade": "MANDATORY",
@@ -1856,7 +1856,7 @@
             "description": "Water for the brine"
         },
         {
-            "var_name": "WATER_FOR_CLEANING_CIP_flow",
+            "var_name": "CIP_WATER_flow",
             "type": "LITERATURE",
             "full_name": "Water for cleaning (CIP)",
             "user_grade": "MANDATORY",
@@ -1898,7 +1898,7 @@
             "description": "Cheese after brining at about 13 °C"
         },
         {
-            "var_name": "DILUTED_WHEY_TO_EXTERNAL_USE_flow",
+            "var_name": "DILUTED_WHEY_flow",
             "type": "LITERATURE",
             "full_name": "Diluted whey (to external use)",
             "user_grade": "MANDATORY",
@@ -1912,7 +1912,7 @@
             "description": "Diluted whey from the evaporation, for external use such as animal feed"
         },
         {
-            "var_name": "CONCENTRATED_WHEY_TO_EXTERNAL_USE_flow",
+            "var_name": "WHEY_CONCENTRATE_flow",
             "type": "LITERATURE",
             "full_name": "Concentrated whey (to external use)",
             "user_grade": "MANDATORY",
@@ -1926,7 +1926,7 @@
             "description": "Whey separated in cheese making, for external use such as animal feed"
         },
         {
-            "var_name": "EVAPORATOR_CONDENSATE_WATER_flow",
+            "var_name": "EVAP_CONDENSATE_flow",
             "type": "LITERATURE",
             "full_name": "Evaporator condensate water",
             "user_grade": "MANDATORY",
@@ -1940,7 +1940,7 @@
             "description": "Water evaporated from the skimmed milk and condensed"
         },
         {
-            "var_name": "TREATED_WATER_DISCHARGE_flow",
+            "var_name": "TREATED_WATER_flow",
             "type": "LITERATURE",
             "full_name": "Treated water discharge",
             "user_grade": "MANDATORY",
@@ -1954,7 +1954,7 @@
             "description": "Water discharged by the wastewater treatment"
         },
         {
-            "var_name": "CIP_WATER_DISCHARGE_flow",
+            "var_name": "CIP_DISCHARGE_flow",
             "type": "LITERATURE",
             "full_name": "CIP water discharge",
             "user_grade": "MANDATORY",
@@ -1968,7 +1968,7 @@
             "description": "Spent cleaning water, cooled to 30 °C and discharged; about 70 % of the cleaning water is reused"
         },
         {
-            "var_name": "SLUDGE_FROM_WASTEWATER_TREATMENT_flow",
+            "var_name": "SLUDGE_flow",
             "type": "LITERATURE",
             "full_name": "Sludge from wastewater treatment",
             "user_grade": "MANDATORY",
@@ -2167,14 +2167,14 @@
                     "description": "Salt for the brine"
                 },
                 {
-                    "name": "WATER_FOR_BRINING",
+                    "name": "BRINING_WATER",
                     "full_name": "Water for brining",
                     "scope": "GLOBAL",
                     "type": "RAW MATERIAL",
                     "direction": "IN",
                     "flow": {
                         "value": 31.25,
-                        "formula": "=WATER_FOR_BRINING_flow",
+                        "formula": "=BRINING_WATER_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -2217,14 +2217,14 @@
                     "description": "Water for the brine"
                 },
                 {
-                    "name": "WATER_FOR_CLEANING_CIP",
+                    "name": "CIP_WATER",
                     "full_name": "Water for cleaning (CIP)",
                     "scope": "GLOBAL",
                     "type": "RAW MATERIAL",
                     "direction": "IN",
                     "flow": {
                         "value": 150,
-                        "formula": "=WATER_FOR_CLEANING_CIP_flow",
+                        "formula": "=CIP_WATER_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -2367,14 +2367,14 @@
                     "description": "Cheese after brining at about 13 °C"
                 },
                 {
-                    "name": "DILUTED_WHEY_TO_EXTERNAL_USE",
+                    "name": "DILUTED_WHEY",
                     "full_name": "Diluted whey",
                     "scope": "GLOBAL",
                     "type": "PRODUCT",
                     "direction": "OUT",
                     "flow": {
                         "value": 189.258,
-                        "formula": "=DILUTED_WHEY_TO_EXTERNAL_USE_flow",
+                        "formula": "=DILUTED_WHEY_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -2417,14 +2417,14 @@
                     "description": "Diluted whey from the evaporation, for external use such as animal feed"
                 },
                 {
-                    "name": "CONCENTRATED_WHEY_TO_EXTERNAL_USE",
+                    "name": "WHEY_CONCENTRATE",
                     "full_name": "Concentrated whey",
                     "scope": "GLOBAL",
                     "type": "PRODUCT",
                     "direction": "OUT",
                     "flow": {
                         "value": 109.368,
-                        "formula": "=CONCENTRATED_WHEY_TO_EXTERNAL_USE_flow",
+                        "formula": "=WHEY_CONCENTRATE_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -2467,14 +2467,14 @@
                     "description": "Whey separated in cheese making, for external use such as animal feed"
                 },
                 {
-                    "name": "EVAPORATOR_CONDENSATE_WATER",
+                    "name": "EVAP_CONDENSATE",
                     "full_name": "Evaporator condensate water",
                     "scope": "GLOBAL",
                     "type": "WASTE",
                     "direction": "OUT",
                     "flow": {
                         "value": 448.47,
-                        "formula": "=EVAPORATOR_CONDENSATE_WATER_flow",
+                        "formula": "=EVAP_CONDENSATE_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -2517,14 +2517,14 @@
                     "description": "Water evaporated from the skimmed milk and condensed"
                 },
                 {
-                    "name": "TREATED_WATER_DISCHARGE",
+                    "name": "TREATED_WATER",
                     "full_name": "Treated water discharge",
                     "scope": "GLOBAL",
                     "type": "WASTE",
                     "direction": "OUT",
                     "flow": {
                         "value": 155.654,
-                        "formula": "=TREATED_WATER_DISCHARGE_flow",
+                        "formula": "=TREATED_WATER_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -2567,14 +2567,14 @@
                     "description": "Water discharged by the wastewater treatment"
                 },
                 {
-                    "name": "CIP_WATER_DISCHARGE",
+                    "name": "CIP_DISCHARGE",
                     "full_name": "CIP water discharge",
                     "scope": "GLOBAL",
                     "type": "WASTE",
                     "direction": "OUT",
                     "flow": {
                         "value": 150,
-                        "formula": "=CIP_WATER_DISCHARGE_flow",
+                        "formula": "=CIP_DISCHARGE_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -2617,14 +2617,14 @@
                     "description": "Spent cleaning water, cooled to 30 °C and discharged; about 70 % of the cleaning water is reused"
                 },
                 {
-                    "name": "SLUDGE_FROM_WASTEWATER_TREATMENT",
+                    "name": "SLUDGE",
                     "full_name": "Wastewater sludge",
                     "scope": "GLOBAL",
                     "type": "WASTE",
                     "direction": "OUT",
                     "flow": {
                         "value": 4.75694,
-                        "formula": "=SLUDGE_FROM_WASTEWATER_TREATMENT_flow",
+                        "formula": "=SLUDGE_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {

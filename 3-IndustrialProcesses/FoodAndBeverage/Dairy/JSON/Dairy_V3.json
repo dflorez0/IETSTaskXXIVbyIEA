@@ -2348,7 +2348,7 @@
             "description": "Salt for the brine"
         },
         {
-            "var_name": "WATER_FOR_BRINING_flow",
+            "var_name": "BRINING_WATER_flow",
             "type": "LITERATURE",
             "full_name": "Water for brining",
             "user_grade": "MANDATORY",
@@ -2362,7 +2362,7 @@
             "description": "Water for the brine"
         },
         {
-            "var_name": "WATER_FOR_CLEANING_CIP_flow",
+            "var_name": "CIP_WATER_flow",
             "type": "LITERATURE",
             "full_name": "Water for cleaning (CIP)",
             "user_grade": "MANDATORY",
@@ -2418,7 +2418,7 @@
             "description": "Biogas with 55 vol % methane, for the cogeneration engine or the upgrading unit"
         },
         {
-            "var_name": "LIQUID_FERTILISER_DIGESTATE_LIQUOR_flow",
+            "var_name": "LIQUID_DIGESTATE_flow",
             "type": "LITERATURE",
             "full_name": "Liquid fertiliser (digestate liquor)",
             "user_grade": "MANDATORY",
@@ -2446,7 +2446,7 @@
             "description": "Digestate dried with steam"
         },
         {
-            "var_name": "DIGESTER_WASTEWATER_AND_DRYING_CONDENSAT_flow",
+            "var_name": "DIGESTER_WASTEWATER_flow",
             "type": "LITERATURE",
             "full_name": "Digester wastewater and drying condensate",
             "user_grade": "MANDATORY",
@@ -2460,7 +2460,7 @@
             "description": "Wastewater of the digester and condensate of the digestate drying"
         },
         {
-            "var_name": "EVAPORATOR_CONDENSATE_WATER_flow",
+            "var_name": "EVAP_CONDENSATE_flow",
             "type": "LITERATURE",
             "full_name": "Evaporator condensate water",
             "user_grade": "MANDATORY",
@@ -2474,7 +2474,7 @@
             "description": "Water evaporated from the skimmed milk and condensed"
         },
         {
-            "var_name": "TREATED_WATER_DISCHARGE_flow",
+            "var_name": "TREATED_WATER_flow",
             "type": "LITERATURE",
             "full_name": "Treated water discharge",
             "user_grade": "MANDATORY",
@@ -2488,7 +2488,7 @@
             "description": "Water discharged by the wastewater treatment"
         },
         {
-            "var_name": "CIP_WATER_DISCHARGE_flow",
+            "var_name": "CIP_DISCHARGE_flow",
             "type": "LITERATURE",
             "full_name": "CIP water discharge",
             "user_grade": "MANDATORY",
@@ -2757,14 +2757,14 @@
                     "description": "Salt for the brine"
                 },
                 {
-                    "name": "WATER_FOR_BRINING",
+                    "name": "BRINING_WATER",
                     "full_name": "Water for brining",
                     "scope": "GLOBAL",
                     "type": "RAW MATERIAL",
                     "direction": "IN",
                     "flow": {
                         "value": 31.25,
-                        "formula": "=WATER_FOR_BRINING_flow",
+                        "formula": "=BRINING_WATER_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -2807,14 +2807,14 @@
                     "description": "Water for the brine"
                 },
                 {
-                    "name": "WATER_FOR_CLEANING_CIP",
+                    "name": "CIP_WATER",
                     "full_name": "Water for cleaning (CIP)",
                     "scope": "GLOBAL",
                     "type": "RAW MATERIAL",
                     "direction": "IN",
                     "flow": {
                         "value": 150,
-                        "formula": "=WATER_FOR_CLEANING_CIP_flow",
+                        "formula": "=CIP_WATER_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -3007,14 +3007,14 @@
                     "description": "Biogas with 55 vol % methane, for the cogeneration engine or the upgrading unit"
                 },
                 {
-                    "name": "LIQUID_FERTILISER_DIGESTATE_LIQUOR",
+                    "name": "LIQUID_DIGESTATE",
                     "full_name": "Liquid fertiliser",
                     "scope": "GLOBAL",
                     "type": "PRODUCT",
                     "direction": "OUT",
                     "flow": {
                         "value": 63.9375,
-                        "formula": "=LIQUID_FERTILISER_DIGESTATE_LIQUOR_flow",
+                        "formula": "=LIQUID_DIGESTATE_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -3107,14 +3107,14 @@
                     "description": "Digestate dried with steam"
                 },
                 {
-                    "name": "DIGESTER_WASTEWATER_AND_DRYING_CONDENSAT",
+                    "name": "DIGESTER_WASTEWATER",
                     "full_name": "Digester wastewater",
                     "scope": "GLOBAL",
                     "type": "WASTE",
                     "direction": "OUT",
                     "flow": {
                         "value": 161.807,
-                        "formula": "=DIGESTER_WASTEWATER_AND_DRYING_CONDENSAT_flow",
+                        "formula": "=DIGESTER_WASTEWATER_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -3157,14 +3157,14 @@
                     "description": "Wastewater of the digester and condensate of the digestate drying"
                 },
                 {
-                    "name": "EVAPORATOR_CONDENSATE_WATER",
+                    "name": "EVAP_CONDENSATE",
                     "full_name": "Evaporator condensate water",
                     "scope": "GLOBAL",
                     "type": "WASTE",
                     "direction": "OUT",
                     "flow": {
                         "value": 448.47,
-                        "formula": "=EVAPORATOR_CONDENSATE_WATER_flow",
+                        "formula": "=EVAP_CONDENSATE_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -3207,14 +3207,14 @@
                     "description": "Water evaporated from the skimmed milk and condensed"
                 },
                 {
-                    "name": "TREATED_WATER_DISCHARGE",
+                    "name": "TREATED_WATER",
                     "full_name": "Treated water discharge",
                     "scope": "GLOBAL",
                     "type": "WASTE",
                     "direction": "OUT",
                     "flow": {
                         "value": 155.654,
-                        "formula": "=TREATED_WATER_DISCHARGE_flow",
+                        "formula": "=TREATED_WATER_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
@@ -3257,14 +3257,14 @@
                     "description": "Water discharged by the wastewater treatment"
                 },
                 {
-                    "name": "CIP_WATER_DISCHARGE",
+                    "name": "CIP_DISCHARGE",
                     "full_name": "CIP water discharge",
                     "scope": "GLOBAL",
                     "type": "WASTE",
                     "direction": "OUT",
                     "flow": {
                         "value": 150,
-                        "formula": "=CIP_WATER_DISCHARGE_flow",
+                        "formula": "=CIP_DISCHARGE_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
