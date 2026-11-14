@@ -2446,7 +2446,7 @@
             "description": "Digestate dried with steam"
         },
         {
-            "var_name": "DIGESTER_WASTEWATER_flow",
+            "var_name": "DIGESTER_WATER_flow",
             "type": "LITERATURE",
             "full_name": "Digester wastewater and drying condensate",
             "user_grade": "MANDATORY",
@@ -3107,14 +3107,14 @@
                     "description": "Digestate dried with steam"
                 },
                 {
-                    "name": "DIGESTER_WASTEWATER",
+                    "name": "DIGESTER_WATER",
                     "full_name": "Digester wastewater",
                     "scope": "GLOBAL",
                     "type": "WASTE",
                     "direction": "OUT",
                     "flow": {
                         "value": 161.807,
-                        "formula": "=DIGESTER_WASTEWATER_flow",
+                        "formula": "=DIGESTER_WATER_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {

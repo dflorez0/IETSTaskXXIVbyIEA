@@ -2429,7 +2429,7 @@
             "description": "Caustic soda for the soda bath of the bottle washer"
         },
         {
-            "var_name": "BOTTLE_WASH_WATER_flow",
+            "var_name": "WASH_WATER_flow",
             "type": "LITERATURE",
             "full_name": "Water for bottle washing (soda bath, pre-rinse, final rinse)",
             "user_grade": "MANDATORY",
@@ -3026,14 +3026,14 @@
                     "description": "Caustic soda for the soda bath of the bottle washer. Composition: taken as pure NaOH."
                 },
                 {
-                    "name": "BOTTLE_WASH_WATER",
+                    "name": "WASH_WATER",
                     "full_name": "Water for bottle washing",
                     "scope": "GLOBAL",
                     "type": "RAW MATERIAL",
                     "direction": "IN",
                     "flow": {
                         "value": 438.14,
-                        "formula": "=BOTTLE_WASH_WATER_flow",
+                        "formula": "=WASH_WATER_flow",
                         "unit": "kg/h"
                     },
                     "temperature": {
