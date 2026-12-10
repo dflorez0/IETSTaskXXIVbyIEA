@@ -8,11 +8,11 @@
   browsed together.
 -->
 
-Task XXIV is presented at conferences, workshops and in continuing education. This page gathers, year by year, its keynote lectures, workshops, sessions and journal articles. Recordings are on the [Task XXIV playlist on YouTube](https://www.youtube.com/playlist?list=PLpiTZx5_rPlCT_1Pb3Zh1TYdmAYYGTFZP), and news on the [LinkedIn group](https://www.linkedin.com/groups/16699007/). Click a picture to enlarge it.
+Task XXIV is presented at conferences, workshops and in continuing education. This page gathers, year by year, its keynote lectures, workshops, sessions, journal articles and student projects. Recordings are on the [Task XXIV playlist on YouTube](https://www.youtube.com/playlist?list=PLpiTZx5_rPlCT_1Pb3Zh1TYdmAYYGTFZP), and news on the [LinkedIn group](https://www.linkedin.com/groups/16699007/). Click a picture to enlarge it.
 
 ## 2026 {.unnumbered}
 
-In 2026, the Task (co-)organized four events, and its participants presented 22 contributions at conferences and workshops and published five journal articles.
+In 2026, the Task (co-)organized four events, and its participants presented 22 contributions at conferences and workshops and published five journal articles, and eleven student projects were (co-)supervised.
 
 ### Energy Transition Fund Conference, 26 November {.unnumbered}
 
@@ -114,6 +114,22 @@ Articles of Task participants whose models contribute to the database:
 4. Mitraki R., Salman M., Flórez-Orrego D., Maréchal F., Léonard G. (2026). Optimization of energy transition pathways in the lime industry. A superstructure approach. *Journal of Cleaner Production*, 575, 149173.
 5. Mitraki R., Limpach J., Salman M., Flórez-Orrego D., Maréchal F., Léonard G. (2026). Evaluation of energy transition pathways for the instant coffee industry. *Energy Demand – European Journal for Studies in Energy Demand, Efficiency and Resource Use*, 1(2), 1–18. <https://doi.org/10.66506/ed.52>
 
+### Student projects {.unnumbered #student-projects-2026}
+
+Projects (co-)supervised at EPFL within the scope of the Task, most of them with industrial partners, contributing to the database and to the industrial validation of the models:
+
+* *Multi-period MILP analysis of low-emission fertilizer plants.* Lorenzo Solazzo, semester project (S4S and IETS projects), June 2026.
+* *Decision support database for the industrial decarbonization: towards a data-driven predictive approach.* Baptiste Mabboux, semester project, June 2026.
+* *Webapp for a process model database platform.* Quentin Poindextre, semester project, June 2026.
+* *Heat integration and scheduling in sanitary ware ceramic production.* Michel Youssef, semester project with Lecico S.A., June 2026.
+* *Techno-economic optimization of power generation and storage in a chemical site.* Loic Pachoud, master project with CIMO SA, March 2026.
+* *Interface-stream pinch analysis for transient batch heating process of aluminium ingots in a pusher furnace.* Teodor Lazarevski, master project with Novelis, August 2026.
+* *A neural network modelling approach for the multi-time energy systems and industrial processes integration.* Mateo Plaza Reino, semester project with RWTH Aachen, January 2027.
+* *Economic viability of pressurized solid oxide electrolysis process: a comparative analysis across industrial hydrogen applications.* Lorenzo Solazzo, semester project, January 2027.
+* *Analysis of alternative routes for acetic acid production.* Meline Chihaoui, semester project with the École Nationale Supérieure des Ingénieurs en Arts Chimiques et Technologiques (France), January 2027.
+* *CFD simulation of a 65 t melting furnace comparing the regenerative air burner with an oxyfuel burner.* Maxime Bugnion, master project with Novelis, March 2027.
+* *Improvement of the waste heat recovery system of a hydrothermal gasification plant.* Michel Youssef, master project with TreaTech, March 2027.
+
 ## 2025 {.unnumbered}
 
 ### IBBCE 2025, Lisbon, 2–5 December {.unnumbered}
@@ -202,3 +218,11 @@ At a workshop of Task XV on industrial waste heat utilization, Dorsan Lepour (EP
 6. Dardor D., Flórez-Orrego D., Germanier R., Margni M., Maréchal F. (2026). Modelling the impact of future uncertainty in energy prices on aluminium decarbonization pathways. *Energy Conversion and Management*, 348, 120579. <https://doi.org/10.1016/j.enconman.2025.120579>
 7. Dardor D., Flórez-Orrego D., Ribeiro Domingos M., Germanier R., Margni M., Maréchal F. (2025). Towards carbon-negative primary aluminium production: integrating biomass resources and renewable electricity. *Journal of Cleaner Production*, 534, 146994. <https://doi.org/10.1016/j.jclepro.2025.146994>
 8. Cortvriendt L., Flórez-Orrego D., Maréchal F., Bongartz D. (2025). Data-driven systematic methodology for predicting optimal heat pump integration based on temperature levels and refrigerants. *Energy Conversion and Management*, 326, 119495. <https://doi.org/10.1016/j.enconman.2025.119495>
+
+### Student projects {.unnumbered #student-projects-2025}
+
+Projects at EPFL supervised by Daniel Flórez-Orrego and Oktay Boztas:
+
+* *Enabling a shared database of ex-ante models of industrial processes, decarbonization technologies and energy systems featuring sustainability metrics.* Celia Khalil, semester project, January 2026.
+* *Data and ex-ante models sharing to enable knowledge transfer of industrial decarbonization technologies.* Hermione Wiart, semester project, January 2026.
+* *Enabling a database of open-source blueprint models for process integration: definitions and procedures.* Cecilia Mannik, master thesis, June 2025.

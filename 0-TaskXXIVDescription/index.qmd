@@ -7,5 +7,5 @@ IETS Task XXIV **Process Integration for Industry Decarbonization** (2025–2027
 * [how to use this database](../02-HowToUseThisDatabase.qmd), and how to submit and publish a model;
 * the [annual interim Task reports to SFOE](../03-AnnualInterimReport.qmd): the reports of 2025 and 2026, with their bibliographic information;
 * the [intra-task presentations](../04-IntraTaskPresentations.qmd): the slides of the meetings of the Task participants;
-* [dissemination and events](../05-DisseminationAndEvents.qmd): keynote lectures, workshops, sessions and journal articles, with pictures;
+* [dissemination and events](../05-DisseminationAndEvents.qmd): keynote lectures, workshops, sessions, journal articles and student projects, with pictures;
 * the [contact for model submissions](../06-ContactModelSubmissions.qmd).
