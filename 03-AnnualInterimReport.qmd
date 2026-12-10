@@ -1,11 +1,79 @@
 # Annual Interim Task Report to SFOE {.unnumbered}
 
-The coordination of Task XXIV is funded by the Swiss Federal Office of Energy (SFOE), to which the Task managers report every year. The interim report of 31 December 2025 documents the first year of the Task.
+The coordination of Task XXIV is funded by the Swiss Federal Office of Energy (SFOE), to which the Task managers report every year. The interim report of 31 December 2026 documents the first two years of the Task; the [report of 31 December 2025](#report-2025) documents its first year.
+
+## Interim report of 31 December 2026 {.unnumbered #report-2026}
+
+```{=html}
+<div class="report-card">
+  <a class="report-cover" href="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf" target="_blank" rel="noopener" title="Open the report (PDF)">
+    <img src="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026-cover.jpg" alt="Cover of the interim report of 31 December 2026" width="420" height="594">
+  </a>
+  <div class="report-info">
+    <p class="report-kicker">Interim report · 31 December 2026</p>
+    <p class="report-title">IETS TCP Task XXIV by IEA</p>
+    <p class="report-subtitle">Coordination of the Task “Process Integration for Industry Decarbonization” of the Technology Collaboration Programme (TCP) on Industrial Energy-Related Technologies and Systems (IETS)</p>
+    <p class="report-authors">Daniel Flórez-Orrego, Oktay Boztas, Meire Ribeiro Domingos, Pullah Bhatnagar, Vibhu Baibhav, François Maréchal · EPFL</p>
+    <p class="report-actions">
+      <a class="btn btn-primary" href="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Open the report</a>
+      <a class="btn btn-outline-secondary" href="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf" download="IETS-TaskXXIV-Interim-Report-2026.pdf"><i class="bi bi-download" aria-hidden="true"></i> Download (PDF, 13.7 MB)</a>
+    </p>
+  </div>
+</div>
+```
+
+### Bibliographic information {.unnumbered #bibliographic-information-2026}
+
+| | |
+|:------|:------------------|
+| **Title** | IETS TCP Task XXIV by IEA: Coordination of the Task "Process Integration for Industry Decarbonization" of the Technology Collaboration Programme (TCP) on Industrial Energy-Related Technologies and Systems (IETS) |
+| **Type** | Interim report from 31 December 2026 |
+| **Authors** | Daniel Flórez-Orrego (Task co-manager), Oktay Boztas, Meire Ribeiro Domingos, Pullah Bhatnagar, Vibhu Baibhav and François Maréchal (Task co-manager), EPFL |
+| **Publisher** | Swiss Federal Office of Energy SFOE, Energy Research and Cleantech, CH-3003 Berne |
+| **Subsidy recipient** | École Polytechnique Fédérale de Lausanne (EPFL), Sion |
+| **SFOE project coordinator** | Elena-Lavinia Niederhaeuser |
+| **SFOE contract number** | SI/502966-01 |
+| **Scope** | Task XXIV "Process integration for industry decarbonization", Subtask 1 "Enabling a shared database of ex-ante models of industrial processes, decarbonization technologies and energy systems featuring sustainability metrics" |
+| **Language** | English, with summaries in German and French |
+| **Length** | 129 pages |
+
+: {.striped}
+
+**Suggested citation.** Flórez-Orrego D., Boztas O., Ribeiro Domingos M., Bhatnagar P., Baibhav V., Maréchal F. (2026). *IETS TCP Task XXIV by IEA: Coordination of the Task "Process Integration for Industry Decarbonization" of the Technology Collaboration Programme (TCP) on Industrial Energy-Related Technologies and Systems (IETS).* Interim report, 31 December 2026. Swiss Federal Office of Energy SFOE, Berne. SFOE contract SI/502966-01.
+
+### Summary {.unnumbered #summary-2026}
+
+In its second year, the Task moved from defining the rules for sharing models to implementing them. On 13 February 2026, the participants endorsed the five-phase protocol for sharing ex-ante models: submission, configuration, validation, consolidation and maintenance. The Swiss team deployed the Task website and the database of ex-ante models, and the Task conceptualized a Journal of Process Engineering Models with PSE Press, in which the model files receive a DOI in the LAPSE repository. Belgium joined the Task through Ghent University, and the Norwegian participation was reinforced through SINTEF and NTNU; 63 researchers from 28 institutions follow the activities of the Task. The Second in-person Annual meeting, held on 30 October 2026 in Seville with IBBCE 2026, identified the models to be documented in 2027. The Task (co-)organized four events, and its participants presented 22 contributions at conferences and workshops and published five journal articles. Deliverable D2 was largely achieved, while D3 (database population) and D5 (hosting, confidentiality and maintenance) progressed. In 2027, the Task will scale up the population of the database, set up peer-review sub-teams and settle the DOI and maintenance strategy with PSE Press.
+
+### Contents {.unnumbered #contents-2026}
+
+Each entry opens the report at its first page.
+
+* [Summary](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=4){target="_blank"}, with its [German](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=5){target="_blank"} and [French](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=6){target="_blank"} versions
+* [1. Introduction](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=19){target="_blank"}: context, structure and objectives of the Task
+* [2. Approach, method, results and discussion](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=23){target="_blank"}: the [key results of 2025 and 2026](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=25){target="_blank"}, the [status of the deliverables](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=28){target="_blank"}, the [meetings and participants' survey](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=30){target="_blank"}, and the [implementation of the model-sharing framework in 2026](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=34){target="_blank"}
+* [3. Conclusions and outlook](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=41){target="_blank"}
+* [4. National and international cooperation](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=43){target="_blank"}: participants and observers, inter-task and inter-TCP collaboration, industrial case studies and national projects
+* [5. Publications and other communications](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=50){target="_blank"}: dissemination in 2025 and [in 2026](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=52){target="_blank"}, knowledge transfer and student projects
+* [6. References](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=62){target="_blank"}
+* Appendices: [A. Review of ontologies and interoperability standards](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=66){target="_blank"}; [B. Ex-ante model template: formulation, structure and planned extensions](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=69){target="_blank"}; [C. Coordination meetings and participants' survey details](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=79){target="_blank"}; [D. Coordination activities and database development in 2026](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=93){target="_blank"}; [E. Industrial case studies and national projects in 2026](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=113){target="_blank"}; [F. Dissemination details](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#page=117){target="_blank"}
+
+### The report {.unnumbered #the-report-2026}
+
+```{=html}
+<div class="report-viewer">
+  <iframe src="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf#view=FitH" loading="lazy" title="Interim report of 31 December 2026 (PDF)"></iframe>
+</div>
+<p class="report-viewer-phone">On a phone, the report opens in the PDF viewer of the device:
+  <a class="btn btn-primary btn-sm" href="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2026.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Open the report</a></p>
+```
+
+## Interim report of 31 December 2025 {.unnumbered #report-2025}
 
 ```{=html}
 <div class="report-card">
   <a class="report-cover" href="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025.pdf" target="_blank" rel="noopener" title="Open the report (PDF)">
-    <img src="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025-cover.jpg" alt="Cover of the interim report" width="420" height="594">
+    <img src="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025-cover.jpg" alt="Cover of the interim report of 31 December 2025" width="420" height="594">
   </a>
   <div class="report-info">
     <p class="report-kicker">Interim report · 31 December 2025</p>
@@ -20,7 +88,7 @@ The coordination of Task XXIV is funded by the Swiss Federal Office of Energy (S
 </div>
 ```
 
-## Bibliographic information {.unnumbered}
+### Bibliographic information {.unnumbered #bibliographic-information-2025}
 
 | | |
 |:------|:------------------|
@@ -39,11 +107,11 @@ The coordination of Task XXIV is funded by the Swiss Federal Office of Energy (S
 
 **Suggested citation.** Flórez-Orrego D., Boztas O., Ribeiro Domingos M., Bhatnagar P., Maréchal F. (2025). *IETS TCP Task XXIV by IEA: Coordination of the Task "Process Integration for Industry Decarbonization" of the Technology Collaboration Programme (TCP) on Industrial Energy-Related Technologies and Systems (IETS).* Interim report, 31 December 2025. Swiss Federal Office of Energy SFOE, Berne. SFOE contract SI/502966-01.
 
-## Summary {.unnumbered}
+### Summary {.unnumbered #summary-2025}
 
 In its first year, the coordination of Task XXIV engaged representatives of ten participating countries and three observer countries through plenary and bilateral meetings, a participants' survey and a first in-person meeting in Lisbon. It delivered deliverable D1: a simplified, software-agnostic template of ex-ante models, organized as a class-attribute tree, that accommodates black-, grey- and white-box models, together with the procedures for sharing them. The survey identified confidential industrial data as the main barrier to sharing models and shaped the seven-tier disclosure framework: layers 0 to 2 are public, layers 3 and 4 are shared case by case, and layers 5 and 6 require bilateral agreements. The report also reviews existing ontologies and interoperability standards, and documents the dissemination of the Task at ESCAPE, EUBCE and IBBCE 2025. The second year focuses on the documentation tool (D2) and on populating the database (D3).
 
-## Contents {.unnumbered}
+### Contents {.unnumbered #contents-2025}
 
 Each entry opens the report at its first page.
 
@@ -56,13 +124,11 @@ Each entry opens the report at its first page.
 * [6. References](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025.pdf#page=47){target="_blank"}
 * Appendices: [A. Review of ontologies and interoperability standards](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025.pdf#page=51){target="_blank"}; [B. Ex-ante model template: formulation, structure and planned extensions](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025.pdf#page=54){target="_blank"}; [C. Coordination meetings and participants' survey](0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025.pdf#page=63){target="_blank"}
 
-## The report {.unnumbered}
+### The report {.unnumbered #the-report-2025}
 
 ```{=html}
 <div class="report-viewer">
-  <object data="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025.pdf#view=FitH" type="application/pdf" aria-label="Interim report of 31 December 2025 (PDF)">
-    <p>This browser cannot show the report here: <a href="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025.pdf">open it as a PDF</a>.</p>
-  </object>
+  <iframe src="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025.pdf#view=FitH" loading="lazy" title="Interim report of 31 December 2025 (PDF)"></iframe>
 </div>
 <p class="report-viewer-phone">On a phone, the report opens in the PDF viewer of the device:
   <a class="btn btn-primary btn-sm" href="0-TaskXXIVDescription/IETS-TaskXXIV-Interim-Report-2025.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Open the report</a></p>

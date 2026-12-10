@@ -403,9 +403,10 @@ blockquote > p:last-child  { text-align: right; }
   .report-card .report-cover { max-width: 160px; }
 }
 
-/* The report itself, in the browser's PDF viewer. Phone browsers do not show
-   a PDF inside a page, so there the viewer gives way to a button. */
-.report-viewer object {
+/* The report itself, in the browser's PDF viewer, loaded only when scrolled
+   near. Phone browsers do not show a PDF inside a page, so there the viewer
+   gives way to a button. */
+.report-viewer iframe {
   display: block;
   width: 100%;
   height: min(88vh, 1150px);
