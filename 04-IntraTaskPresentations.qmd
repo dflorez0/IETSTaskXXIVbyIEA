@@ -13,7 +13,23 @@ The slides presented by the Task managers at the meetings of the Task participan
 
 ### Second in-person Annual meeting, Seville, 30 October 2026 {.unnumbered #seville-2026}
 
-Held at the Higher Technical School of Engineering of the University of Seville during the 2nd International Conference on Bioenergy & Bioeconomy (IBBCE 2026), in person and online: the documentation status of the participants' models (paradigm, software, connectors, validation, anonymization, disclosure level, license and KPIs), feedback on the Task website and database, the publication of the documented models in open-access journals or archives issuing DOIs, and the contributions to the annual reports. The [recording](https://youtu.be/pVi_vebMRVI) is on YouTube.
+```{=html}
+<div class="slides-card">
+  <a class="slides-thumb" href="0-TaskXXIVDescription/presentations/2026-10-30-second-annual-meeting-seville.pdf" target="_blank" rel="noopener" title="Open the slides (PDF)">
+    <img src="0-TaskXXIVDescription/presentations/2026-10-30-second-annual-meeting-seville.jpg" alt="First slide of the presentation of 30 October 2026" width="480" height="270" loading="lazy">
+  </a>
+  <div class="slides-info">
+    <p class="slides-title">Database, journal and participants' models</p>
+    <p>Held at the Higher Technical School of Engineering of the University of Seville during the 2nd International Conference on Bioenergy &amp; Bioeconomy (IBBCE 2026), in person and online: the recap of 2026, the database infrastructure, the publication of the documented models with a DOI through PSE Press and LAPSE (presented by Thomas A. Adams II, NTNU), the annual reports, and the models of the participants from EPFL, Chalmers University of Technology and the University of Liège, with their documentation status, validation, disclosure level, KPIs and next models.</p>
+    <p class="slides-actions">
+      <a class="btn btn-primary btn-sm" href="0-TaskXXIVDescription/presentations/2026-10-30-second-annual-meeting-seville.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Open the slides</a>
+      <a class="btn btn-outline-secondary btn-sm" href="0-TaskXXIVDescription/presentations/2026-10-30-second-annual-meeting-seville.pdf" download><i class="bi bi-download" aria-hidden="true"></i> Download (PDF, 66 slides, 7.8 MB)</a>
+      <a class="btn btn-outline-secondary btn-sm" href="https://youtu.be/pVi_vebMRVI" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> Recording</a>
+    </p>
+  </div>
+  <details class="slides-viewer" data-pdf="0-TaskXXIVDescription/presentations/2026-10-30-second-annual-meeting-seville.pdf"><summary>Show the slides on this page</summary></details>
+</div>
+```
 
 ![Participants in the Second in-person Annual meeting, Seville, 30 October 2026.](0-TaskXXIVDescription/dissemination/2026/2026-10-30-second-annual-meeting.jpg){.lightbox width=60%}
 
