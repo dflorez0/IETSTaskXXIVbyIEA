@@ -8,7 +8,7 @@
 | **Approval** | IETS Executive Committee, 20 November 2024 |
 | **Task managers** | Daniel Flórez-Orrego and François Maréchal, École Polytechnique Fédérale de Lausanne (EPFL) |
 | **EPFL team** | Oktay Boztas, Meire Ellen Ribeiro Domingos, Pullah Bhatnagar, Dareen Dardor, Vibhu Baibhav |
-| **Participants** | Researchers from ten participating countries and three observer countries, listed [below](#task-participants) |
+| **Participants** | Eleven participating countries, with observers and other interested partners: 63 researchers from 28 institutions, listed [below](#task-participants) |
 | **Coordination funded by** | Swiss Federal Office of Energy (SFOE), contract SI/502966-01 |
 | **SFOE project coordinator** | Elena-Lavinia Niederhaeuser |
 | **Task page** | <https://iea-industry.org/tasks/process-integration-for-industry-decarbonization/> |
@@ -72,45 +72,56 @@ This database is the documentation side of that effort: each ex-ante model contr
 
 ## Deliverables {.unnumbered}
 
-| ID | Expected outcome | Due |
-|:--|:--|:--|
-| D1 | Ontologies and procedures for sharing ex-ante models | Q4 2025 |
-| D2 | Documentation formats and web application for managing the file storage system | Q4 2026 |
-| D3 | Open-source repository of documented ex-ante models with supplementary data | Q1–Q2 2027 |
-| D4 | Annual and final reports to SFOE and the IETS Secretariat | Recurring |
-| D5 | Findings on hosting and maintaining an open database, including confidentiality and intellectual property | Q4 2025, Q4 2026, Q4 2027 |
-| D6 | Experiences using other participants' models in one's own process integration frameworks, and roadmap discussions | Q2–Q3 2027 |
-| D7 | Dissemination to SFOE, IETS workshops, EFCE and ECOS events, and continuing education | Recurring |
+| ID | Expected outcome | Due | Status, end of 2026 |
+|:--|:--|:--|:--|
+| D1 | Ontologies and procedures for sharing ex-ante models | Q4 2025 | Completed |
+| D2 | Documentation formats and web application for managing the file storage system | Q4 2026 | Advanced (90 %) |
+| D3 | Open-source repository of documented ex-ante models with supplementary data | Q1–Q2 2027 | In progress (50 %) |
+| D4 | Annual and final reports to SFOE and the IETS Secretariat | Recurring | On schedule (67 %) |
+| D5 | Findings on hosting and maintaining an open database, including confidentiality and intellectual property | Q4 2025, Q4 2026, Q4 2027 | On schedule (67 %) |
+| D6 | Experiences using other participants' models in one's own process integration frameworks, and roadmap discussions | Q2–Q3 2027 | In progress (35 %) |
+| D7 | Dissemination to SFOE, IETS workshops, EFCE and ECOS events, and continuing education | Recurring | On schedule (67 %) |
 
-: Deliverables of Task XXIV {.striped}
+: Deliverables of Task XXIV, with their status in the [interim report of 31 December 2026](03-AnnualInterimReport.qmd) {.striped}
+
+In 2026, the participants endorsed the five-phase protocol for sharing models (13 February), the Task website and the database of ex-ante models went online, and a journal of process engineering models was conceptualized with PSE Press to give the peer-reviewed models a DOI.
 
 ## PinchSmall {.unnumbered}
 
-PinchSmall is a mandate of the Swiss Federal Office of Energy (SFOE), coordinated at SFOE by Frédéric Maurer, to develop the reference pinch analysis tool of the Swiss Confederation. PinchSmall will be able to fetch models from this database, and thus offer an alternative way of performing process integration (PI) analyses with them. It also embeds a Pinch Bot, an AI assistant that draws on the structured information and the ontology of the ex-ante model template of Task XXIV to support engineers in preliminary feasibility assessments, policymakers with science-based recommendations, and continuing education. Its documentation is available at <https://pinchsmall.epfl.ch/docs/>.
+PinchSmall is a mandate of the Swiss Federal Office of Energy (SFOE), coordinated at SFOE by Frédéric Maurer, to develop the reference pinch analysis tool of the Swiss Confederation. PinchSmall will be able to fetch models from this database, and thus offer an alternative way of performing process integration (PI) analyses with them. It also embeds a Pinch Bot, an AI assistant that draws on the structured information and the ontology of the ex-ante model template of Task XXIV to support engineers in preliminary feasibility assessments, policymakers with science-based recommendations, and continuing education. It was demonstrated to SFOE and partners at its pre-launch in November 2026. Its documentation is available at <https://pinchsmall.epfl.ch/docs/>.
+
+## Collaborations and industrial case studies {.unnumbered}
+
+* **Within IETS**, Task XXIV collaborates with Task XI "Industry-based biorefineries" since EUBCE 2025, contributed to the workshop of Task XV on industrial waste heat utilization, and took part in the joint IETS–ETSAP workshop of April 2025 (see [dissemination and events](05-DisseminationAndEvents.qmd)).
+* **With the Energy Storage TCP**, a collaboration with its Task 44 on the integration of thermal energy storage and power-to-heat into industrial decarbonization was proposed by the German Aerospace Center (DLR) in May 2026 and well received by the 42nd IETS Executive Committee meeting. Workshops are planned to scope a joint Task, or two parallel Tasks or Subtasks, starting in 2027.
+* **Industrial case studies** concluded in 2026 provide industrial validation for the documented models: the Net Zero Lab Valais in Sierre (aluminium remelting at Novelis, with HES-SO Valais-Wallis and OIKEN) and the Net Zero Lab Monthey (industrial symbiosis of the Chablais chemical and waste-to-energy cluster, with CIMO, Syngenta, SATOM, Monthey Energies and the City of Monthey), which led to the NetZero Valais initiative; and, in Belgium, the TRILATE project (Universities of Liège and Ghent, KU Leuven, VITO, Fluxys and Elia), whose models of lime, cement, glass, coffee and sugar production are being prepared for the database.
 
 ## Task participants {.unnumbered}
 
-At the end of 2025, Task XXIV gathered researchers from ten participating countries — Canada, Denmark, France, Germany, Italy, the Netherlands, Norway, Portugal, Sweden and Switzerland, which manages the Task — and three observer countries: Belgium, Chile and Colombia. The tables below list them by country and institution, as in the [interim report to SFOE](03-AnnualInterimReport.qmd).
+At the end of 2026, Task XXIV gathered researchers from eleven participating countries — Belgium, which joined in 2026 through Ghent University, Canada, Denmark, France, Germany, Italy, the Netherlands, Norway, Portugal, Sweden and Switzerland, which manages the Task. The University of Liège (Belgium) is an observer in 2026, Chile and Colombia were observers in 2025, and Austria remains an interested partner. Altogether, 63 researchers from 28 institutions follow the activities of the Task. The tables below list them by country and institution, as in the [interim report of 31 December 2026](03-AnnualInterimReport.qmd).
 
 ### Participants {.unnumbered}
 
 | Country | Institution | Members |
 |:------|:-----------|:-------------|
+| Belgium | Ghent University | Greet Van Eetvelde, Nienke Dhondt, Thijs Duvillard, Louis DeBackere, Lieven Demolder, Lieven Vandevelde |
 | Canada | Natural Resources Canada (NRCan) | Serge Bedard, Marzouk Benali, Lijun Wu |
 | Canada | Polytechnique Montréal | Paul Stuart |
 | Canada | Université du Québec à Montréal | Sara Russo Garrido |
 | Denmark | Danish Technological Institute | Sanduni Pathiraja |
-| Denmark | Technical University of Denmark (DTU) | Nasrim Kermani, Roger Padullés I Solé |
+| Denmark | Technical University of Denmark (DTU) | Nasrin Kermani, Roger Padullés I Solé |
 | Denmark | University of Southern Denmark | Zheng Grace Ma |
 | France | Mines Paris – PSL | Assaad Zoughaib |
 | Germany | University of Paderborn | Robin Maximilian Kreipe, Henning Meschede, Florian Schlosser, Lukas Knorr |
 | Italy | Politecnico di Milano | Emanuele Moioli, Mattia Vallerio, Flavio Manenti |
 | Netherlands | Delft University of Technology (TU Delft) | Andrea Ramirez, Mar Perez-Fortes |
+| Norway | SINTEF | Elisa Magnanelli |
+| Norway | Norwegian University of Science and Technology (NTNU) | Thomas Adams II |
 | Portugal | Instituto Superior Técnico | Maria Cristina Fernandes, Daniel Sousa, Pedro Mendes, Matilde Viegas, Henrique Matos, Carmen Bacariza, Pedro Nunes |
 | Portugal | ISEC Lisboa | Jorge Costa, Isabel Cabrita |
 | Portugal | Universidade do Porto | Fernando Gomes Martins |
 | Sweden | Chalmers University of Technology | Judit Fortet Casabella, Simon Harvey |
-| Switzerland | École Polytechnique Fédérale de Lausanne (EPFL) | Daniel Flórez-Orrego and François Maréchal (Task managers), Oktay Boztas, Meire Ellen Ribeiro Domingos, Pullah Bhatnagar, Dareen Dardor, Vibhu Baibhav, Michel Vinckenbosch |
+| Switzerland | École Polytechnique Fédérale de Lausanne (EPFL) | Daniel Flórez-Orrego and François Maréchal (Task managers), Oktay Boztas, Meire Ellen Ribeiro Domingos, Pullah Bhatnagar, Vibhu Baibhav, Michel Vinckenbosch |
 | Switzerland | HES-SO Valais | Manuele Margni |
 
 : {.striped}
@@ -119,11 +130,9 @@ At the end of 2025, Task XXIV gathered researchers from ten participating countr
 
 | Country | Institution | Members |
 |:------|:-----------|:-------------|
-| Belgium | University of Liège | Rafailia Mitraki, Muhammad Salman, Grégoire Léonard |
-| Belgium | VITO (Flemish Institute for Technological Research) | Joris Valee |
-| Belgium | Ghent University | Lieven Vandevelde, Greet Van Eetvelde, Thijs Duvillard, Louis DeBackere |
-| Chile | Fraunhofer Chile | Diego Naranjo, Francisco Fuentes |
-| Colombia | Universidad Industrial de Santander | Pablo Silva Ortiz |
+| Belgium | University of Liège (observer in 2026) | Rafailia Mitraki, Muhammad Salman, Juliette Limpach, Grégoire Léonard |
+| Chile | Fraunhofer Chile (observer in 2025) | Diego Naranjo, Francisco Fuentes |
+| Colombia | Universidad Industrial de Santander (observer in 2025) | Pablo Silva Ortiz |
 
 : {.striped}
 
@@ -133,11 +142,12 @@ At the end of 2025, Task XXIV gathered researchers from ten participating countr
 |:------|:-----------|:-------------|
 | Austria | Energieinstitut Linz | Simon Moser |
 | Austria | TU Wien | Rene Hofmann |
+| Belgium | VITO (Flemish Institute for Technological Research) | Joris Valee |
 | Canada | Natural Resources Canada (NRCan) | Etienne Bernier |
 | Denmark | Danish Technological Institute | Benjamin Zühlsdorf |
 | France | CEA | Guillaume Boissonnet |
 | Germany | RWTH Aachen University | Alexander Mitsos |
-| Norway | Norwegian University of Science and Technology (NTNU) | Thomas Adams II |
+| Germany | German Aerospace Center (DLR) | Kevin Ludwig |
 | Sweden | Chalmers University of Technology | Henrik Thunman |
 
 : {.striped}
@@ -147,6 +157,6 @@ At the end of 2025, Task XXIV gathered researchers from ten participating countr
 * Task page on the IETS website: <https://iea-industry.org/tasks/process-integration-for-industry-decarbonization/>
 * [Annual interim Task reports to SFOE](03-AnnualInterimReport.qmd): 31 December 2026, on the protocol for sharing models, the Task website and the database of ex-ante models; 31 December 2025, on the first year of the Task, the participants' survey, the ex-ante model template and the seven-tier disclosure framework
 * [Intra-task presentations](04-IntraTaskPresentations.qmd): the slides of the meetings of the Task participants
-* [Dissemination and events](05-DisseminationAndEvents.qmd): keynote lectures, workshops and conference sessions, with pictures
+* [Dissemination and events](05-DisseminationAndEvents.qmd): keynote lectures, workshops, conference sessions and journal articles, with pictures
 * [Task proposal](https://iea-industry.org/app/uploads/Proposal-_-IETS-Task-Process-integration-for-Industrial-Decarbonization-DFO-FM-TB-PAF-1.pdf) and [Subtask 1 proposal](https://iea-industry.org/app/uploads/SubTask1-IETS-Task-Process-integration-for-Industrial-Decarbonization-DFO-FM-TB-PAF.pdf) (PDF)
 * Contact: <francois.marechal@epfl.ch>, <daniel.florezorrego@epfl.ch>; to submit a model, see the [contact for model submissions](06-ContactModelSubmissions.qmd)

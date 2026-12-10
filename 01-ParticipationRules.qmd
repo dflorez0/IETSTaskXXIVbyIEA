@@ -73,6 +73,7 @@ Sensitive industrial data can be made shareable through **anonymization**: gener
 * Derivative-work protocols specify the conditions under which modified models may be shared or published.
 * Embargo periods protect recent industrial collaborations and allow papers to be published before full disclosure.
 * These arrangements are formalized through participation agreements that clarify rights and responsibilities.
+* To make the peer-reviewed models citable, a *Journal of Process Engineering Models* is under discussion with PSE Press, the open-access publishing imprint of the CACHE Foundation: the model files would receive a DOI in the LAPSE repository, and the article would serve as their documentation.
 
 ## Versioning and data management {.unnumbered}
 

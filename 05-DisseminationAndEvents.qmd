@@ -8,13 +8,41 @@
   browsed together.
 -->
 
-Task XXIV is presented at conferences, workshops and in continuing education. This page gathers, year by year, its keynote lectures, workshops and sessions. Recordings are on the [Task XXIV playlist on YouTube](https://www.youtube.com/playlist?list=PLpiTZx5_rPlCT_1Pb3Zh1TYdmAYYGTFZP), and news on the [LinkedIn group](https://www.linkedin.com/groups/16699007/). Click a picture to enlarge it.
+Task XXIV is presented at conferences, workshops and in continuing education. This page gathers, year by year, its keynote lectures, workshops, sessions and journal articles. Recordings are on the [Task XXIV playlist on YouTube](https://www.youtube.com/playlist?list=PLpiTZx5_rPlCT_1Pb3Zh1TYdmAYYGTFZP), and news on the [LinkedIn group](https://www.linkedin.com/groups/16699007/). Click a picture to enlarge it.
 
 ## 2026 {.unnumbered}
 
+In 2026, the Task (co-)organized four events, and its participants presented 22 contributions at conferences and workshops and published five journal articles.
+
+### Energy Transition Fund Conference, 26 November {.unnumbered}
+
+At the Energy Transition Fund Conference of the Belgian Federal Public Service (FPS) Economy, the University of Liège team, observer of Task XXIV, presented [INDECATE](https://indecate.com/), a tool to evaluate and compare decarbonization pathways of the quicklime, cement, glass, food and beverage, and chemical sectors. Its process models and superstructure optimization are powered by OSMOSE, developed at EPFL. INDECATE is supported by the Belgian Fund for Scientific Research (FRS-FNRS) and by the Energy Transition Fund, within the TRILATE project.
+
+### IBBCE 2026, Seville, 28–30 October {.unnumbered}
+
+At the 2nd International Conference on Bioenergy & Bioeconomy (IBBCE 2026), at the University of Seville, Task XXIV organized the special session "Defossilizing Heavy Industry and Chemical Sectors – The Role of Processes, Technologies and Renewable Energy Systems Integration" (28 October), chaired by Daniel Flórez-Orrego and Meire Ribeiro Domingos, with presentations from the University of Liège, EPFL and Chalmers University of Technology. Two days later, the Task held its [Second in-person Annual meeting](04-IntraTaskPresentations.qmd#seville-2026) (30 October).
+
+::: {layout-ncol=2}
+![Special session of Task XXIV at IBBCE 2026: chairs and speakers.](0-TaskXXIVDescription/dissemination/2026/2026-10-28-ibbce-special-session-flyer.jpg){.lightbox group="ibbce2026"}
+
+![Participants in the Second in-person Annual meeting.](0-TaskXXIVDescription/dissemination/2026/2026-10-30-second-annual-meeting.jpg){.lightbox group="ibbce2026"}
+:::
+
+### NetZero Valais workshop on CO₂ utilization, 6 May and 23 September {.unnumbered}
+
+Task XXIV co-organized with the Swiss Task participants the NetZero Valais workshop on carbon utilization for green methanol production in the Valais region. On 6 May, during a visit to Lonza, the Task presented its CO₂ utilization superstructure for the first time. On 23 September, the NetZero Valais event brought together industrial and academic partners of the region, including Planair, Metafuels, Arxada, Lonza and Silent Power; Meire Ribeiro Domingos, Daniel Flórez-Orrego and Oktay Boztas presented the CO₂ valorization routes, with emphasis on methanol production for olefins and sustainable aviation fuel.
+
+::: {layout-ncol=2}
+![CO₂ utilization and storage options.](0-TaskXXIVDescription/dissemination/2026/2026-netzero-valais-1.jpg){.lightbox group="netzero2026"}
+
+![Waste gasification to methanol.](0-TaskXXIVDescription/dissemination/2026/2026-netzero-valais-2.jpg){.lightbox group="netzero2026"}
+
+![Methanol production costs.](0-TaskXXIVDescription/dissemination/2026/2026-netzero-valais-3.jpg){.lightbox group="netzero2026"}
+:::
+
 ### DECHEMA Forum 2026, Frankfurt am Main, 15–17 September {.unnumbered}
 
-At the DECHEMA Forum 2026, "Defossilizing the Process Industry – Creating Competitive Solutions", the EPFL team of Task XXIV (Daniel Flórez-Orrego, Oktay Boztas, Meire Ribeiro Domingos, Pullah Bhatnagar, Vibhu Baibhav and François Maréchal) held the [workshop](https://dechema.de/en/DECHEMAFORUM2026.html#IEA) "Towards a shared database of ex-ante process models for the systematic development of industrial decarbonization roadmaps" (17 September). Building on the database of Task XXIV, participants from academia and industry discussed the standardization of process data, such as heat demands, waste streams and utility configurations, the structure of the database, data-sharing protocols and decision-support methods for process integration and decarbonization roadmaps.
+At the DECHEMA Forum 2026, "Defossilizing the Process Industry – Creating Competitive Solutions", the EPFL team of Task XXIV (Daniel Flórez-Orrego, Oktay Boztas, Meire Ribeiro Domingos, Pullah Bhatnagar, Vibhu Baibhav and François Maréchal) held the [workshop](https://dechema.de/en/DECHEMAFORUM2026.html#IEA) "Towards a shared database of ex-ante process models for the systematic development of industrial decarbonization roadmaps" (17 September). Building on the database of Task XXIV, participants from academia and industry discussed the standardization of process data, such as heat demands, waste streams and utility configurations, the structure of the database, data-sharing protocols and decision-support methods for process integration and decarbonization roadmaps. The lecture "Renewable energy integration and waste heat valorization in heavy industry for the co-production of fuels and chemicals" showed how documented models support the comparison of e-methanol-to-jet and biomass-to-Fischer–Tropsch production routes. The workshop and the lecture were supported by the Max Buchner Research Foundation.
 
 ::: {layout-ncol=2}
 ![Workshop of Task XXIV at the DECHEMA Forum 2026.](0-TaskXXIVDescription/dissemination/2026/2026-09-17-dechema-workshop-1.jpg){.lightbox group="dechema2026"}
@@ -22,11 +50,13 @@ At the DECHEMA Forum 2026, "Defossilizing the Process Industry – Creating Comp
 ![At the DECHEMA Forum 2026.](0-TaskXXIVDescription/dissemination/2026/2026-09-17-dechema-forum-1.jpg){.lightbox group="dechema2026"}
 
 ![Workshop of Task XXIV at the DECHEMA Forum 2026.](0-TaskXXIVDescription/dissemination/2026/2026-09-17-dechema-workshop-2.jpg){.lightbox group="dechema2026"}
+
+![Lecture of Task XXIV at the DECHEMA Forum 2026.](0-TaskXXIVDescription/dissemination/2026/2026-09-dechema-lecture.jpg){.lightbox group="dechema2026"}
 :::
 
 ### ECOS 2026, Constanța, 28 June – 3 July {.unnumbered}
 
-At the 39th International Conference on Efficiency, Cost, Optimization, Simulation and Environmental Impact of Energy Systems (ECOS 2026), hosted by Ovidius University of Constanța, Task XXIV was presented in a lecture on industrial processes as part of larger energy systems and on the class hierarchy of the models of its database.
+At the 39th International Conference on Efficiency, Cost, Optimization, Simulation and Environmental Impact of Energy Systems ([ECOS 2026](https://ecos2026.insae.ro/)), hosted by Ovidius University of Constanța, Task XXIV was presented in a lecture on industrial processes as part of larger energy systems and on the class hierarchy of the models of its database. Meire Ribeiro Domingos, Daniel Flórez-Orrego and Vibhu Baibhav presented three contributions, including the database and process integration framework of the Task, and Task members chaired a conference session.
 
 ::: {layout-ncol=2}
 ![Lecture on Task XXIV: industrial processes as part of a larger system.](0-TaskXXIVDescription/dissemination/2026/2026-ecos-lecture-1.jpg){.lightbox group="ecos2026"}
@@ -37,6 +67,52 @@ At the 39th International Conference on Efficiency, Cost, Optimization, Simulati
 
 ![At ECOS 2026.](0-TaskXXIVDescription/dissemination/2026/2026-ecos-group.jpg){.lightbox group="ecos2026"}
 :::
+
+### ESCAPE 36, Sheffield, 21–24 June {.unnumbered}
+
+At the 36th European Symposium on Computer Aided Process Engineering (ESCAPE 36), Task participants presented four contributions, [published in the proceedings](https://psecommunity.org/escape-36-proceedings-published) by PSE Press: sustainable aviation fuel from integrated biorefineries, the energy integration of a brewery with manufacturing industry and district heating, the valorization of municipal solid waste into chemical solvents, and the decarbonization of methanol and formaldehyde production.
+
+::: {layout-ncol=3}
+![Presentation of Task participants at ESCAPE 36.](0-TaskXXIVDescription/dissemination/2026/2026-06-escape36-1.jpg){.lightbox group="escape36"}
+
+![Presentation of Task participants at ESCAPE 36.](0-TaskXXIVDescription/dissemination/2026/2026-06-escape36-2.jpg){.lightbox group="escape36"}
+
+![Presentation of Task participants at ESCAPE 36.](0-TaskXXIVDescription/dissemination/2026/2026-06-escape36-3.jpg){.lightbox group="escape36"}
+:::
+
+### CCUS Stakeholder Dialogue Workshop, Sion, 15 June {.unnumbered}
+
+At the CCUS Stakeholder Dialogue Workshop of the Solutions for Sustainability (S4S) project, held at EPFL Valais Wallis and HES-SO in Sion, the Swiss team of Task XXIV presented five posters on carbon capture, utilization and storage in the production of fertilizers, fuels and chemicals.
+
+::: {layout-ncol=2}
+![Contributions of Task participants to the CCUS Stakeholder Dialogue Workshop.](0-TaskXXIVDescription/dissemination/2026/2026-06-15-ccus-workshop-group.jpg){.lightbox group="ccus2026"}
+
+![The CCUS technology integration superstructure.](0-TaskXXIVDescription/dissemination/2026/2026-06-15-ccus-workshop-superstructure.jpg){.lightbox group="ccus2026"}
+:::
+
+### EUBCE 2026, The Hague, 19–22 May {.unnumbered}
+
+At the 34th European Biomass Conference and Exhibition (EUBCE 2026), Vibhu Baibhav presented "Process Integration of Multi-Feedstock Ethanol Biorefineries for Sustainable Aviation Fuel Production with Biogenic CO₂ Utilization".
+
+### HTHP 2026, Copenhagen, 21–22 January {.unnumbered}
+
+At the 5th High-Temperature Heat Pump Symposium (HTHP 2026), the Danish participants presented the poster "Danish Participation in IEA IETS Task XXIV – Process Integration for Industry Decarbonization", which introduces the database of the Task with the example of a high-temperature heat pump model, and the roles of the Danish Technological Institute, the Technical University of Denmark and the University of Southern Denmark in the Task.
+
+::: {layout-ncol=2}
+![The Danish participants at HTHP 2026.](0-TaskXXIVDescription/dissemination/2026/2026-01-hthp-danish-team.jpg){.lightbox group="hthp2026"}
+
+![The poster of the Danish participants.](0-TaskXXIVDescription/dissemination/2026/2026-01-hthp-poster.jpg){.lightbox group="hthp2026"}
+:::
+
+### Journal articles {.unnumbered #journal-articles-2026}
+
+Articles of Task participants whose models contribute to the database:
+
+1. Jones M., Lukic J., Astour A., Flórez-Orrego D., Maréchal F., Luterbacher J. (2026). Rigid bioplastics with preserved natural structures offer greater resource efficiency and cost-competitiveness. *One Earth*, 9(4), 101616. <https://doi.org/10.1016/j.oneear.2026.101616>
+2. Jadoon U., Bhatnagar P., Flórez-Orrego D., Ribeiro Domingos M., Maréchal F. (2026). Assessing biomass-based methanol production via electrified gasification and solar-assisted CO₂ utilization. *Industrial & Engineering Chemistry Research*, 65(22).
+3. Boulos N., Flórez-Orrego D., Dardor D., Germanier R., Maréchal F. (2026). Enhanced waste heat recovery from hot-rolled aluminium coils: numerical modelling, system design, and utilization potential. *Sustainable Energy Technologies and Assessments*, 91, 105071.
+4. Mitraki R., Salman M., Flórez-Orrego D., Maréchal F., Léonard G. (2026). Optimization of energy transition pathways in the lime industry. A superstructure approach. *Journal of Cleaner Production*, 575, 149173.
+5. Mitraki R., Limpach J., Salman M., Flórez-Orrego D., Maréchal F., Léonard G. (2026). Evaluation of energy transition pathways for the instant coffee industry. *Energy Demand – European Journal for Studies in Energy Demand, Efficiency and Resource Use*, 1(2), 1–18. <https://doi.org/10.66506/ed.52>
 
 ## 2025 {.unnumbered}
 
@@ -115,3 +191,14 @@ François Maréchal and Daniel Flórez-Orrego lectured in the Industry Decarboni
 At a workshop of Task XV on industrial waste heat utilization, Dorsan Lepour (EPFL IPESE) presented the Renewable Energy Hub Optimizer (REHO), a decision-support tool for energy communities and neighbourhood-scale building stocks that coordinates the exchanges of energy between buildings and industrial sites. The [recording](https://www.youtube.com/watch?v=I9dwnsJweaA&list=PLuitK2C8j5-v_uD9ST-QvY4t-DcE5lZPj&index=8) is on the YouTube channel of Task XV.
 
 ![Presentation of REHO at the workshop of Task XV.](0-TaskXXIVDescription/dissemination/2025/2025-task-xv-workshop.jpg){.lightbox width=80%}
+
+### Journal articles {.unnumbered #journal-articles-2025}
+
+1. Flórez-Orrego D., Dardor D., Germanier R., Margni M., Maréchal F. (2025). A systemic study for decarbonizing secondary aluminium production via waste heat recovery, carbon management and renewable energy integration. *Energy Conversion and Management*, 341, 120021. <https://doi.org/10.1016/j.enconman.2025.120021>
+2. Corre S., Ribeiro Domingos M., Flórez-Orrego D., Magnaval G., Margni M., Maréchal F. (2025). Life cycle assessment and techno-economic comparison of methane production routes from sewage sludge: incineration vs. hydrothermal gasification and anaerobic digestion. *Energy Conversion and Management*, 341, 120015. <https://doi.org/10.1016/j.enconman.2025.120015>
+3. Salman M., Flórez-Orrego D., Coppitters D., Mitraki R., Maréchal F., Léonard G. (2025). Decarbonizing the glass industry: a comprehensive techno-economic assessment of low-emission pathways. *Computers & Chemical Engineering*, 109329. <https://doi.org/10.1016/j.compchemeng.2025.109329>
+4. Dardor D., Flórez-Orrego D., Germanier R., Margni M., Maréchal F. (2025). Decarbonizing the aluminium industry: a comprehensive review of pathways and process integration perspectives. *Energy Strategy Reviews*, 61, 101853. <https://doi.org/10.1016/j.esr.2025.101853>
+5. Boztas O., Ribeiro Domingos M., Flórez-Orrego D., Maréchal F. (2025). Techno-economic and environmental assessment of sustainable thermochemical pathways for olefins production promoting carbon circularity. *Renewable Energy*, 124303. <https://doi.org/10.1016/j.renene.2025.124303>
+6. Dardor D., Flórez-Orrego D., Germanier R., Margni M., Maréchal F. (2026). Modelling the impact of future uncertainty in energy prices on aluminium decarbonization pathways. *Energy Conversion and Management*, 348, 120579. <https://doi.org/10.1016/j.enconman.2025.120579>
+7. Dardor D., Flórez-Orrego D., Ribeiro Domingos M., Germanier R., Margni M., Maréchal F. (2025). Towards carbon-negative primary aluminium production: integrating biomass resources and renewable electricity. *Journal of Cleaner Production*, 534, 146994. <https://doi.org/10.1016/j.jclepro.2025.146994>
+8. Cortvriendt L., Flórez-Orrego D., Maréchal F., Bongartz D. (2025). Data-driven systematic methodology for predicting optimal heat pump integration based on temperature levels and refrigerants. *Energy Conversion and Management*, 326, 119495. <https://doi.org/10.1016/j.enconman.2025.119495>

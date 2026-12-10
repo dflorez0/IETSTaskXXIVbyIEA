@@ -36,7 +36,7 @@ quarto preview
 
 ## Submitting and publishing a model {.unnumbered}
 
-Models are shared following the procedure of @fig-sharing-procedure, in five phases: the contributor proposes the model and adapts it to the template (submission); chooses its sharing layer, licence and confidentiality settings (configuration); a sub-team reviews it, possibly followed by a plenary validation (validation); it is classified, given a DOI and stored in the repository (consolidation); and its versions, corrections, authorship and possible withdrawal are then managed over time (maintenance). To submit a model, write to the [contact for model submissions](06-ContactModelSubmissions.qmd).
+Models are shared following the procedure of @fig-sharing-procedure, endorsed by the Task participants on 13 February 2026, in five phases: the contributor proposes the model and adapts it to the template (submission); chooses its sharing layer, licence and confidentiality settings (configuration); a sub-team reviews it, possibly followed by a plenary validation (validation); it is classified, given a DOI and stored in the repository (consolidation); and its versions, corrections, authorship and possible withdrawal are then managed over time (maintenance). To submit a model, write to the [contact for model submissions](06-ContactModelSubmissions.qmd).
 
 ![The sharing procedure of ex-ante models in Task XXIV, from the submission of a model to its maintenance. Click to enlarge.](0-TaskXXIVDescription/Model_Sharing_Procedure_Flowchart.svg){#fig-sharing-procedure .lightbox width=100%}
 

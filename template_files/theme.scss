@@ -117,6 +117,10 @@ main.content .table-responsive {
   max-width: 100%;
 }
 
+/* Bare URLs, such as the DOIs of the journal articles, break anywhere
+   rather than widen the page on a phone. */
+main.content a.uri { overflow-wrap: anywhere; }
+
 /* gitbook: attributed quotes — last line right-aligned */
 blockquote > p:first-child { text-align: inherit; }
 blockquote > p:last-child  { text-align: right; }

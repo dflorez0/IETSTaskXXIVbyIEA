@@ -11,6 +11,26 @@ The slides presented by the Task managers at the meetings of the Task participan
 
 ## 2026 {.unnumbered}
 
+### Second in-person Annual meeting, Seville, 30 October 2026 {.unnumbered #seville-2026}
+
+Held at the Higher Technical School of Engineering of the University of Seville during the 2nd International Conference on Bioenergy & Bioeconomy (IBBCE 2026), in person and online: the documentation status of the participants' models (paradigm, software, connectors, validation, anonymization, disclosure level, license and KPIs), feedback on the Task website and database, the publication of the documented models in open-access journals or archives issuing DOIs, and the contributions to the annual reports. The [recording](https://youtu.be/pVi_vebMRVI) is on YouTube.
+
+![Participants in the Second in-person Annual meeting, Seville, 30 October 2026.](0-TaskXXIVDescription/dissemination/2026/2026-10-30-second-annual-meeting.jpg){.lightbox width=60%}
+
+::: {.table-responsive}
+| Model | Database category | Software and data | Sharing layer |
+|:--|:--|:--|:--|
+| CO₂/H₂O co-electrolysis (CO-SOEC), 2:1 syngas: upstream connector of the methanol model | Decarbonization technologies: electrochemical, high-temperature electrolysis | Aspen Plus, OSMOSE; literature | L4 |
+| Pressurized SOEC cases (atmospheric, pressurized stack, pressurized vessel) | Decarbonization technologies: electrochemical | 15 OSMOSE energy technologies, partner data; techno-economic analysis in Python | L2 public, L5 bilateral |
+| Dimethyl ether from syngas | Industrial processes: oxygenates and chemicals | Aspen Plus, OSMOSE; 2022 publication | L4 |
+| Formamide from CO and NH₃ in methanol | Industrial processes: oxygenates and chemicals | Aspen Plus; patent-based reactor | L4 |
+| H₂-based direct reduction shaft furnace (Energiron ZR type) | Industrial processes: heavy industry | Aspen Plus, Aspen Custom Modeler; literature | L4 |
+| Industrial CO₂ capture (amine, oxycombustion) | Decarbonization technologies: CO₂ capture | OSMOSE energy technologies, S4S-CCUS library | L2 to L4 |
+| Sugar, cement, glass, coffee, formaldehyde and methanol production | Industrial processes: food, heavy industry, chemicals | OSMOSE energy technologies | To be defined |
+
+: Models committed to be documented in 2027 {.striped}
+:::
+
 ### Participants' meeting, 13 February 2026 {.unnumbered}
 
 ```{=html}
@@ -24,6 +44,7 @@ The slides presented by the Task managers at the meetings of the Task participan
     <p class="slides-actions">
       <a class="btn btn-primary btn-sm" href="0-TaskXXIVDescription/presentations/2026-02-13-participants-meeting-first-year-recap.pdf" target="_blank" rel="noopener"><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> Open the slides</a>
       <a class="btn btn-outline-secondary btn-sm" href="0-TaskXXIVDescription/presentations/2026-02-13-participants-meeting-first-year-recap.pdf" download><i class="bi bi-download" aria-hidden="true"></i> Download (PDF, 61 slides, 9.5 MB)</a>
+      <a class="btn btn-outline-secondary btn-sm" href="https://youtu.be/UeBb_Uaq7KQ" target="_blank" rel="noopener"><i class="bi bi-youtube" aria-hidden="true"></i> Recording</a>
     </p>
   </div>
   <details class="slides-viewer" data-pdf="0-TaskXXIVDescription/presentations/2026-02-13-participants-meeting-first-year-recap.pdf"><summary>Show the slides on this page</summary></details>
