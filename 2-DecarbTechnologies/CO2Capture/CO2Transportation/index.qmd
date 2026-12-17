@@ -1,0 +1,122 @@
+# CO₂ district energy networks {.unnumbered}
+
+{{< model-viewer JSON/CO2_network_CP.json view="card" >}}
+
+## Description
+
+A CO~2~ district energy network uses CO~2~ as the heat transfer fluid of a district heating and cooling network. It has two pipes at about 50 bar: a liquid line at 13 °C and a vapour line at 15 °C. Users that need heat take vapour and condense it, through a heat pump, and return liquid; users that need cooling take liquid and evaporate it, and return vapour. As the heat is carried by the latent heat of the CO~2~, 186 kW per kg/s, the pipes are much smaller than those of a water network, and the heat released by cooling users can heat other users. A central plant balances the two lines: in winter it evaporates the liquid with heat from the groundwater, a lake or waste heat, and in summer it condenses the excess vapour against them (Henchoz et al., 2015; Suciu et al., 2016).
+
+The models, by Raluca Suciu and revisited by Maziar Kermani and Daniel Flórez-Orrego (EPFL IPESE), describe the central plant of the network and four kinds of users, per 1 kg/s of CO~2~. They describe CO~2~ as a heat transfer fluid, not the transport of captured CO~2~ to storage, which is part of the [CarbFix injection](../CO2injection/index.qmd#carbfix) model. The properties of the CO~2~ and of the refrigerant R1234yf come from CoolProp (Bell et al., 2014).
+
+| Model | Role | CO~2~ taken → returned | Heat | Electricity | COP |
+|:--|:--|:--|--:|--:|--:|
+| [Central plant](#model) | Evaporates liquid in winter, condenses vapour in summer | both ways | 186.4 kW | 16.2 kW in winter | 11.5 |
+| [Space heating](#sh) | R1234yf heat pump, heating at 56 °C | vapour → liquid | 244.8 kW of heat | 68.6 kW | 3.6 |
+| [Domestic hot water](#dhw) | Transcritical CO~2~ heat pump, water heated from 10 to 55 °C | vapour → liquid | 213.1 kW of heat | 35.1 kW | 6.1 |
+| [Refrigeration](#ref) | CO~2~ evaporated at −4 °C and compressed back | liquid → vapour | 168.8 kW of cold | 20.7 kW | 8.1 |
+| [Air conditioning](#ac) | Liquid CO~2~ evaporated at 13–15 °C | liquid → vapour | 186.4 kW of cold | — | — |
+
+: Models of the CO~2~ network, per unit at its reference size: 1 kg/s of CO~2~, except refrigeration, 0.83 kg/s. {.striped}
+
+This page documents the central plant, and then the [users](#users) of the network.
+
+## Key figures
+
+Flows and duties of each unit of the central plant. Choose the unit in the list; the scale factor *f* multiplies every duty and flow of the unit, as the optimization does with its size. Most heat streams are in the heat cascade of the central plant, `heatCP`, or in the cascade `LGWH2HP`, so the minimum utilities of the default cascade include only the waste heat taken from the plant (see [Heat integration](#heat-integration)).
+
+{{< model-viewer JSON/CO2_network_CP.json view="summary" >}}
+
+### Flows
+
+{{< model-viewer JSON/CO2_network_CP.json view="flows" >}}
+
+## Model
+
+Throughout this page, names written like `HP_COP` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+
+**Network.** The liquid line is at `T_CO2_13`, 13 °C, and 51 bar, the vapour line at `T_CO2_15`, 15 °C, and 50 bar. Evaporating 1 kg/s of liquid into vapour takes 186.4 kW, `HP_Qc`, from the enthalpies of CoolProp.
+
+**Central heat pump.** In winter, the unit `CP_winter` evaporates the network liquid with the condenser of an R1234yf heat pump. Its evaporator takes heat from the groundwater at `T_ugw`, 7.5 °C, and evaporates at `T_evapC`, 2 °C, with 2 K of superheating; its condenser condenses at `T_condC`, 19 °C, with 1 K of subcooling. The compressor has an isentropic efficiency, `eta_c_is`, that falls with the pressure ratio, 85 %, and a mechanical efficiency of 85 %. Per kg/s of CO~2~, the heat pump circulates 1.21 kg/s of R1234yf, takes 172.7 kW from the groundwater, `HP_Qe`, and 16.2 kW of electricity, `HP_E`: a coefficient of performance, `HP_COP`, of 11.5.
+
+**Sources and sinks of heat.** The heat of the evaporator is in the separate heat cascade `heatCP`, where it can come from the groundwater, `WinterLake`, or from waste heat at 7.5 °C, moved into `heatCP` by the units `DefaultHCToCP`, from the default heat cascade of the plant, and `LGWH2HPToCP`, from the cascade `LGWH2HP` of low-grade waste heat. Waste heat at 19 °C or more can also evaporate the network CO~2~ directly, without the heat pump, with the units `DefaultHCToCP_direct` and `LGWH2HPToCP_direct`. In summer, the unit `CP_summer` condenses the network vapour from 15 to 13 °C, 186.4 kW, and releases the heat to the groundwater.
+
+**Investment cost.** The heat pump costs 5,680 EUR plus 1,240 EUR per kW of electricity, and the heat exchanger of the summer mode 215 EUR plus 56 EUR per kW of heat (Henchoz et al., 2015). Annualized over `n` = 40 years at `i` = 6 %, they give 378 EUR/year and 1,332 EUR/year per kg/s for the heat pump, `Cinv1` and `Cinv2`, and 14 EUR/year and 694 EUR/year per kg/s for the heat exchanger. The cost of the CO~2~ pipes, 710,342 EUR plus 2,549 EUR per kW, is computed but not used, as the unit that collects it is commented out.
+
+{{< model-viewer JSON/CO2_network_CP.json view="equations" >}}
+
+### Using the model
+
+The units are utilities sized from 0 to 100,000 kg/s of CO~2~. They take and return the CO~2~ on the layers `CO2_liq` and `CO2_vap`, in kg/s, which the users of the network share, and the electricity on the `Elec` layer. Six AMPL constraints keep the summer mode apart from the winter mode in each period: when `CP_summer` runs, `CP_winter`, `WinterLake` and the four units that take waste heat do not.
+
+### Modelling choices
+
+**Waste heat cascade.** The cascade `LGWH2HP` collects low-grade waste heat that the case study sends to heat pumps; without a model that fills it, the units `LGWH2HPToCP` and `LGWH2HPToCP_direct` have no source. The [second version](#cp-default) of the central plant has no link to it.
+
+**Constraint names.** In the OSMOSE file, the six constraints all have the name `constraint_unit_use_CP`; the JSON description numbers them, `Unit_use1` to `Unit_use6`, as AMPL may refuse constraints with the same name.
+
+## Variables
+
+{{< model-viewer JSON/CO2_network_CP.json view="variables" >}}
+
+## Units and connectors
+
+{{< model-viewer JSON/CO2_network_CP.json view="unit" >}}
+
+## Heat integration
+
+The central plant exchanges heat in three cascades. In `heatCP`, the groundwater or the waste heat at 7.5 °C feeds the evaporator of the heat pump in winter, from 2 to 4 °C, and takes the heat of the condensing network CO~2~, from 15 to 13 °C, in summer. In the default cascade, the unit `DefaultHCToCP` takes 172.7 kW of waste heat at 7.5 °C and `DefaultHCToCP_direct` 186.4 kW at 19 °C, as cold streams that the processes of the plant can supply. The same pair of units takes waste heat from the cascade `LGWH2HP`.
+
+### Heat streams
+
+{{< model-viewer JSON/CO2_network_CP.json view="streams" >}}
+
+### Central plant with waste heat from the default cascade only {#cp-default}
+
+A second version of the central plant, from the file `CO2_network_CPcorr_ET_ONLYFORALLWITHALL.lua`, has no link to the cascade `LGWH2HP` and no direct evaporation: waste heat comes only from the default heat cascade, through the heat pump, with three of the six constraints.
+
+{{< model-viewer JSON/CO2_network_CP_DefaultHC.json >}}
+
+## Users of the network {#users}
+
+Each user is a model of its own; its overview gives the key figures, the flows and the heat streams. Its heat is in a separate heat cascade, `heatSH`, `heatDHW`, `heatRF` or `heatAC`, which the demand of the buildings, from another model, must share.
+
+### Space heating {#sh}
+
+An R1234yf heat pump condenses 1 kg/s of network vapour, 186.4 kW, in its evaporator at 11 °C, and supplies space heating at 56 °C: 244.8 kW of heat, released from 62.8 to 59 °C in the cascade `heatSH`, for 68.6 kW of electricity, a coefficient of performance of 3.6. The liquid returns to the liquid line.
+
+{{< model-viewer JSON/CO2_network_SH.json >}}
+
+### Domestic hot water {#dhw}
+
+A transcritical CO~2~ heat pump compresses 1 kg/s of network vapour to 90 bar and cools it in a gas cooler from 61.8 to 16 °C, heating water from 10 to 55 °C: 213.1 kW of heat in the cascade `heatDHW`, for 35.1 kW of electricity, a coefficient of performance of 6.1. The CO~2~ returns to the liquid line.
+
+{{< model-viewer JSON/CO2_network_DHW.json >}}
+
+### Refrigeration {#ref}
+
+Network liquid is expanded and evaporated at −4 °C, which supplies 168.8 kW of cold from −4 to −2 °C in the cascade `heatRF`, and compressed back to the vapour line with 20.7 kW of electricity, a coefficient of performance of 8.1. The unit takes 0.83 kg/s of CO~2~.
+
+{{< model-viewer JSON/CO2_network_REF.json >}}
+
+### Air conditioning {#ac}
+
+A heat exchanger evaporates 1 kg/s of network liquid from 13 to 15 °C, which cools a building with 186.4 kW in the cascade `heatAC`, free of electricity; the vapour returns to the vapour line, where its heat can serve the heating users. The heat exchanger costs 215 EUR plus 56 EUR per kW (Henchoz et al., 2015).
+
+{{< model-viewer JSON/CO2_network_AC.json >}}
+
+## Supplementary material
+
+| File | Content |
+|:--|:--|
+| [CO2_network_CPcorr_ET.lua](Osmoses/CO2_network_CPcorr_ET.lua), [CO2_network_CP.json](JSON/CO2_network_CP.json) | Central plant |
+| [CO2_network_CPcorr_ET_ONLYFORALLWITHALL.lua](Osmoses/CO2_network_CPcorr_ET_ONLYFORALLWITHALL.lua), [CO2_network_CP_DefaultHC.json](JSON/CO2_network_CP_DefaultHC.json) | Central plant, waste heat from the default cascade only |
+| [CO2_network_SH_ET.lua](Osmoses/CO2_network_SH_ET.lua), [CO2_network_SH.json](JSON/CO2_network_SH.json) | Space heating heat pump |
+| [CO2_network_DHW_ET.lua](Osmoses/CO2_network_DHW_ET.lua), [CO2_network_DHW.json](JSON/CO2_network_DHW.json) | Domestic hot water heat pump |
+| [CO2_network_REF_ET.lua](Osmoses/CO2_network_REF_ET.lua), [CO2_network_REF.json](JSON/CO2_network_REF.json) | Refrigeration unit |
+| [CO2_network_AC_ET.lua](Osmoses/CO2_network_AC_ET.lua), [CO2_network_AC.json](JSON/CO2_network_AC.json) | Air conditioning heat exchanger |
+
+: OSMOSE (Lua) implementations and Task XXIV JSON descriptions of the CO~2~ network models. {.striped}
+
+## References
+
+{{< model-viewer JSON/CO2_network_CP.json view="references" >}}

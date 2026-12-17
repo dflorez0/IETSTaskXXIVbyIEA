@@ -1,0 +1,486 @@
+{
+    "header": {
+        "uid": "",
+        "name": "CO2_network_AC",
+        "full_name": "Air conditioning with a CO2 network",
+        "ET_model_type": "regular",
+        "authors_and_contributors": "Raluca Suciu (EPFL IPESE); revisited by Maziar Kermani and Daniel Flórez-Orrego (EPFL IPESE)",
+        "contact_info": "daniel.florezorrego@epfl.ch",
+        "creation_date": "",
+        "last_updated": "17.12.2026",
+        "status": "Maintained",
+        "version": "1.0",
+        "confidentiality": "Open",
+        "sharing_layer": "1",
+        "grade": "GRAY-BOX",
+        "reference_capacity": "1 kg/s of CO2 evaporated (mass_CO2)",
+        "TRL": "",
+        "keywords": [
+            "CO2 network",
+            "District heating and cooling",
+            "Heat pump",
+            "Air conditioning",
+            "Free cooling"
+        ],
+        "description": "Heat exchanger in which liquid CO2 of a CO2 district energy network evaporates at 13-15 °C to cool a building (free cooling), returning to the vapour line: 186.4 kW of cooling per kg/s of CO2.",
+        "DOI": "",
+        "main_related_publication": "Suciu, R., Girardin, L., Maréchal, F., Towards energy-autonomous cities using CO2 networks and Power to Gas storage. Proceedings of ECOS 2016, Portorož, Slovenia, June 19-23, 2016",
+        "references": "[1] Suciu, R., Girardin, L., Maréchal, F., Towards energy-autonomous cities using CO2 networks and Power to Gas storage. Proceedings of ECOS 2016, Portorož, Slovenia, June 19-23, 2016;\n[2] Henchoz, S., Weber, C., Maréchal, F., Favrat, D., Performance and profitability perspectives of a CO2 based district energy network in Geneva's City Centre. Energy 85 (2015) 221-235, DOI: https://doi.org/10.1016/j.energy.2015.03.079;\n[3] Bell, I.H., Wronski, J., Quoilin, S., Lemort, V., Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp. Industrial & Engineering Chemistry Research 53 (2014) 2498-2508, DOI: https://doi.org/10.1021/ie4037844",
+        "software": "OSMOSE",
+        "software_file": "CO2_network_AC_ET.lua",
+        "block_flow_diagram": "",
+        "url": "https://github.com/dflorez0/IETSTaskXXIVbyIEA/tree/main/2-DecarbTechnologies/CO2Capture/CO2Transportation",
+        "supplementary_material": "See SUPPL MATERIAL tab",
+        "hierarchy": "utility"
+    },
+    "variables": [
+        {
+            "var_name": "Q_ac",
+            "type": "LITERATURE",
+            "full_name": "Air conditioning duty",
+            "user_grade": "MANDATORY",
+            "value": 186.4,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{AC}$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "Heat taken from the air conditioning by evaporating 1 kg/s of network CO2 from 13 to 15 °C"
+        },
+        {
+            "var_name": "mass_CO2",
+            "type": "LITERATURE",
+            "full_name": "CO2 flow",
+            "user_grade": "MANDATORY",
+            "value": 1.0,
+            "physical_unit": "kg/s",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "CO2 evaporated per unit of size, 1 kg/s"
+        },
+        {
+            "var_name": "T_CO2_13",
+            "type": "LITERATURE",
+            "full_name": "Liquid CO2 temperature",
+            "user_grade": "MANDATORY",
+            "value": 13.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{CO_2,liq}$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "Temperature of the liquid line of the CO2 network"
+        },
+        {
+            "var_name": "T_CO2_15",
+            "type": "LITERATURE",
+            "full_name": "CO2 vapour temperature",
+            "user_grade": "MANDATORY",
+            "value": 15.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{CO_2,vap}$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "Temperature of the vapour line of the CO2 network"
+        },
+        {
+            "var_name": "dTmin_ac",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of the air conditioning",
+            "user_grade": "MANDATORY",
+            "value": 4.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min}/2$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "Minimum temperature difference contribution of the evaporating CO2"
+        },
+        {
+            "var_name": "costinv1_hex",
+            "type": "LITERATURE",
+            "full_name": "Fixed investment of the heat exchanger",
+            "user_grade": "MANDATORY",
+            "value": 215.0,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{hex,1}$",
+            "reference": "Henchoz et al. (2015)",
+            "description": "Henchoz et al. (2015)"
+        },
+        {
+            "var_name": "costinv2_hex",
+            "type": "LITERATURE",
+            "full_name": "Specific investment of the heat exchanger",
+            "user_grade": "MANDATORY",
+            "value": 56.0,
+            "physical_unit": "EUR/kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{hex,2}$",
+            "reference": "Henchoz et al. (2015)",
+            "description": "Per kW of heat (Henchoz et al., 2015)"
+        },
+        {
+            "var_name": "i",
+            "type": "CONTEXT",
+            "full_name": "Interest rate",
+            "user_grade": "MANDATORY",
+            "value": 0.06,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$i$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "Interest rate"
+        },
+        {
+            "var_name": "n",
+            "type": "CONTEXT",
+            "full_name": "Lifetime",
+            "user_grade": "MANDATORY",
+            "value": 40.0,
+            "physical_unit": "year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "Lifetime of the equipment"
+        },
+        {
+            "var_name": "T_in",
+            "type": "CALCULATED",
+            "full_name": "CO2 inlet temperature",
+            "user_grade": "MANDATORY",
+            "value": 13.0,
+            "physical_unit": "°C",
+            "formula": "T_CO2_13",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in}$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "Temperature of the liquid CO2 entering the heat exchanger"
+        },
+        {
+            "var_name": "T_out",
+            "type": "CALCULATED",
+            "full_name": "CO2 outlet temperature",
+            "user_grade": "MANDATORY",
+            "value": 15.0,
+            "physical_unit": "°C",
+            "formula": "T_CO2_15",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{out}$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "Temperature of the CO2 vapour leaving the heat exchanger"
+        },
+        {
+            "var_name": "Cinv1_hex",
+            "type": "CALCULATED",
+            "full_name": "Annualized fixed investment",
+            "user_grade": "MANDATORY",
+            "value": 14.289230222945232,
+            "physical_unit": "EUR/year",
+            "formula": "costinv1_hex*(i*((1+i)**n)/((1+i)**n-1))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_1$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "Fixed investment times the annualization factor"
+        },
+        {
+            "var_name": "Cinv2_hex",
+            "type": "CALCULATED",
+            "full_name": "Annualized variable investment",
+            "user_grade": "MANDATORY",
+            "value": 693.752096554379,
+            "physical_unit": "EUR/year",
+            "formula": "costinv2_hex*Q_ac*(i*((1+i)**n)/((1+i)**n-1))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_2$",
+            "reference": "CO2_network_AC_ET.lua",
+            "description": "Specific investment times the duty times the annualization factor"
+        }
+    ],
+    "units": [
+        {
+            "unit_description": "Heat exchanger of a building in which the liquid CO2 of the network evaporates from 13 to 15 °C, taking the heat of the air conditioning.",
+            "unit_info": {
+                "unit_name": "HE_ac",
+                "full_name": "Air conditioning heat exchanger",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 100000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes liquid CO2 from the network and returns it as vapour (layers CO2_liq and CO2_vap).",
+            "connectors": [
+                {
+                    "name": "CO2_LIQ",
+                    "full_name": "Liquid CO2 (network)",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": "=mass_CO2",
+                        "unit": "kg/s"
+                    },
+                    "temperature": {
+                        "value": 13,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": 51,
+                        "formula": null,
+                        "unit": "bar"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(L)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "Yes",
+                    "description": "Liquid CO2 from the network (layer CO2_liq)"
+                },
+                {
+                    "name": "CO2_VAP",
+                    "full_name": "CO2 vapour (network)",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": "=mass_CO2",
+                        "unit": "kg/s"
+                    },
+                    "temperature": {
+                        "value": 15,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": 50,
+                        "formula": null,
+                        "unit": "bar"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 vapour back to the network (layer CO2_vap)"
+                }
+            ],
+            "heat_streams_description": "The evaporating CO2 is a cold stream of the separate heat cascade heatAC, where it meets the air conditioning demand.",
+            "heat_streams": [
+                {
+                    "name": "Heat_ac",
+                    "full_name": "CO2 evaporation (air conditioning)",
+                    "description": "Network CO2 evaporating from 13 to 15 °C",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": 13.0,
+                        "formula": "=T_in",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 15.0,
+                        "formula": "=T_out",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 186.4,
+                        "formula": "=Q_ac",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 4.0,
+                        "formula": "=dTmin_ac",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "heatAC",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "One heat exchanger, whose investment has a fixed part and a part proportional to its duty.",
+            "equipments": [
+                {
+                    "name": "HE_ac_investment",
+                    "full_name": "Air conditioning heat exchanger",
+                    "type": "Asset",
+                    "subtype": "",
+                    "reference": "Henchoz et al. (2015)",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 186.4,
+                        "formula": "=Q_ac",
+                        "unit": "kW"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 40.0,
+                        "formula": "=n",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": 2015,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": 10653.4,
+                        "formula": "=costinv1_hex+costinv2_hex*Q_ac",
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.06,
+                        "formula": "=i",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized fixed investment (Cinv1)",
+                            "value": 14.289230222945232,
+                            "formula": "=Cinv1_hex",
+                            "unit": "EUR/year"
+                        },
+                        {
+                            "parameter": "Annualized variable investment (Cinv2)",
+                            "value": 693.752096554379,
+                            "formula": "=Cinv2_hex",
+                            "unit": "EUR/year"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        }
+    ],
+    "custom_constraints": [
+        {
+            "name": "",
+            "equation": "",
+            "type": ""
+        }
+    ]
+}

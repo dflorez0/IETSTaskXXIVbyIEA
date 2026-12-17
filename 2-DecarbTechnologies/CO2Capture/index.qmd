@@ -4,12 +4,13 @@ Technologies that capture, transport, use and store CO~2~.
 
 | Model type | Model | Status |
 |:--|:--|:--|
-| CO~2~ capture (solvents) | [Amine-based carbon capture](CcsAmines/index.qmd) | Work in progress |
-| CO~2~ capture (membranes) | — | Work in progress |
-| CO~2~ capture (adsorption) | — | Work in progress |
-| CO~2~ capture (cryogenic CPU) | — | Work in progress |
-| CO~2~ mineralization | — | Work in progress |
-| CO~2~ transport | — | Work in progress |
-| CO~2~ injection | — | Work in progress |
+| CO~2~ capture (solvents) | [Amine-based carbon capture](CcsAmines/index.qmd), [CO~2~ removal from syngas with Selexol](AbsorptionSelexol/index.qmd) | Documented |
+| CO~2~ capture (membranes) | [Membrane-based carbon capture](Membranes/index.qmd) | Documented |
+| CO~2~ capture (adsorption) | [Vacuum pressure swing adsorption](VPSA/index.qmd), [direct air capture](DAC/index.qmd) | Documented |
+| CO~2~ capture (cryogenic) | [Cryogenic carbon capture](CryogenicCPU/index.qmd) | Documented |
+| Oxy-fuel combustion | [Oxy-fuel furnaces](OxyComb/index.qmd) | Documented |
+| CO~2~ mineralization | [CO~2~ mineralization with serpentine](CO2Mineralisation/index.qmd) | Documented |
+| CO~2~ transport and injection | [CO~2~ compression and injection](CO2injection/index.qmd) | Documented |
+| CO~2~ networks | [CO~2~ district energy networks](CO2Transportation/index.qmd) | Documented |
 
 : {.striped}

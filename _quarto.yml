@@ -106,6 +106,15 @@ website:
                 href: 2-DecarbTechnologies/CO2Capture/index.qmd
                 contents:
                   - 2-DecarbTechnologies/CO2Capture/CcsAmines/index.qmd
+                  - 2-DecarbTechnologies/CO2Capture/AbsorptionSelexol/index.qmd
+                  - 2-DecarbTechnologies/CO2Capture/Membranes/index.qmd
+                  - 2-DecarbTechnologies/CO2Capture/VPSA/index.qmd
+                  - 2-DecarbTechnologies/CO2Capture/DAC/index.qmd
+                  - 2-DecarbTechnologies/CO2Capture/CryogenicCPU/index.qmd
+                  - 2-DecarbTechnologies/CO2Capture/OxyComb/index.qmd
+                  - 2-DecarbTechnologies/CO2Capture/CO2Mineralisation/index.qmd
+                  - 2-DecarbTechnologies/CO2Capture/CO2injection/index.qmd
+                  - 2-DecarbTechnologies/CO2Capture/CO2Transportation/index.qmd
 
           - section: "Industrial processes"
             href: 3-IndustrialProcesses/index.qmd

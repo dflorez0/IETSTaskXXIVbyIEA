@@ -5,6 +5,74 @@ aliases:
 
 # Amine-based carbon capture {.unnumbered}
 
-::: {.callout-note}
-Documentation for this model is not available yet.
-:::
+{{< model-viewer JSON/CCS_MEA.json view="card" >}}
+
+## Description
+
+Chemical absorption in an aqueous solution of monoethanolamine (MEA) is the most mature way to capture the CO~2~ of a flue gas after combustion. The flue gas is cooled and washed, and flows up an absorber against the lean solvent, which binds the CO~2~. The rich solvent is heated in a cross heat exchanger and regenerated in a stripper, whose reboiler releases the CO~2~ with steam at about 130 °C; the lean solvent is cooled and returned to the absorber. The CO~2~ leaving the stripper is compressed, with intercooling, for transport or use. The reboiler heat is the main energy demand of the process, and the coolers of the absorber, the stripper condenser and the compression release a similar amount of heat at low temperature.
+
+The model describes a post-combustion capture plant and its CO~2~ compression with the shortcut correlations of Kim and Léonard (2024), which give the energy demand and the equipment cost as functions of the CO~2~ fraction of the flue gas and of its flow. At its reference size, it treats a flue gas with 20 mol% CO~2~ carrying 17,110 kg/h of CO~2~, captures 90 % of it, 15,399 kg/h, and compresses it to 35 bar.
+
+## Key figures
+
+Flows and duties of the unit at its reference size. The scale factor *f* multiplies every duty and flow on this page, as the optimization does with the unit's size. All the heat streams are in the heat cascade `HREC`, so the minimum utilities of the default cascade are zero (see [Heat integration](#heat-integration)).
+
+{{< model-viewer JSON/CCS_MEA.json view="summary" >}}
+
+### Flows
+
+{{< model-viewer JSON/CCS_MEA.json view="flows" >}}
+
+## Model
+
+Throughout this page, names written like `SteamCons_MEA` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+
+**Flue gas.** The CO~2~ flow in the flue gas, `CO2_in_refLOAD`, and its molar fraction, `xCO2`, give the molar flow of the flue gas, `F`, 0.54 kmol/s, and the yearly capture size, `YearlyCaptureSize`, 0.135 Mt/year at 8,760 h/year. The capture efficiency, `captureEfficiency`, splits the CO~2~ into the captured flow, `CO2Captured_ref`, and the CO~2~ released with the treated flue gas, `CO2NetEmission_ref`.
+
+**Capture plant.** Three correlations of the form *a* exp(*b* `xCO2`) + *c* exp(*n* `xCO2`) give, per unit of CO~2~ captured, the reboiler duty, `SpecSteamCons`, 3.55 MJ/kg at 20 mol%, the cooling duty, `SpecCWCons`, 3.04 MJ/kg, and the electricity of the blowers and pumps, `SpecPowerCons`, 1.79 kWh/t. With 15,399 kg/h captured, the reboiler takes `SteamCons_MEA`, 15,185 kW of steam at 133.5 °C (3 bar), and the plant releases `CWCons_MEA`, 13,012 kW.
+
+**Compression.** The switch `fluxysCond` sets the outlet pressure of the compression train. With `fluxysCond` = 1, the default, the CO~2~ is compressed to 35 bar, the specification of the Fluxys CO~2~ network, in three stages with the specific power and intercooler duties of an Aspen Plus model: 0.0679 kWh/kg (`SpecPowerCons_compLoop`) and 1,355 kW of intercooling. With `fluxysCond` = 0, it is compressed to 150 bar in four stages with the values of Kim and Léonard: 0.0876 kWh/kg and 2,541 kW. The plant takes `ElecCons_total`, 1,073 kW of electricity in all.
+
+**Investment cost.** The equipment cost of the capture plant, `TEC_MEA`, is correlated with `xCO2` and `F`, and that of the compression, `TEC_Comp`, with the yearly capture size. Following the NETL methodology, supporting facilities (`SF`), labour (`TLC`), engineering (`ECM`), process and project contingencies (`PcC`, `PjC`), the first fill of solvent (`costMEA`) and the owner's cost (`OC`) bring the investment, `CAPEX`, to 61.4 MEUR. Annualized over `n` = 25 years at `i` = 6 %, it gives `AnnualizedCAPEX`, 4.81 MEUR/year.
+
+{{< model-viewer JSON/CCS_MEA.json view="equations" >}}
+
+### Using the model
+
+The unit is a utility sized from 0 to its reference flow (`Fmax` = 1), and enters the problem only when the parameter `add_CCS` is 1. Its layers carry the CO~2~ only: the plant it serves must put its CO~2~ on the `CO2inFlueGas` layer, as the [glass](../../../3-IndustrialProcesses/HeavyIndustry/Glass/index.qmd) model does, and the captured CO~2~ leaves on the `CO2` layer for a compression, use or storage model, such as [CO~2~ injection](../CO2injection/index.qmd). The [cement](../../../3-IndustrialProcesses/HeavyIndustry/Cement/index.qmd) model keeps its own layer, `CO2_in_flue_gas`, because it also carries the moisture evaporated in the raw mill. The [Polaris membrane model](../Membranes/index.qmd) takes it. To treat another flue gas, change `xCO2` and `CO2_in_refLOAD` to its CO~2~ fraction and flow.
+
+### Modelling choices
+
+**Heat cascade.** All heat streams are in the separate heat cascade `HREC`, the heat recovery cascade the capture unit shares with the plant it serves, as in the [glass](../../../3-IndustrialProcesses/HeavyIndustry/Glass/index.qmd) and [cement](../../../3-IndustrialProcesses/HeavyIndustry/Cement/index.qmd) models: only units that also have streams in `HREC` exchange heat with it.
+
+**Cooling of the capture plant.** The cooling duty of the capture plant, `CWCons_MEA`, is placed between the flue gas inlet temperature, `T_in_MEA` (150 °C), and the inlet temperature of the first intercooler, `T_in_CL1` (141.7 °C with `fluxysCond` = 1). In a real plant, most of this heat is released between 40 and 100 °C (absorber, stripper condenser, lean solvent cooler). Placed above the reboiler temperature, the 13 MW can cover most of the 15 MW of the reboiler in the cascade, which overestimates the heat the unit can supply itself.
+
+**Layers.** The layers of the OSMOSE file were renamed to those of the other models of the database: `Flue_gas` to `CO2inFlueGas` and `Electricity` to `Elec`. The unused layer `EnvironCO2` was removed.
+
+## Variables
+
+{{< model-viewer JSON/CCS_MEA.json view="variables" >}}
+
+## Units and connectors
+
+{{< model-viewer JSON/CCS_MEA.json view="unit" >}}
+
+## Heat integration
+
+The reboiler is a cold stream at 133.5 °C, 15,185 kW. The cooling of the capture plant and the intercoolers of the compression are hot streams from 150 °C down to 28 °C. All the streams are in the heat cascade `HREC`, so the key figures and composite curves of the default cascade do not include them.
+
+### Heat streams
+
+{{< model-viewer JSON/CCS_MEA.json view="streams" >}}
+
+## Supplementary material
+
+| File | Content |
+|:--|:--|
+| [CCS_MEA.lua](Osmoses/CCS_MEA.lua) | OSMOSE (Lua) implementation of the model |
+| [CCS_MEA.json](JSON/CCS_MEA.json) | Model description in the Task XXIV JSON format |
+| [Syngas purification by common solvents](https://doi.org/10.1016/B978-0-323-91877-0.00018-0) | Book chapter on CO~2~ removal by chemical and physical solvents (Flórez-Orrego et al., 2023) |
+
+## References
+
+{{< model-viewer JSON/CCS_MEA.json view="references" >}}

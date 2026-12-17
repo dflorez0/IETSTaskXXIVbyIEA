@@ -21,3 +21,10 @@ desktop.ini
 
 # Unpublished manuscript: keep out of the repository until the paper is published
 /3-IndustrialProcesses/HeavyIndustry/Cement/Documents/
+
+# Unpublished manuscript (Dardor et al., CCUS in secondary aluminium): keep out of the repository until the paper is published
+/2-DecarbTechnologies/CO2Capture/**/JCOU-S-26-00532.pdf
+
+# Third-party literature (Elsevier book chapter, AspenTech example): kept local only; the pages cite the DOI or the source
+/2-DecarbTechnologies/CO2Capture/**/SyngasPurificationbyCommonSolvers-AdvancesinSynthesisGas_MethodsTechnologiesandApplications_Volume2.pdf
+/2-DecarbTechnologies/CO2Capture/Membranes/Literature/Membrane-Based CO2 Capture Separation Unit.pdf

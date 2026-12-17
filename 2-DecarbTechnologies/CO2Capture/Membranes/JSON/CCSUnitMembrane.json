@@ -1,0 +1,545 @@
+{
+    "header": {
+        "uid": "",
+        "name": "CCSUnitMembrane",
+        "full_name": "Hollow-fibre membrane CO2 capture (Aqualung)",
+        "ET_model_type": "regular",
+        "authors_and_contributors": "Dareen Dardor, Daniel Flórez-Orrego, EPFL IPESE research group",
+        "contact_info": "daniel.florezorrego@epfl.ch",
+        "creation_date": "",
+        "last_updated": "17.12.2026",
+        "status": "Maintained",
+        "version": "1.0",
+        "confidentiality": "Open",
+        "sharing_layer": "1",
+        "grade": "BLACK-BOX",
+        "reference_capacity": "1,000 kg/h of CO2 in the flue gas (CO2intake_ref_LOAD)",
+        "TRL": "6",
+        "keywords": [
+            "CO2 capture",
+            "Post-combustion",
+            "Membranes",
+            "Hollow fibre",
+            "Vacuum"
+        ],
+        "description": "Black-box model of post-combustion CO2 capture with hollow-fibre membranes under vacuum (Aqualung): 0.374 kWh of electricity per kg of CO2, 90 % capture at 95 mol% purity.",
+        "DOI": "",
+        "main_related_publication": "Dardor, D., Flórez-Orrego, D., Ribeiro Domingos, M., Germanier, R., Margni, M., Maréchal, F., Techno-economic assessment of carbon capture, utilization, and storage pathways for decarbonizing secondary aluminium production. Manuscript submitted to the Journal of CO2 Utilization (2026)",
+        "references": "[1] Dardor, D., Flórez-Orrego, D., Ribeiro Domingos, M., Germanier, R., Margni, M., Maréchal, F., Techno-economic assessment of carbon capture, utilization, and storage pathways for decarbonizing secondary aluminium production. Manuscript submitted to the Journal of CO2 Utilization (2026);\n[2] Aqualung Carbon Capture, https://aqualung-cc.com/;\n[3] Janakiram, S., et al., Chemical Engineering Journal 413 (2021) 127405, DOI: https://doi.org/10.1016/j.cej.2020.127405;\n[4] Hägg, M.-B., et al., Energy Procedia 114 (2017) 6150-6165;\n[5] Flórez-Orrego, D., Ribeiro Domingos, M., Nakashima, R.N., Teles dos Santos, M., de Oliveira Junior, S., Syngas purification by common solvents. In: Advances in Synthesis Gas: Methods, Technologies and Applications, Volume 2. Elsevier (2023), DOI: https://doi.org/10.1016/B978-0-323-91877-0.00018-0",
+        "software": "OSMOSE",
+        "software_file": "CCSUnitMembrane_ET.lua",
+        "block_flow_diagram": "",
+        "url": "https://github.com/dflorez0/IETSTaskXXIVbyIEA/tree/main/2-DecarbTechnologies/CO2Capture/Membranes",
+        "supplementary_material": "See SUPPL MATERIAL tab",
+        "hierarchy": "utility"
+    },
+    "variables": [
+        {
+            "var_name": "SpecPowerCons",
+            "type": "LITERATURE",
+            "full_name": "Specific electricity of the vacuum pumps",
+            "user_grade": "MANDATORY",
+            "value": 0.35,
+            "physical_unit": "kWh/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$e_{vac}$",
+            "reference": "Hägg et al. (2017), via CCSUnitMembrane_ET.lua",
+            "description": "Electricity per kg of CO2 captured to keep the permeate under vacuum (0.4 bar) (Hägg et al., Energy Procedia 114 (2017) 6150-6165)"
+        },
+        {
+            "var_name": "SpecComprPower",
+            "type": "LITERATURE",
+            "full_name": "Specific electricity of the permeate recompression",
+            "user_grade": "MANDATORY",
+            "value": 0.024,
+            "physical_unit": "kWh/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$e_{comp}$",
+            "reference": "Aspen Plus, via CCSUnitMembrane_ET.lua",
+            "description": "Electricity per kg of CO2 captured to recompress the permeate from 0.4 to 1 bar (Aspen Plus)"
+        },
+        {
+            "var_name": "CO2intake_ref_LOAD",
+            "type": "LITERATURE",
+            "full_name": "CO2 in the flue gas",
+            "user_grade": "MANDATORY",
+            "value": 1000.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,in}$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "Reference CO2 flow in the flue gas fed to the unit"
+        },
+        {
+            "var_name": "captureEfficiency",
+            "type": "LITERATURE",
+            "full_name": "Capture efficiency",
+            "user_grade": "MANDATORY",
+            "value": 0.9,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\eta_{cap}$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "Fraction of the CO2 in the flue gas that is captured: the 90 % recovery reported for the membranes, at 95 mol% (97 % by mass) purity; the rest is nitrogen, vented when the CO2 is liquefied"
+        },
+        {
+            "var_name": "Spec_CCSCost",
+            "type": "LITERATURE",
+            "full_name": "Specific investment cost",
+            "user_grade": "MANDATORY",
+            "value": 45000.0,
+            "physical_unit": "EUR/(t/day)",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{inv}$",
+            "reference": "Hägg et al. (2017), via CCSUnitMembrane_ET.lua",
+            "description": "Investment per t/day of CO2 captured (Hägg et al., 2017)"
+        },
+        {
+            "var_name": "n",
+            "type": "CONTEXT",
+            "full_name": "Lifetime",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "Economic lifetime of the unit"
+        },
+        {
+            "var_name": "i",
+            "type": "CONTEXT",
+            "full_name": "Interest rate",
+            "user_grade": "MANDATORY",
+            "value": 0.06,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$i$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "Interest rate used to annualize the investment"
+        },
+        {
+            "var_name": "CEPCI_2020",
+            "type": "CONTEXT",
+            "full_name": "CEPCI 2020",
+            "user_grade": "MANDATORY",
+            "value": 596.2,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CEPCI_{2020}$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "Chemical Engineering Plant Cost Index of 2020, the year the costs are updated to"
+        },
+        {
+            "var_name": "CEPCI_2017",
+            "type": "CONTEXT",
+            "full_name": "CEPCI 2017",
+            "user_grade": "MANDATORY",
+            "value": 567.5,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CEPCI_{2017}$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "Chemical Engineering Plant Cost Index of 2017, the year of the cost data"
+        },
+        {
+            "var_name": "CO2fuelReleased_ref_LOAD",
+            "type": "CALCULATED",
+            "full_name": "CO2 released",
+            "user_grade": "MANDATORY",
+            "value": 99.99999999999997,
+            "physical_unit": "kg/h",
+            "formula": "CO2intake_ref_LOAD*(1-captureEfficiency)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,rel}$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "CO2 not captured, left in the retentate and released with it"
+        },
+        {
+            "var_name": "CO2fuelCaptured_ref_LOAD",
+            "type": "CALCULATED",
+            "full_name": "CO2 captured",
+            "user_grade": "MANDATORY",
+            "value": 900.0,
+            "physical_unit": "kg/h",
+            "formula": "CO2intake_ref_LOAD*captureEfficiency",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,cap}$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "CO2 captured in the permeate"
+        },
+        {
+            "var_name": "PowerCons",
+            "type": "CALCULATED",
+            "full_name": "Electricity demand",
+            "user_grade": "MANDATORY",
+            "value": 336.6,
+            "physical_unit": "kW",
+            "formula": "(SpecPowerCons+SpecComprPower)*CO2fuelCaptured_ref_LOAD",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{CCS}$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "Electricity of the vacuum pumps and of the permeate recompression"
+        },
+        {
+            "var_name": "Annuity",
+            "type": "CALCULATED",
+            "full_name": "Annualization factor",
+            "user_grade": "MANDATORY",
+            "value": 0.07822671821227395,
+            "physical_unit": "-",
+            "formula": "(i*(i+1)**n)/((i+1)**n-1)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$a$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "Capital recovery factor: (i(1+i)^n)/((1+i)^n-1)"
+        },
+        {
+            "var_name": "Cinv2_CCS",
+            "type": "CALCULATED",
+            "full_name": "Annualized investment",
+            "user_grade": "MANDATORY",
+            "value": 79881.73366521465,
+            "physical_unit": "EUR/year",
+            "formula": "Spec_CCSCost*CO2fuelCaptured_ref_LOAD*24/1000*(CEPCI_2020/CEPCI_2017)*Annuity",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_{CCS}$",
+            "reference": "CCSUnitMembrane_ET.lua",
+            "description": "Annualized investment: specific cost times the CO2 captured in t/day, updated from 2017 to 2020 with the CEPCI"
+        }
+    ],
+    "units": [
+        {
+            "unit_description": "Post-combustion capture of CO2 with hollow-fibre membranes (Aqualung), whose permeate is kept at 0.4 bar by vacuum pumps and recompressed to 1 bar. Per 1,000 kg/h of CO2 in the flue gas, the unit captures 900 kg/h at 95 mol% purity and takes 337 kW of electricity.",
+            "unit_info": {
+                "unit_name": "CCSPostMemb",
+                "full_name": "Hollow-fibre membrane CO2 capture",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 1000000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes the CO2 contained in the flue gas and electricity, and delivers the captured CO2; the CO2 not captured leaves with the retentate. The flows count the CO2 only.",
+            "connectors": [
+                {
+                    "name": "CO2_IN_FLUE_GAS",
+                    "full_name": "CO2 in the flue gas",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1000.0,
+                        "formula": "=CO2intake_ref_LOAD",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 in the flue gas fed to the membranes (layer CO2inFlueGas)"
+                },
+                {
+                    "name": "CO2_EMISSION",
+                    "full_name": "CO2 emitted",
+                    "scope": "GLOBAL",
+                    "type": "EMISSIONS",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 99.99999999999997,
+                        "formula": "=CO2fuelReleased_ref_LOAD",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 not captured, released with the retentate (layer EnvCO2Em)"
+                },
+                {
+                    "name": "CO2",
+                    "full_name": "Captured CO2",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 900.0,
+                        "formula": "=CO2fuelCaptured_ref_LOAD",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": 1,
+                        "formula": null,
+                        "unit": "bar"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "Yes",
+                    "description": "Captured CO2 in the permeate at 1 bar, 95 mol% (97 % by mass) (layer CO2)"
+                },
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 336.6,
+                        "formula": "=PowerCons",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Electricity of the vacuum pumps and of the permeate recompression (layer Elec)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream: the flue gas is assumed to reach the membranes at their operating temperature.",
+            "heat_streams": [],
+            "equipments_description": "One membrane unit, whose investment is proportional to the CO2 captured.",
+            "equipments": [
+                {
+                    "name": "CCSPostMemb_investment",
+                    "full_name": "Investment of the membrane unit",
+                    "type": "Asset",
+                    "subtype": "",
+                    "reference": "",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 900.0,
+                        "formula": "=CO2fuelCaptured_ref_LOAD",
+                        "unit": "kg/h"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 25.0,
+                        "formula": "=n",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": 2020,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": 1021156.6519823789,
+                        "formula": "=Spec_CCSCost*CO2fuelCaptured_ref_LOAD*24/1000*(CEPCI_2020/CEPCI_2017)",
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.06,
+                        "formula": "=i",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized investment",
+                            "value": 79881.73366521465,
+                            "formula": "=Cinv2_CCS",
+                            "unit": "EUR/year"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        }
+    ],
+    "custom_constraints": [
+        {
+            "name": "",
+            "equation": "",
+            "type": ""
+        }
+    ]
+}

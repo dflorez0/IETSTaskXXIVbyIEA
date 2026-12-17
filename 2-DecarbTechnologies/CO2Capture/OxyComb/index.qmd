@@ -1,0 +1,162 @@
+# Oxy-fuel furnaces {.unnumbered}
+
+{{< model-viewer JSON/FurnacePrehNGOxy.json view="card" >}}
+
+## Description
+
+In oxy-fuel combustion, the fuel burns with nearly pure oxygen instead of air. Without the nitrogen of the air, the flue gas is mostly CO~2~ and water vapour: once it is cooled and the water condensed, the CO~2~ is ready for compression, use or storage, with no separation step. The flame is much hotter than with air, and part of the flue gas is often recycled to moderate it. The price to pay is the oxygen, from an air separation unit or an electrolyser, about 0.26 kg per kWh of natural gas.
+
+The models, by Daniel Flórez-Orrego (EPFL IPESE), describe oxy-fuel furnaces that supply high-temperature heat, as radiant heat and convective heat of the flue gas, with condensation of the flue gas and capture of its CO~2~. They were developed for the furnaces of a secondary aluminium plant in the assessment of carbon capture, use and storage pathways of Dardor et al. (2026): a base furnace and one per section of the plant, each burning natural gas or a biomass syngas. This page documents the natural gas base furnace, and then the [syngas furnace](#syngas) and the [furnaces of the sections](#sections).
+
+| Model | Fuel | Flue gas leaving the useful heat | Wall loss | Hot gas escape | Fuel | O~2~ | CO~2~ captured | CO~2~ emitted |
+|:--|:--|--:|--:|--:|--:|--:|--:|--:|
+| Base | Natural gas | 400 °C | 10 % | 10 % | 1,250 kW | 330.8 kg/h | 200.7 kg/h | 22.3 kg/h |
+| [Base](#syngas) | Biomass syngas | 400 °C | 10 % | 10 % | 1,250 kW | 322.5 kg/h | 354.8 kg/h | 39.4 kg/h |
+| [ACL](#acl) | Natural gas | 600 °C | 16 % | 23 % | 1,639 kW | 433.9 kg/h | 225.2 kg/h | 67.3 kg/h |
+| [ACL](#acl) | Biomass syngas | 600 °C | 16 % | 23 % | 1,639 kW | 423.0 kg/h | 398.2 kg/h | 118.9 kg/h |
+| [BSO](#bso) | Natural gas | 600 °C | 9 % | 1 % | 1,111 kW | 294.1 kg/h | 196.2 kg/h | 2.0 kg/h |
+| [BSO](#bso) | Biomass syngas | 600 °C | 9 % | 1 % | 1,111 kW | 286.7 kg/h | 347.0 kg/h | 3.5 kg/h |
+| [Holding furnaces](#holder) | Natural gas | 760 °C | 50 % | 35 % | 6,667 kW | 1,764.3 kg/h | 773.0 kg/h | 416.2 kg/h |
+| [Holding furnaces](#holder) | Biomass syngas | 760 °C | 50 % | 35 % | 6,667 kW | 1,720.2 kg/h | 1,366.8 kg/h | 736.0 kg/h |
+| [Holding furnaces, roof at 1,000 °C](#holder) | Biomass syngas | 1,000 °C | 50 % | 35 % | 6,667 kW | 1,720.2 kg/h | 1,366.8 kg/h | 736.0 kg/h |
+| [Melting furnaces](#melter) | Natural gas | 1,000 °C | 15 % | 7 % | 1,282 kW | 339.3 kg/h | 212.7 kg/h | 16.0 kg/h |
+| [Melting furnaces](#melter) | Biomass syngas | 1,000 °C | 15 % | 7 % | 1,282 kW | 330.8 kg/h | 376.1 kg/h | 28.3 kg/h |
+| [Ingot preheaters](#preheater) | Natural gas | 400 °C | 25 % | 17 % | 1,724 kW | 456.3 kg/h | 255.3 kg/h | 52.3 kg/h |
+| [Ingot preheaters](#preheater) | Biomass syngas | 400 °C | 25 % | 17 % | 1,724 kW | 444.9 kg/h | 451.4 kg/h | 92.5 kg/h |
+
+: Oxy-fuel furnace models, per 1,000 kW of useful heat. The losses are fractions of the fuel. {.striped}
+
+## Key figures
+
+Minimum utility requirements of the unit on its own, from its heat streams. The scale factor *f* multiplies every duty and flow on this page, as the optimization does with the unit's size. The furnace is a source of heat: its useful heat appears as cold utility of the unit on its own, which the processes it heats take up in the heat cascade.
+
+{{< model-viewer JSON/FurnacePrehNGOxy.json view="summary" >}}
+
+### Flows
+
+{{< model-viewer JSON/FurnacePrehNGOxy.json view="flows" >}}
+
+## Model
+
+Throughout this page, names written like `Q_demand` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+
+**Fuel and losses.** The furnace delivers a useful heat, `Furnace_natGas_LOAD`, 1,000 kW at its reference size. Part of the heat of the fuel is lost through the walls, `walllossfactor`, and with the hot gas that escapes from the furnace, `hotgasescfactor`, 10 % each; the fuel demand, `Q_demand`, is the useful heat divided by what is left, 1,250 kW of natural gas, and the losses, `Furnace_natGas_WALL` and `Furnace_natGas_ESC`, are 125 kW each.
+
+**Flame and flue gas.** The adiabatic flame temperature of natural gas burnt with the stoichiometric amount of oxygen, `Tad`, 2,810 °C (Hysys and flame temperature tables), is corrected for the excess oxygen, `a`, 2 %, and for the recycle of CO~2~, `recyCO2factor`, which is 0 by default: `Tad_corr` is 2,799 °C. The heat of the flue gas is taken as proportional to its temperature, from `Tad_corr` down to `To`, 25 °C, and split into radiant heat, from the flame down to the radiant section at `Trad`, 1,100 °C, 612.5 kW; convective heat from `Trad` to `Troof`, 400 °C, 252.4 kW; convective heat recovered from `Troof` to the stack at `Tstack`, 100 °C, 108.2 kW; and the heat of the stack, cooled to 30 °C to condense its water, 27.0 kW. The oxygen is preheated from 25 to 26 °C, `Tprin`, a negligible load.
+
+**Oxygen and CO~2~.** The fuel needs 2 mol of oxygen per mol of methane, `molratst`, 4 kg per kg (`v`), with 2 % excess: 330.8 kg/h of oxygen, `Oxygen`, for a higher heating value, `HHV`, of 55.5 MJ/kg. Each kg of methane gives 2.75 kg of CO~2~, 223.0 kg/h in all. The CO~2~ of the fuel lost with the escaping hot gas, `EmitCO2Flow`, 22.3 kg/h, is emitted; the rest, `CaptureCO2Flow`, 200.7 kg/h, is captured once the flue gas is condensed.
+
+**Investment cost.** The oxy-fuel furnace costs 250 EUR per kW installed, `Spec_heaterOxyCost_installed`, and its installed power is 2.5 times its average power, `inst2avgratio`, as inferred from the measured consumption of natural gas: 625 EUR per kW of fuel. Annualized over `n` = 25 years at `i` = 6 %, this gives `Cinv2_NGOxyFur`, 61,115 EUR/year.
+
+{{< model-viewer JSON/FurnacePrehNGOxy.json view="equations" >}}
+
+### Using the model
+
+The furnace is a utility sized from 0 to 400 times its reference useful heat, 400 MW. It takes the natural gas from the `CH4_LP` layer, in kW, which the unit `Decompression_CH4` fills from the `CH4` layer of the gas grid, and the oxygen at 1 bar and 30 °C from the `oxyvent` layer, which an air separation unit, such as the [cryogenic ASU](../../../1-EnergyTechnologies/AirSeparation/CryoASU/index.qmd), or an [alkaline electrolyser](../../Electrochemical/LowTElectrolysis/index.qmd) must fill. The captured CO~2~ leaves on the `CO2` layer, for the [CO~2~ injection](../CO2injection/index.qmd) or [mineralization](../CO2Mineralisation/index.qmd) models or a use of CO~2~, and the CO~2~ emitted on `EnvCO2Em`. Change `Tad`, `Trad`, `Troof` and the loss factors to those of the furnace to model.
+
+### Modelling choices
+
+**Heat losses.** The heat of the escaping hot gas is all dissipated at 30 °C in the separate heat cascade `LGWH`, as is the radiant and convective part of the wall loss. The parts of the wall loss below `Troof`, 13.5 kW from 400 to 100 °C and 3.4 kW from 100 to 30 °C, remain in the default cascade, where they can be recovered with the flue gas.
+
+**CO~2~ purity.** The captured CO~2~ is counted as pure: the excess oxygen, the argon and nitrogen of the oxygen and any air leaking into the furnace stay in it, and the energy to purify and compress it is left to the models that use or store it.
+
+**CO~2~ recycle.** The recycle of CO~2~ to moderate the flame, `recyCO2factor`, only lowers the flame temperature; it is 0 in all the files. The OSMOSE files also hold test units for the recycle, commented out, and their layers, which the JSON description leaves out.
+
+## Variables
+
+{{< model-viewer JSON/FurnacePrehNGOxy.json view="variables" >}}
+
+## Units and connectors
+
+{{< model-viewer JSON/FurnacePrehNGOxy.json view="unit" >}}
+
+## Heat integration
+
+The useful heat is delivered by four hot streams: the radiant heat at 1,100 °C, the convective heat from 1,100 to 400 °C, the heat recovered from 400 to 100 °C, and the condensation of the flue gas from 100 to 30 °C. The losses are dissipated at 30 °C in the cascade `LGWH`, apart from the low-temperature parts of the wall loss.
+
+### Heat streams
+
+{{< model-viewer JSON/FurnacePrehNGOxy.json view="streams" >}}
+
+### Composite curves
+
+{{< model-viewer JSON/FurnacePrehNGOxy.json view="cc" >}}
+
+### Grand composite curve
+
+{{< model-viewer JSON/FurnacePrehNGOxy.json view="gcc" >}}
+
+## Variants
+
+Each variant is a model of its own; its overview gives the key figures, the flows, the heat streams and the composite curves.
+
+### Biomass syngas {#syngas}
+
+The syngas furnace burns a syngas from biomass gasification with a lower heating value, `LHV`, of 14.4 MJ/kg and a molar mass of 19 kg/kmol, which needs 0.6 mol of oxygen per mol, 1.01 kg per kg, and gives 1.26 kg of CO~2~ per kg (Hysys). Its adiabatic flame temperature with oxygen, `Tad`, is 2,560 °C. For the same useful heat, it takes slightly less oxygen than natural gas, 322.5 kg/h, but gives 77 % more CO~2~, 394.3 kg/h, of which 354.8 kg/h are captured; this CO~2~ is biogenic, so capturing it removes CO~2~ from the atmosphere. The syngas comes from the `BiomSyngas` layer, in kW.
+
+{{< model-viewer JSON/FurnacePrehSyngOxy.json >}}
+
+### Furnaces of the sections {#sections}
+
+The furnaces of the sections of the aluminium plant differ from the base furnace by their losses and by the temperature of the flue gas when it leaves the section, `Troof`. Their radiant heat and the convective heat from 1,100 °C to `Troof` are in a separate heat cascade named after the section, so that they heat only the process of that section; the heat of the flue gas below `Troof` remains in the default cascade, for the rest of the plant. Each section has a natural gas and a syngas version.
+
+#### Annealing continuous line (ACL) {#acl}
+
+`Troof` 600 °C, wall loss 16 %, hot gas escape 23 %, heat cascade `Acl`. The OSMOSE file of the syngas version takes an adiabatic flame temperature of 1,881 °C instead of the 2,560 °C of the other syngas furnaces, which shifts the split of the useful heat towards convection.
+
+{{< model-viewer JSON/FurnacePrehNGOxyAcl.json >}}
+
+{{< model-viewer JSON/FurnacePrehSyngOxyAcl.json >}}
+
+#### BSO section {#bso}
+
+`Troof` 600 °C, wall loss 9 %, hot gas escape 1 %, heat cascade `Bso`.
+
+{{< model-viewer JSON/FurnacePrehNGOxyBso.json >}}
+
+{{< model-viewer JSON/FurnacePrehSyngOxyBso.json >}}
+
+#### Holding furnaces {#holder}
+
+`Troof` 760 °C, wall loss 50 %, hot gas escape 35 %, heat cascade `Holder`. With 85 % of the fuel lost, the holding furnaces need 6,667 kW of fuel per 1,000 kW of useful heat, and emit 35 % of their CO~2~. A second syngas version, `HolderPrime`, takes the flue gas out of the section at 1,000 °C, in the heat cascade `HolderPrime`.
+
+{{< model-viewer JSON/FurnacePrehNGOxyHolder.json >}}
+
+{{< model-viewer JSON/FurnacePrehSyngOxyHolder.json >}}
+
+{{< model-viewer JSON/FurnacePrehSyngOxyHolderPrime.json >}}
+
+#### Melting furnaces {#melter}
+
+`Troof` 1,000 °C, wall loss 15 %, hot gas escape 7 %, heat cascade `Melter`.
+
+{{< model-viewer JSON/FurnacePrehNGOxyMelter.json >}}
+
+{{< model-viewer JSON/FurnacePrehSyngOxyMelter.json >}}
+
+#### Ingot preheaters {#preheater}
+
+`Troof` 400 °C, wall loss 25 %, hot gas escape 17 %, heat cascade `Preheater`.
+
+{{< model-viewer JSON/FurnacePrehNGOxyPreheater.json >}}
+
+{{< model-viewer JSON/FurnacePrehSyngOxyPreheater.json >}}
+
+## Supplementary material
+
+The OSMOSE (Lua) implementation of each furnace, and its description in the Task XXIV JSON format:
+
+| Furnace | Natural gas | Biomass syngas |
+|:--|:--|:--|
+| Base | [FurnacePrehNGOxy_ET.lua](Osmoses/FurnacePrehNGOxy_ET.lua), [JSON](JSON/FurnacePrehNGOxy.json) | [FurnacePrehSyngOxy_ET.lua](Osmoses/FurnacePrehSyngOxy_ET.lua), [JSON](JSON/FurnacePrehSyngOxy.json) |
+| ACL | [FurnacePrehNGOxyAcl_ET.lua](Osmoses/FurnacePrehNGOxyAcl_ET.lua), [JSON](JSON/FurnacePrehNGOxyAcl.json) | [FurnacePrehSyngOxyAcl_ET.lua](Osmoses/FurnacePrehSyngOxyAcl_ET.lua), [JSON](JSON/FurnacePrehSyngOxyAcl.json) |
+| BSO | [FurnacePrehNGOxyBso_ET.lua](Osmoses/FurnacePrehNGOxyBso_ET.lua), [JSON](JSON/FurnacePrehNGOxyBso.json) | [FurnacePrehSyngOxyBso_ET.lua](Osmoses/FurnacePrehSyngOxyBso_ET.lua), [JSON](JSON/FurnacePrehSyngOxyBso.json) |
+| Holding furnaces | [FurnacePrehNGOxyHolder_ET.lua](Osmoses/FurnacePrehNGOxyHolder_ET.lua), [JSON](JSON/FurnacePrehNGOxyHolder.json) | [FurnacePrehSyngOxyHolder_ET.lua](Osmoses/FurnacePrehSyngOxyHolder_ET.lua), [JSON](JSON/FurnacePrehSyngOxyHolder.json); roof at 1,000 °C: [FurnacePrehSyngOxyHolderPrime_ET.lua](Osmoses/FurnacePrehSyngOxyHolderPrime_ET.lua), [JSON](JSON/FurnacePrehSyngOxyHolderPrime.json) |
+| Melting furnaces | [FurnacePrehNGOxyMelter_ET.lua](Osmoses/FurnacePrehNGOxyMelter_ET.lua), [JSON](JSON/FurnacePrehNGOxyMelter.json) | [FurnacePrehSyngOxyMelter_ET.lua](Osmoses/FurnacePrehSyngOxyMelter_ET.lua), [JSON](JSON/FurnacePrehSyngOxyMelter.json) |
+| Ingot preheaters | [FurnacePrehNGOxyPreheater_ET.lua](Osmoses/FurnacePrehNGOxyPreheater_ET.lua), [JSON](JSON/FurnacePrehNGOxyPreheater.json) | [FurnacePrehSyngOxyPreheater_ET.lua](Osmoses/FurnacePrehSyngOxyPreheater_ET.lua), [JSON](JSON/FurnacePrehSyngOxyPreheater.json) |
+
+: Files of the oxy-fuel furnace models. {.striped}
+
+## References
+
+{{< model-viewer JSON/FurnacePrehNGOxy.json view="references" >}}

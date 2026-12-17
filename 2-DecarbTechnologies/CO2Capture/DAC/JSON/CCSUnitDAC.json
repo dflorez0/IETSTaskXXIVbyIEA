@@ -1,0 +1,662 @@
+{
+    "header": {
+        "uid": "",
+        "name": "CCSUnitDAC",
+        "full_name": "Direct air capture with solid sorbents",
+        "ET_model_type": "regular",
+        "authors_and_contributors": "Dareen Dardor, EPFL IPESE research group",
+        "contact_info": "daniel.florezorrego@epfl.ch",
+        "creation_date": "",
+        "last_updated": "17.12.2026",
+        "status": "Maintained",
+        "version": "1.0",
+        "confidentiality": "Open",
+        "sharing_layer": "1",
+        "grade": "GRAY-BOX",
+        "reference_capacity": "1,000 kg/h of CO2 taken from the air (CO2intake_ref_LOAD)",
+        "TRL": "7",
+        "keywords": [
+            "Direct air capture",
+            "DAC",
+            "Solid sorbents",
+            "Negative emissions",
+            "Temperature-vacuum swing"
+        ],
+        "description": "Direct air capture on solid sorbents regenerated at 100 °C (Climeworks' technology): 6 MJ of heat and 0.25 kWh of electricity per kg of CO2.",
+        "DOI": "",
+        "main_related_publication": "Dardor, D., Flórez-Orrego, D., Ribeiro Domingos, M., Germanier, R., Margni, M., Maréchal, F., Techno-economic assessment of carbon capture, utilization, and storage pathways for decarbonizing secondary aluminium production. Manuscript submitted to the Journal of CO2 Utilization (2026)",
+        "references": "[1] Dardor, D., Flórez-Orrego, D., Ribeiro Domingos, M., Germanier, R., Margni, M., Maréchal, F., Techno-economic assessment of carbon capture, utilization, and storage pathways for decarbonizing secondary aluminium production. Manuscript submitted to the Journal of CO2 Utilization (2026);\n[2] Sievert et al. (2024); Young et al. (2023); Gutsch and Leker (2024); Fasihi et al. (2019); Beuttler et al. (2019); Bernal et al. (2018), as cited in the OSMOSE file;\n[3] Engineering Toolbox, Carbon dioxide - specific heat, https://www.engineeringtoolbox.com/carbon-dioxide-d_974.html;\n[4] Flórez-Orrego, D., Ribeiro Domingos, M., Nakashima, R.N., Teles dos Santos, M., de Oliveira Junior, S., Syngas purification by common solvents. In: Advances in Synthesis Gas: Methods, Technologies and Applications, Volume 2. Elsevier (2023), DOI: https://doi.org/10.1016/B978-0-323-91877-0.00018-0",
+        "software": "OSMOSE",
+        "software_file": "CCSUnitDAC_ET.lua",
+        "block_flow_diagram": "",
+        "url": "https://github.com/dflorez0/IETSTaskXXIVbyIEA/tree/main/2-DecarbTechnologies/CO2Capture/DAC",
+        "supplementary_material": "See SUPPL MATERIAL tab",
+        "hierarchy": "utility"
+    },
+    "variables": [
+        {
+            "var_name": "SpecPowerCons",
+            "type": "LITERATURE",
+            "full_name": "Specific electricity consumption",
+            "user_grade": "MANDATORY",
+            "value": 0.25,
+            "physical_unit": "kWh/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$e_{DAC}$",
+            "reference": "Climeworks-type DAC literature, via CCSUnitDAC_ET.lua",
+            "description": "Electricity per kg of CO2 captured, for the fans that move the air through the collectors"
+        },
+        {
+            "var_name": "SpecHeatCons",
+            "type": "LITERATURE",
+            "full_name": "Specific heat consumption",
+            "user_grade": "MANDATORY",
+            "value": 6.0,
+            "physical_unit": "MJ/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{DAC}$",
+            "reference": "Climeworks-type DAC literature, via CCSUnitDAC_ET.lua",
+            "description": "Heat per kg of CO2 captured to regenerate the sorbent"
+        },
+        {
+            "var_name": "CO2intake_ref_LOAD",
+            "type": "LITERATURE",
+            "full_name": "CO2 captured from the air",
+            "user_grade": "MANDATORY",
+            "value": 1000.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,air}$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Reference CO2 flow taken from the air"
+        },
+        {
+            "var_name": "dtmin_gas",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of gas streams",
+            "user_grade": "MANDATORY",
+            "value": 8.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,gas}/2$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Minimum temperature difference contribution of gas streams"
+        },
+        {
+            "var_name": "dtmin_liq",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of liquid streams",
+            "user_grade": "MANDATORY",
+            "value": 5.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,liq}/2$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Minimum temperature difference contribution of liquid streams"
+        },
+        {
+            "var_name": "dtmin_2ph",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of two-phase streams",
+            "user_grade": "MANDATORY",
+            "value": 2.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,2ph}/2$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Minimum temperature difference contribution of two-phase (condensing or evaporating) streams"
+        },
+        {
+            "var_name": "T_regen",
+            "type": "LITERATURE",
+            "full_name": "Regeneration temperature",
+            "user_grade": "MANDATORY",
+            "value": 100.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{regen}$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Temperature of the sorbent regeneration (temperature-vacuum swing)"
+        },
+        {
+            "var_name": "T_amb",
+            "type": "CONTEXT",
+            "full_name": "Ambient temperature",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{amb}$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Temperature the released CO2 is cooled to"
+        },
+        {
+            "var_name": "Cp_CO2",
+            "type": "LITERATURE",
+            "full_name": "Heat capacity of CO2",
+            "user_grade": "MANDATORY",
+            "value": 0.8825,
+            "physical_unit": "kJ/(kg·K)",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{p,CO_2}$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Average heat capacity of CO2 between 25 and 100 °C (Engineering Toolbox)"
+        },
+        {
+            "var_name": "captureEfficiency",
+            "type": "LITERATURE",
+            "full_name": "Capture efficiency",
+            "user_grade": "MANDATORY",
+            "value": 1.0,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\eta_{cap}$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Fraction of the CO2 taken from the air that is delivered: 100 %, since nothing is released through a stack"
+        },
+        {
+            "var_name": "Spec_CCSCost",
+            "type": "LITERATURE",
+            "full_name": "Specific investment cost",
+            "user_grade": "MANDATORY",
+            "value": 4562500.0,
+            "physical_unit": "EUR/(t/day)",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{inv}$",
+            "reference": "Climeworks-type DAC literature, via CCSUnitDAC_ET.lua",
+            "description": "Investment per t/day of CO2 captured, from the Mammoth plant and other industrial estimates, about 1,000 EUR per t/year of CO2; current prices, without CEPCI update"
+        },
+        {
+            "var_name": "n",
+            "type": "CONTEXT",
+            "full_name": "Lifetime",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Economic lifetime of the unit"
+        },
+        {
+            "var_name": "i",
+            "type": "CONTEXT",
+            "full_name": "Interest rate",
+            "user_grade": "MANDATORY",
+            "value": 0.06,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$i$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Interest rate used to annualize the investment"
+        },
+        {
+            "var_name": "CO2AirCaptured_ref_LOAD",
+            "type": "CALCULATED",
+            "full_name": "CO2 captured",
+            "user_grade": "MANDATORY",
+            "value": 1000.0,
+            "physical_unit": "kg/h",
+            "formula": "CO2intake_ref_LOAD*captureEfficiency",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,cap}$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "CO2 captured from the air and delivered"
+        },
+        {
+            "var_name": "HeatCons",
+            "type": "CALCULATED",
+            "full_name": "Regeneration heat",
+            "user_grade": "MANDATORY",
+            "value": 1666.6666666666667,
+            "physical_unit": "kW",
+            "formula": "SpecHeatCons*1000*CO2AirCaptured_ref_LOAD/3600",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{regen}$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Heat to regenerate the sorbent, at the regeneration temperature"
+        },
+        {
+            "var_name": "PowerCons",
+            "type": "CALCULATED",
+            "full_name": "Electricity demand",
+            "user_grade": "MANDATORY",
+            "value": 250.0,
+            "physical_unit": "kW",
+            "formula": "SpecPowerCons*CO2AirCaptured_ref_LOAD",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{DAC}$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Electricity of the fans"
+        },
+        {
+            "var_name": "CO2cool",
+            "type": "CALCULATED",
+            "full_name": "CO2 cooling",
+            "user_grade": "MANDATORY",
+            "value": 18.385416666666668,
+            "physical_unit": "kW",
+            "formula": "CO2AirCaptured_ref_LOAD*Cp_CO2*(T_regen-T_amb)/3600",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{CO_2}$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Heat released by cooling the CO2 from the regeneration to the ambient temperature"
+        },
+        {
+            "var_name": "Annuity",
+            "type": "CALCULATED",
+            "full_name": "Annualization factor",
+            "user_grade": "MANDATORY",
+            "value": 0.07822671821227395,
+            "physical_unit": "-",
+            "formula": "(i*(i+1)**n)/((i+1)**n-1)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$a$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Capital recovery factor: (i(1+i)^n)/((1+i)^n-1)"
+        },
+        {
+            "var_name": "Cinv2_CCS",
+            "type": "CALCULATED",
+            "full_name": "Annualized investment",
+            "user_grade": "MANDATORY",
+            "value": 8565825.644243997,
+            "physical_unit": "EUR/year",
+            "formula": "Spec_CCSCost*CO2AirCaptured_ref_LOAD*24/1000*Annuity",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_{DAC}$",
+            "reference": "CCSUnitDAC_ET.lua",
+            "description": "Annualized investment: specific cost times the CO2 captured in t/day"
+        }
+    ],
+    "units": [
+        {
+            "unit_description": "Direct air capture on amine-functionalized solid sorbents regenerated at 100 °C by temperature-vacuum swing (Climeworks' technology). Per 1,000 kg/h of CO2 taken from the air, the unit needs 1,667 kW of regeneration heat at 100 °C and 250 kW of electricity, and releases 18 kW when the CO2 is cooled to 25 °C.",
+            "unit_info": {
+                "unit_name": "DACUnit",
+                "full_name": "Direct air capture with solid sorbents",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 1000000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes CO2 from the air (layer EnvCO2Em) and electricity, and delivers the captured CO2.",
+            "connectors": [
+                {
+                    "name": "CO2_FROM_AIR",
+                    "full_name": "CO2 taken from the air",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1000.0,
+                        "formula": "=CO2intake_ref_LOAD",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 removed from the atmosphere (layer EnvCO2Em, taken in)"
+                },
+                {
+                    "name": "CO2",
+                    "full_name": "Captured CO2",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1000.0,
+                        "formula": "=CO2AirCaptured_ref_LOAD",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "Yes",
+                    "description": "Captured CO2 (layer CO2)"
+                },
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 250.0,
+                        "formula": "=PowerCons",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Electricity of the fans (layer Elec)"
+                }
+            ],
+            "heat_streams_description": "The regeneration heat is a cold stream of the separate heat cascade DAC, and the CO2 cooling a hot stream of the separate heat cascade Envair: only units with streams in these cascades, such as a heat pump or waste heat, exchange heat with them.",
+            "heat_streams": [
+                {
+                    "name": "qt_ccs",
+                    "full_name": "Sorbent regeneration",
+                    "description": "Heat to regenerate the sorbent at 100 °C",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": 100.0,
+                        "formula": "=T_regen",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 100.0,
+                        "formula": "=T_regen",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 1666.6666666666667,
+                        "formula": "=HeatCons",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.0,
+                        "formula": "=dtmin_2ph",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DAC",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "qt_co2_cool",
+                    "full_name": "CO2 cooling",
+                    "description": "Cooling of the released CO2 from 100 to 25 °C",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 100.0,
+                        "formula": "=T_regen",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 25.0,
+                        "formula": "=T_amb",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 18.385416666666668,
+                        "formula": "=CO2cool",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_gas",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "Envair",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "One DAC plant, whose investment is proportional to the CO2 captured.",
+            "equipments": [
+                {
+                    "name": "DACUnit_investment",
+                    "full_name": "Investment of the DAC plant",
+                    "type": "Asset",
+                    "subtype": "",
+                    "reference": "",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 1000.0,
+                        "formula": "=CO2AirCaptured_ref_LOAD",
+                        "unit": "kg/h"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 25.0,
+                        "formula": "=n",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": 2024,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": 109500000.0,
+                        "formula": "=Spec_CCSCost*CO2AirCaptured_ref_LOAD*24/1000",
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.06,
+                        "formula": "=i",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized investment",
+                            "value": 8565825.644243997,
+                            "formula": "=Cinv2_CCS",
+                            "unit": "EUR/year"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        }
+    ],
+    "custom_constraints": [
+        {
+            "name": "",
+            "equation": "",
+            "type": ""
+        }
+    ]
+}

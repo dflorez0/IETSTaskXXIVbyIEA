@@ -1,0 +1,82 @@
+# Direct air capture {.unnumbered}
+
+{{< model-viewer JSON/CCSUnitDAC.json view="card" >}}
+
+## Description
+
+Direct air capture (DAC) takes CO~2~ from the ambient air rather than from a flue gas. In the low-temperature process of Climeworks, fans blow air through filters of a solid amine sorbent that binds the CO~2~; once the sorbent is saturated, the filter is closed, put under vacuum and heated to about 100 °C, and releases nearly pure CO~2~. As the air holds only about 0.04 % of CO~2~, DAC needs much more energy per tonne than capture from a flue gas, mostly low-temperature heat for the regeneration, but it can be placed anywhere and, combined with storage, removes CO~2~ from the atmosphere.
+
+The model, by Dareen Dardor (EPFL IPESE), is a black box of a solid-sorbent DAC plant, used in the assessment of carbon capture, use and storage pathways for secondary aluminium production of Dardor et al. (2026). Per 1,000 kg/h of CO~2~ taken from the air, it takes 1,667 kW of heat at 100 °C, 6 MJ/kg, and 250 kW of electricity, 0.25 kWh/kg. A second version takes the regeneration heat from the waste heat of a geothermal power plant, as at the Hellisheiði plant in Iceland that supplies Climeworks:
+
+| Model | Source of the regeneration heat | Electricity | Heat demand at 100 °C | CO~2~ cooling |
+|:--|:--|--:|--:|--:|
+| DAC | A unit of the `DAC` heat cascade, from another model | 250.0 kW | 1,666.7 kW | 18.4 kW, cascade `Envair` |
+| [DAC with geothermal heat](#geopp) | Geothermal water, 150 → 107.5 °C, free of charge | 251.2 kW | 1,666.7 kW | 18.4 kW, default cascade |
+
+: Versions of the DAC model, per 1,000 kg/h of CO~2~ captured. {.striped}
+
+## Key figures
+
+Flows and duties of the unit at its reference size. The scale factor *f* multiplies every duty and flow on this page, as the optimization does with the unit's size. The regeneration heat is in the heat cascade `DAC` and the cooling of the CO~2~ in the cascade `Envair`, so the minimum utilities of the default cascade are zero (see [Heat integration](#heat-integration)).
+
+{{< model-viewer JSON/CCSUnitDAC.json view="summary" >}}
+
+### Flows
+
+{{< model-viewer JSON/CCSUnitDAC.json view="flows" >}}
+
+## Model
+
+Throughout this page, names written like `HeatCons` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+
+**Energy.** The specific heat, `SpecHeatCons`, 6 MJ/kg, and electricity, `SpecPowerCons`, 0.25 kWh/kg, of the DAC plant come from the literature cited in the OSMOSE file (Sievert et al., 2024; Young et al., 2023; Gutsch and Leker, 2024; Fasihi et al., 2019; Beuttler et al., 2019; Bernal et al., 2018). With the capture efficiency, `captureEfficiency`, set to 1, as the plant has no stack, they give the regeneration heat, `HeatCons`, 1,666.7 kW at `T_regen` = 100 °C, and the electricity demand, `PowerCons`, 250 kW. The CO~2~ released by the sorbent is cooled from 100 to 25 °C with an average heat capacity, `Cp_CO2`, of 0.8825 kJ/(kg·K): 18.4 kW.
+
+**Investment cost.** The specific investment, `Spec_CCSCost`, 4.56 MEUR per t/day of CO~2~, is based on the Mammoth plant of Climeworks and other industrial estimates. It is a current price, so no CEPCI correction is applied. Annualized over `n` = 25 years at `i` = 6 %, it gives `Cinv2_CCS`, 8.57 MEUR/year, or about 980 EUR per tonne of CO~2~ captured, in line with the 1,000 EUR/t estimated by ETH Zurich and Climeworks according to the OSMOSE file.
+
+{{< model-viewer JSON/CCSUnitDAC.json view="equations" >}}
+
+### Using the model
+
+The unit is a utility sized from 0 to 1,000,000 times its reference flow of 1,000 kg/h. It takes the CO~2~ from the `EnvCO2Em` layer, the layer to which the other models of the database emit their CO~2~, so the CO~2~ it captures offsets emissions on that layer; the captured CO~2~ leaves on the `CO2` layer, for use or storage, and the electricity comes from the `Elec` layer.
+
+### Modelling choices
+
+**Regeneration heat.** The regeneration heat is a cold stream in the separate heat cascade `DAC`, so that it can be supplied only by units that have hot streams in that cascade, such as the geothermal water of the [second version](#geopp), and not by the waste heat of the processes in the default cascade. With the base model alone, nothing supplies it: the case study must add a unit with a hot stream in the cascade `DAC`, hotter than 100 °C by the minimum temperature difference.
+
+**CO~2~ cooling.** The cooling of the CO~2~ is in the separate cascade `Envair`, which no other unit of the file uses; the OSMOSE file notes that it is kept apart so that this heat could later be pumped back to the regeneration.
+
+## Variables
+
+{{< model-viewer JSON/CCSUnitDAC.json view="variables" >}}
+
+## Units and connectors
+
+{{< model-viewer JSON/CCSUnitDAC.json view="unit" >}}
+
+## Heat integration
+
+The regeneration of the sorbent is a cold stream at 100 °C, 1,666.7 kW, in the heat cascade `DAC`; the cooling of the CO~2~ is a hot stream from 100 to 25 °C, 18.4 kW, in the cascade `Envair`. Neither is in the default cascade, so the key figures and composite curves of the default cascade do not include them.
+
+### Heat streams
+
+{{< model-viewer JSON/CCSUnitDAC.json view="streams" >}}
+
+## DAC with geothermal heat {#geopp}
+
+In the second version, the regeneration heat comes free of charge from a nearby geothermal power plant. The unit `GeoPP`, with no cost, supplies the 1,666.7 kW of the `DAC` cascade with geothermal water cooled from 150 to 107.5 °C, the lowest outlet temperature that keeps the minimum temperature difference with the regeneration at 100 °C. With an average heat capacity of 4.255 kJ/(kg·K), this takes 9.22 kg/s of water, whose pumping against a pressure drop of 1 bar with an efficiency of 80 % adds 1.15 kW to the electricity of the DAC plant: 251.2 kW in all. The cooling of the CO~2~ is moved to the default heat cascade, where it can be integrated with the other units of the case study.
+
+{{< model-viewer JSON/CCSUnitDACGeoPP.json >}}
+
+## Supplementary material
+
+| File | Content |
+|:--|:--|
+| [CCSUnitDAC_ET.lua](Osmoses/CCSUnitDAC_ET.lua) | OSMOSE (Lua) implementation of the DAC model |
+| [CCSUnitDAC.json](JSON/CCSUnitDAC.json) | DAC model description in the Task XXIV JSON format |
+| [CCSUnitDACGeoPP_ET.lua](Osmoses/CCSUnitDACGeoPP_ET.lua) | OSMOSE (Lua) implementation of the DAC model with geothermal heat |
+| [CCSUnitDACGeoPP.json](JSON/CCSUnitDACGeoPP.json) | DAC model with geothermal heat, in the Task XXIV JSON format |
+| [Syngas purification by common solvents](https://doi.org/10.1016/B978-0-323-91877-0.00018-0) | Book chapter on CO~2~ removal from gases (Flórez-Orrego et al., 2023) |
+
+## References
+
+{{< model-viewer JSON/CCSUnitDAC.json view="references" >}}

@@ -1,0 +1,640 @@
+{
+    "header": {
+        "uid": "",
+        "name": "CO2_inject",
+        "full_name": "CO2 compression for injection",
+        "ET_model_type": "regular",
+        "authors_and_contributors": "Daniel Flórez-Orrego, EPFL IPESE research group",
+        "contact_info": "daniel.florezorrego@epfl.ch",
+        "creation_date": "",
+        "last_updated": "17.12.2026",
+        "status": "Maintained",
+        "version": "1.0",
+        "confidentiality": "Open",
+        "sharing_layer": "1",
+        "grade": "GRAY-BOX",
+        "reference_capacity": "1 kg/h of CO2 (massflow)",
+        "TRL": "9",
+        "keywords": [
+            "CO2 compression",
+            "CO2 injection",
+            "CO2 storage",
+            "CCS"
+        ],
+        "description": "Compression of captured CO2 from 1 to 150 bar for injection, with the isothermal ideal-gas work at 75 % efficiency (0.105 kWh per kg of CO2). The compressor cost comes from the OSMOSE equipmentcost library.",
+        "DOI": "",
+        "main_related_publication": "Dardor, D., Flórez-Orrego, D., Ribeiro Domingos, M., Germanier, R., Margni, M., Maréchal, F., Techno-economic assessment of carbon capture, utilization, and storage pathways for decarbonizing secondary aluminium production. Manuscript submitted to the Journal of CO2 Utilization (2026)",
+        "references": "[1] Dardor, D., Flórez-Orrego, D., Ribeiro Domingos, M., Germanier, R., Margni, M., Maréchal, F., Techno-economic assessment of carbon capture, utilization, and storage pathways for decarbonizing secondary aluminium production. Manuscript submitted to the Journal of CO2 Utilization (2026)",
+        "software": "OSMOSE",
+        "software_file": "CO2_inject_ET.lua",
+        "block_flow_diagram": "",
+        "url": "https://github.com/dflorez0/IETSTaskXXIVbyIEA/tree/main/2-DecarbTechnologies/CO2Capture/CO2injection",
+        "supplementary_material": "See SUPPL MATERIAL tab",
+        "hierarchy": "utility"
+    },
+    "variables": [
+        {
+            "var_name": "massflow",
+            "type": "LITERATURE",
+            "full_name": "CO2 flow",
+            "user_grade": "MANDATORY",
+            "value": 1.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Reference CO2 flow of the model: 1 kg/h"
+        },
+        {
+            "var_name": "P_in",
+            "type": "LITERATURE",
+            "full_name": "Inlet pressure",
+            "user_grade": "MANDATORY",
+            "value": 1.0,
+            "physical_unit": "bar",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$P_{in}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Pressure of the CO2 entering the compressor"
+        },
+        {
+            "var_name": "P_out",
+            "type": "LITERATURE",
+            "full_name": "Outlet pressure",
+            "user_grade": "MANDATORY",
+            "value": 150.0,
+            "physical_unit": "bar",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$P_{out}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Pressure of the compressed CO2"
+        },
+        {
+            "var_name": "T_in",
+            "type": "LITERATURE",
+            "full_name": "Inlet temperature",
+            "user_grade": "MANDATORY",
+            "value": 300.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Temperature of the CO2 entering each compressor stage (intercooled)"
+        },
+        {
+            "var_name": "eff_comp",
+            "type": "LITERATURE",
+            "full_name": "Compressor efficiency",
+            "user_grade": "MANDATORY",
+            "value": 0.75,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\eta_{comp}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Isothermal efficiency of the compression"
+        },
+        {
+            "var_name": "R_CO2",
+            "type": "LITERATURE",
+            "full_name": "Gas constant of CO2",
+            "user_grade": "MANDATORY",
+            "value": 188.95,
+            "physical_unit": "J/(kg·K)",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$R_{CO_2}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Specific gas constant of CO2"
+        },
+        {
+            "var_name": "k_CO2",
+            "type": "LITERATURE",
+            "full_name": "Heat capacity ratio of CO2",
+            "user_grade": "MANDATORY",
+            "value": 1.289,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$k_{CO_2}$",
+            "reference": "https://www.ohio.edu/mechanical/thermo/property_tables/gas/idealGas.html",
+            "description": "Ratio of the specific heats of CO2 (not used by the ideal-gas work)"
+        },
+        {
+            "var_name": "material_comp",
+            "type": "CONTEXT",
+            "full_name": "Compressor material",
+            "user_grade": "MANDATORY",
+            "value": "CS",
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$mat_{comp}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Material of construction for the cost of the compressor: CS carbon steel, SS stainless steel"
+        },
+        {
+            "var_name": "dtmin_intercool",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of the intercoolers",
+            "user_grade": "MANDATORY",
+            "value": 5.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,ic}/2$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Minimum temperature difference contribution of the intercoolers (the intercooling stream is commented out in the OSMOSE file)"
+        },
+        {
+            "var_name": "Mass_min_comp",
+            "type": "LITERATURE",
+            "full_name": "Minimum compressor size",
+            "user_grade": "MANDATORY",
+            "value": 4303.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{min}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Smallest CO2 flow of the cost linearization"
+        },
+        {
+            "var_name": "Mass_max_comp",
+            "type": "LITERATURE",
+            "full_name": "Maximum compressor size",
+            "user_grade": "MANDATORY",
+            "value": 28686.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{max}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Largest CO2 flow of the cost linearization"
+        },
+        {
+            "var_name": "maintenance",
+            "type": "CONTEXT",
+            "full_name": "Maintenance",
+            "user_grade": "MANDATORY",
+            "value": 0.05,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$f_{maint}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Yearly maintenance cost as a fraction of the investment"
+        },
+        {
+            "var_name": "i",
+            "type": "CONTEXT",
+            "full_name": "Interest rate",
+            "user_grade": "MANDATORY",
+            "value": 0.06,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$i$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Interest rate used to annualize the investment"
+        },
+        {
+            "var_name": "n",
+            "type": "CONTEXT",
+            "full_name": "Lifetime",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Economic lifetime of the unit"
+        },
+        {
+            "var_name": "spec_work_kwh",
+            "type": "CALCULATED",
+            "full_name": "Specific compression work",
+            "user_grade": "MANDATORY",
+            "value": 0.10519550431327637,
+            "physical_unit": "kWh/kg",
+            "formula": "(1/eff_comp)*R_CO2*T_in*ln(P_out/P_in)/1000/3600",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$w_{comp}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Electricity per kg of CO2: isothermal ideal-gas work R T ln(Pout/Pin) divided by the efficiency, about 0.1 kWh/kg"
+        },
+        {
+            "var_name": "spec_cool_kwh",
+            "type": "CALCULATED",
+            "full_name": "Specific intercooling",
+            "user_grade": "MANDATORY",
+            "value": 0.2,
+            "physical_unit": "kWh/kg",
+            "formula": "0.2",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{ic}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Heat rejected by the intercoolers per kg of CO2 from 1 to 150 bar (not used: the intercooling stream is commented out)"
+        },
+        {
+            "var_name": "Fmin_comp",
+            "type": "CALCULATED",
+            "full_name": "Minimum compressor power",
+            "user_grade": "MANDATORY",
+            "value": 452.65625506002823,
+            "physical_unit": "kW",
+            "formula": "spec_work_kwh*Mass_min_comp",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{min}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Power of the smallest compressor of the cost linearization"
+        },
+        {
+            "var_name": "Fmax_comp",
+            "type": "CALCULATED",
+            "full_name": "Maximum compressor power",
+            "user_grade": "MANDATORY",
+            "value": 3017.638236730646,
+            "physical_unit": "kW",
+            "formula": "spec_work_kwh*Mass_max_comp",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{max}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Power of the largest compressor of the cost linearization"
+        },
+        {
+            "var_name": "costMin_comp",
+            "type": "CALCULATED",
+            "full_name": "Cost of the smallest compressor",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{min}$",
+            "reference": "equipmentcost library (OSMOSE)",
+            "description": "Bare-module cost of the compressor of power Fmin_comp. Computed in OSMOSE by the equipmentcost library (centrifugal compressor, bare-module cost); the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "costMax_comp",
+            "type": "CALCULATED",
+            "full_name": "Cost of the largest compressor",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{max}$",
+            "reference": "equipmentcost library (OSMOSE)",
+            "description": "Bare-module cost of the compressor of power Fmax_comp. Computed in OSMOSE by the equipmentcost library (centrifugal compressor, bare-module cost); the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "costinv2_comp",
+            "type": "CALCULATED",
+            "full_name": "Variable investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR/kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{inv,2}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Slope of the linearized compressor cost: (C_max - C_min)/(Fmax_comp - Fmin_comp). Computed in OSMOSE by the equipmentcost library (centrifugal compressor, bare-module cost); the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "costinv1_comp",
+            "type": "CALCULATED",
+            "full_name": "Fixed investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{inv,1}$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Intercept of the linearized compressor cost: C_min - Fmin_comp c_inv,2. Computed in OSMOSE by the equipmentcost library (centrifugal compressor, bare-module cost); the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "Cinv1_comp",
+            "type": "CALCULATED",
+            "full_name": "Annualized fixed investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR/year",
+            "formula": "costinv1_comp*(i*((1+i)**n)/((1+i)**n-1))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_1$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Fixed investment times the capital recovery factor"
+        },
+        {
+            "var_name": "Cinv2_comp",
+            "type": "CALCULATED",
+            "full_name": "Annualized variable investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR/((kg/h)·year)",
+            "formula": "costinv2_comp*spec_work_kwh*(i*((1+i)**n)/((1+i)**n-1))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_2$",
+            "reference": "CO2_inject_ET.lua",
+            "description": "Variable investment per kW times the compression power per kg/h of CO2 (spec_work_kwh) and the capital recovery factor, so that it applies per kg/h of CO2, the size of the unit"
+        }
+    ],
+    "units": [
+        {
+            "unit_description": "Intercooled compression of the captured CO2 from 1 to 150 bar, the injection pressure. Its size is the CO2 flow in kg/h, from 0 to 10,000 t/h.",
+            "unit_info": {
+                "unit_name": "Compression_CO2",
+                "full_name": "CO2 compression for injection",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 10000000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes CO2 and electricity and delivers the CO2 to be injected (layer CO2inject, which can give credit for the sequestration). The OSMOSE file also declares the layers CO2CreditLayer and CO2Fossil, unused.",
+            "connectors": [
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 0.10519550431327637,
+                        "formula": "=spec_work_kwh",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Electricity of the compressor (layer Elec)"
+                },
+                {
+                    "name": "CO2",
+                    "full_name": "CO2 to compress",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": "=massflow",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": 1,
+                        "formula": null,
+                        "unit": "bar"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "Yes",
+                    "description": "Captured CO2 at 1 bar (layer CO2)"
+                },
+                {
+                    "name": "CO2_INJECTED",
+                    "full_name": "CO2 injected",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": "=massflow",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": 150,
+                        "formula": null,
+                        "unit": "bar"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(L)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 compressed to 150 bar for injection (layer CO2inject)"
+                }
+            ],
+            "heat_streams_description": "The intercooling (0.2 kWh per kg of CO2 from 90 to 40 °C) is commented out in the OSMOSE file: the unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "One centrifugal compressor whose bare-module cost is linearized between the smallest and the largest size (Mass_min_comp, Mass_max_comp); the fixed part is Cinv1 and the part proportional to the size Cinv2. The costs come from the OSMOSE equipmentcost library and are not reproduced here.",
+            "equipments": [
+                {
+                    "name": "Compression_CO2_investment",
+                    "full_name": "CO2 compressor",
+                    "type": "Asset",
+                    "subtype": "Centrifugal compressor",
+                    "reference": "equipmentcost library (OSMOSE)",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 1,
+                        "formula": "=massflow",
+                        "unit": "kg/h"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 25,
+                        "formula": "=n",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": null,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": null,
+                        "formula": null,
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.06,
+                        "formula": "=i",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized fixed investment (Cinv1)",
+                            "value": null,
+                            "formula": "=Cinv1_comp",
+                            "unit": "EUR/year"
+                        },
+                        {
+                            "parameter": "Annualized variable investment (Cinv2)",
+                            "value": null,
+                            "formula": "=Cinv2_comp",
+                            "unit": "EUR/((kg/h)·year)"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        }
+    ],
+    "custom_constraints": [
+        {
+            "name": "",
+            "equation": "",
+            "type": ""
+        }
+    ]
+}

@@ -1,0 +1,517 @@
+{
+    "header": {
+        "uid": "",
+        "name": "VPSA_capture",
+        "full_name": "Vacuum pressure swing adsorption CO2 capture",
+        "ET_model_type": "regular",
+        "authors_and_contributors": "",
+        "contact_info": "",
+        "creation_date": "",
+        "last_updated": "17.12.2026",
+        "status": "Maintained",
+        "version": "1.0",
+        "confidentiality": "Open",
+        "sharing_layer": "1",
+        "grade": "BLACK-BOX",
+        "reference_capacity": "1,000 kg/h of CO2 in the flue gas (co2_removal)",
+        "TRL": "6",
+        "keywords": [
+            "CO2 capture",
+            "Post-combustion",
+            "Adsorption",
+            "VPSA",
+            "Pressure swing"
+        ],
+        "description": "Black-box model of post-combustion CO2 capture by vacuum pressure swing adsorption: 0.145 kWh of electricity per kg of CO2 in the flue gas, 90 % capture, annualized capital cost of 13.32 USD per t of CO2.",
+        "DOI": "",
+        "main_related_publication": "",
+        "references": "[1] Flórez-Orrego, D., Ribeiro Domingos, M., Nakashima, R.N., Teles dos Santos, M., de Oliveira Junior, S., Syngas purification by common solvents. In: Advances in Synthesis Gas: Methods, Technologies and Applications, Volume 2. Elsevier (2023), DOI: https://doi.org/10.1016/B978-0-323-91877-0.00018-0",
+        "software": "OSMOSE",
+        "software_file": "VPSA_capture.lua",
+        "block_flow_diagram": "",
+        "url": "https://github.com/dflorez0/IETSTaskXXIVbyIEA/tree/main/2-DecarbTechnologies/CO2Capture/VPSA",
+        "supplementary_material": "See SUPPL MATERIAL tab",
+        "hierarchy": "utility"
+    },
+    "variables": [
+        {
+            "var_name": "add_VPSA",
+            "type": "CONTEXT",
+            "full_name": "Unit switch",
+            "user_grade": "MANDATORY",
+            "value": 0.0,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$add_{VPSA}$",
+            "reference": "VPSA_capture.lua",
+            "description": "1 adds the unit to the problem, 0 leaves it out (OSMOSE addToProblem)"
+        },
+        {
+            "var_name": "co2_removal",
+            "type": "LITERATURE",
+            "full_name": "CO2 in the flue gas",
+            "user_grade": "MANDATORY",
+            "value": 1000.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,in}$",
+            "reference": "VPSA_capture.lua",
+            "description": "Reference CO2 flow in the flue gas fed to the unit"
+        },
+        {
+            "var_name": "elec_spec",
+            "type": "LITERATURE",
+            "full_name": "Specific electricity consumption",
+            "user_grade": "MANDATORY",
+            "value": 0.145,
+            "physical_unit": "kWh/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$e_{VPSA}$",
+            "reference": "VPSA_capture.lua",
+            "description": "Electricity per kg of CO2 in the flue gas, for the vacuum pumps and blowers (131-185 kWh/t of CO2 in the literature)"
+        },
+        {
+            "var_name": "cap_eff",
+            "type": "LITERATURE",
+            "full_name": "Capture efficiency",
+            "user_grade": "MANDATORY",
+            "value": 0.9,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\eta_{cap}$",
+            "reference": "VPSA_capture.lua",
+            "description": "Fraction of the CO2 in the flue gas that is captured"
+        },
+        {
+            "var_name": "VPSA_cost",
+            "type": "LITERATURE",
+            "full_name": "Annualized capital cost per t of CO2",
+            "user_grade": "MANDATORY",
+            "value": 13.32,
+            "physical_unit": "USD/t",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{VPSA}$",
+            "reference": "VPSA_capture.lua",
+            "description": "Annualized capital cost per t of CO2 captured, 13.32 USD/t, for a flue gas flow of 568 kg/s"
+        },
+        {
+            "var_name": "Number_year_ws",
+            "type": "CONTEXT",
+            "full_name": "Lifetime",
+            "user_grade": "MANDATORY",
+            "value": 40.0,
+            "physical_unit": "year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n$",
+            "reference": "VPSA_capture.lua",
+            "description": "Economic lifetime of the unit"
+        },
+        {
+            "var_name": "Interest_rate_ws",
+            "type": "CONTEXT",
+            "full_name": "Interest rate",
+            "user_grade": "MANDATORY",
+            "value": 0.06,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$i$",
+            "reference": "VPSA_capture.lua",
+            "description": "Interest rate used to annualize the investment"
+        },
+        {
+            "var_name": "Annuity",
+            "type": "CALCULATED",
+            "full_name": "Annualization factor",
+            "user_grade": "MANDATORY",
+            "value": 0.0664615359206755,
+            "physical_unit": "-",
+            "formula": "(Interest_rate_ws*(Interest_rate_ws+1)**Number_year_ws)/((Interest_rate_ws+1)**Number_year_ws-1)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$a$",
+            "reference": "VPSA_capture.lua",
+            "description": "Capital recovery factor; the cost per t is already annualized, so the factor only converts it back to an investment"
+        },
+        {
+            "var_name": "elec_demand",
+            "type": "CALCULATED",
+            "full_name": "Electricity demand",
+            "user_grade": "MANDATORY",
+            "value": 145.0,
+            "physical_unit": "kW",
+            "formula": "co2_removal*elec_spec",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{VPSA}$",
+            "reference": "VPSA_capture.lua",
+            "description": "Electricity of the vacuum pumps and blowers"
+        },
+        {
+            "var_name": "co2_seq",
+            "type": "CALCULATED",
+            "full_name": "CO2 captured",
+            "user_grade": "MANDATORY",
+            "value": 900.0,
+            "physical_unit": "kg/h",
+            "formula": "co2_removal*cap_eff",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,cap}$",
+            "reference": "VPSA_capture.lua",
+            "description": "CO2 captured from the flue gas"
+        },
+        {
+            "var_name": "co2_rel",
+            "type": "CALCULATED",
+            "full_name": "CO2 released",
+            "user_grade": "MANDATORY",
+            "value": 99.99999999999997,
+            "physical_unit": "kg/h",
+            "formula": "co2_removal*(1-cap_eff)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,rel}$",
+            "reference": "VPSA_capture.lua",
+            "description": "CO2 not captured, released with the cleaned flue gas"
+        },
+        {
+            "var_name": "VPSA_inv",
+            "type": "CALCULATED",
+            "full_name": "Annualized investment",
+            "user_grade": "MANDATORY",
+            "value": 105014.87999999999,
+            "physical_unit": "USD/year",
+            "formula": "VPSA_cost*co2_seq/1000*8760",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_{VPSA}$",
+            "reference": "VPSA_capture.lua",
+            "description": "Annualized capital cost: the cost per t times the CO2 captured in t/year (8,760 h/year), in USD"
+        }
+    ],
+    "units": [
+        {
+            "unit_description": "Post-combustion capture of CO2 by vacuum pressure swing adsorption. Per 1,000 kg/h of CO2 in the flue gas, the unit captures 900 kg/h and takes 145 kW of electricity. The unit enters the problem only when add_VPSA is 1.",
+            "unit_info": {
+                "unit_name": "VPSA_capture",
+                "full_name": "Vacuum pressure swing adsorption CO2 capture",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 100000000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes the CO2 contained in the flue gas and electricity, and delivers the captured CO2; the CO2 not captured is released. The flows count the CO2 only.",
+            "connectors": [
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 145.0,
+                        "formula": "=elec_demand",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Electricity of the vacuum pumps and blowers (layer Elec)"
+                },
+                {
+                    "name": "CO2_IN_FLUE_GAS",
+                    "full_name": "CO2 in the flue gas",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1000.0,
+                        "formula": "=co2_removal",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 in the flue gas fed to the adsorbers (layer CO2inFlueGas)"
+                },
+                {
+                    "name": "CO2",
+                    "full_name": "Captured CO2",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 900.0,
+                        "formula": "=co2_seq",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "Yes",
+                    "description": "Captured CO2 (layer CO2)"
+                },
+                {
+                    "name": "CO2_EMISSION",
+                    "full_name": "CO2 emitted",
+                    "scope": "GLOBAL",
+                    "type": "EMISSIONS",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 99.99999999999997,
+                        "formula": "=co2_rel",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 not captured, released to the atmosphere (layer EnvCO2Em)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "One VPSA unit, whose annualized capital cost is proportional to the CO2 captured.",
+            "equipments": [
+                {
+                    "name": "VPSA_investment",
+                    "full_name": "Investment of the VPSA unit",
+                    "type": "Asset",
+                    "subtype": "",
+                    "reference": "",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 900.0,
+                        "formula": "=co2_seq",
+                        "unit": "kg/h"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 40.0,
+                        "formula": "=Number_year_ws",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": 2020,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": 1580085.0604075633,
+                        "formula": "=VPSA_inv/Annuity",
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.06,
+                        "formula": "=Interest_rate_ws",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized investment",
+                            "value": 105014.87999999999,
+                            "formula": "=VPSA_inv",
+                            "unit": "EUR/year"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        }
+    ],
+    "custom_constraints": [
+        {
+            "name": "",
+            "equation": "",
+            "type": ""
+        }
+    ]
+}

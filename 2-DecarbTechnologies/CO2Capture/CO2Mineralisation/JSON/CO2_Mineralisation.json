@@ -1,0 +1,4093 @@
+{
+    "header": {
+        "uid": "",
+        "name": "CO2_Mineralisation",
+        "full_name": "Ex-situ CO2 mineralization with serpentine",
+        "ET_model_type": "regular",
+        "authors_and_contributors": "Rafael Castro-Amoedo, Mouhannad Abou Daher (EPFL IPESE); contributor: Dareen Dardor (EPFL IPESE)",
+        "contact_info": "",
+        "creation_date": "",
+        "last_updated": "17.12.2026",
+        "status": "Maintained",
+        "version": "2.0",
+        "confidentiality": "Open",
+        "sharing_layer": "1",
+        "grade": "GRAY-BOX",
+        "reference_capacity": "1 t/h of CO2 mineralized (CO2Min_ref_LOAD)",
+        "TRL": "5",
+        "keywords": [
+            "CO2 mineralization",
+            "Carbonation",
+            "Serpentine",
+            "CO2 storage",
+            "CCUS",
+            "Magnesium carbonate"
+        ],
+        "description": "Ex-situ mineralization of captured CO2 by aqueous direct carbonation of heat-activated serpentine at 155 °C, giving magnesium carbonate and silica that can replace cement. The model has the CO2 compression, the grinding and thermal activation of the serpentine, the carbonation reactor, the cooling of the products, and the markets of the minerals and the solvent salts with their ecoinvent impacts.",
+        "DOI": "https://doi.org/10.1039/D3EE01803B",
+        "main_related_publication": "Castro-Amoedo, R., Granacher, J., Abou Daher, M., Maréchal, F., On the role of system integration in carbon capture and mineralization in achieving net-negative emissions in industrial sectors. Energy & Environmental Science 16 (2023), DOI: https://doi.org/10.1039/D3EE01803B",
+        "references": "[1] Castro-Amoedo, R., Granacher, J., Abou Daher, M., Maréchal, F., On the role of system integration in carbon capture and mineralization in achieving net-negative emissions in industrial sectors. Energy & Environmental Science 16 (2023), DOI: https://doi.org/10.1039/D3EE01803B;\n[2] Dardor, D., Flórez-Orrego, D., Ribeiro Domingos, M., Germanier, R., Margni, M., Maréchal, F., Techno-economic assessment of carbon capture, utilization, and storage pathways for decarbonizing secondary aluminium production. Manuscript submitted to the Journal of CO2 Utilization (2026);\n[3] O'Connor, W.K., et al., Aqueous mineral carbonation: mineral availability, pretreatment, reaction parametrics, and process studies. DOE/ARC-TR-04-002 (2005);\n[4] Eikeland, E., et al., Optimized carbonation of magnesium silicate mineral for CO2 storage. ACS Applied Materials & Interfaces 7 (2015) 5258-5264;\n[5] Pasquier, L.-C., et al., Technical & economic evaluation of a mineral carbonation process using southern Québec mining wastes for CO2 sequestration of raw flue gas with by-product recovery. International Journal of Greenhouse Gas Control 50 (2016) 147-157;\n[6] Ostovari, H., et al., Rock 'n' use of CO2: carbon footprint of carbon capture and utilization by mineralization. Sustainable Energy & Fuels 4 (2020);\n[7] Sipilä, J., Teir, S., Zevenhoven, R., Carbon dioxide sequestration by mineral carbonation: literature review update 2005-2007. Åbo Akademi University (2008);\n[8] Huijgen, W.J.J., Comans, R.N.J., Witkamp, G.-J., Cost evaluation of CO2 sequestration by aqueous mineral carbonation. Energy Conversion and Management 48 (2007) 1923-1935;\n[9] The Glosten Associates, Sodium hydroxide (NaOH) practicality study (2010)",
+        "software": "OSMOSE, Aspen Plus, ecoinvent",
+        "software_file": "CCS_Minerals_ET.lua, CCS_Serp_ET.lua, CCS_Serp_PreT_ET.lua",
+        "block_flow_diagram": "",
+        "url": "https://github.com/dflorez0/IETSTaskXXIVbyIEA/tree/main/2-DecarbTechnologies/CO2Capture/CO2Mineralisation",
+        "supplementary_material": "See SUPPL MATERIAL tab",
+        "hierarchy": "utility"
+    },
+    "variables": [
+        {
+            "var_name": "i",
+            "type": "CONTEXT",
+            "full_name": "Interest rate",
+            "user_grade": "MANDATORY",
+            "value": 0.06,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$i$",
+            "reference": "CCS_Minerals_ET.lua; CCS_Serp_ET.lua; CCS_Serp_PreT_ET.lua",
+            "description": "Interest rate (not used in this file)"
+        },
+        {
+            "var_name": "n",
+            "type": "CONTEXT",
+            "full_name": "Lifetime",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n$",
+            "reference": "CCS_Minerals_ET.lua; CCS_Serp_ET.lua; CCS_Serp_PreT_ET.lua",
+            "description": "Lifetime (not used in this file)"
+        },
+        {
+            "var_name": "Serpentine_cost",
+            "type": "LITERATURE",
+            "full_name": "Serpentine cost",
+            "user_grade": "MANDATORY",
+            "value": 24.0,
+            "physical_unit": "EUR/t",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{serp}$",
+            "reference": "Castro-Amoedo et al. (2023), SI",
+            "description": "Purchase cost of serpentine"
+        },
+        {
+            "var_name": "MgCO3_value",
+            "type": "LITERATURE",
+            "full_name": "MgCO3 value",
+            "user_grade": "MANDATORY",
+            "value": -200.0,
+            "physical_unit": "EUR/t",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{MgCO_3}$",
+            "reference": "Pasquier et al. (2016)",
+            "description": "Sale value of the magnesium carbonate (negative cost) (Pasquier et al., 2016, Table 1); 0 if it is only disposed of"
+        },
+        {
+            "var_name": "SiO2_value",
+            "type": "LITERATURE",
+            "full_name": "SiO2 value",
+            "user_grade": "MANDATORY",
+            "value": -50.0,
+            "physical_unit": "EUR/t",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{SiO_2}$",
+            "reference": "ecoinvent",
+            "description": "Sale value of the silica (negative cost), after the ecoinvent price of Portland cement (0.0541 EUR/kg); 0 if it is only disposed of"
+        },
+        {
+            "var_name": "Magnetite_value",
+            "type": "LITERATURE",
+            "full_name": "Magnetite value",
+            "user_grade": "MANDATORY",
+            "value": -30.0,
+            "physical_unit": "EUR/t",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{Fe_3O_4}$",
+            "reference": "Pasquier et al. (2016)",
+            "description": "Sale value of the magnetite (negative cost) (Pasquier et al., 2016, Table 1)"
+        },
+        {
+            "var_name": "NaCl_cost",
+            "type": "LITERATURE",
+            "full_name": "NaCl cost",
+            "user_grade": "MANDATORY",
+            "value": 120.0,
+            "physical_unit": "EUR/t",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{NaCl}$",
+            "reference": "Castro-Amoedo et al. (2023), SI",
+            "description": "Purchase cost of sodium chloride (Sigma-Aldrich, Honeywell; Castro-Amoedo et al., SI)"
+        },
+        {
+            "var_name": "NaHCO3_cost",
+            "type": "LITERATURE",
+            "full_name": "NaHCO3 cost",
+            "user_grade": "MANDATORY",
+            "value": 375.0,
+            "physical_unit": "EUR/t",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{NaHCO_3}$",
+            "reference": "Castro-Amoedo et al. (2023), SI; https://www.chemanalyst.com/Pricing-data/sodium-bicarbonate-1186",
+            "description": "Purchase cost of sodium bicarbonate (Castro-Amoedo et al., SI; ChemAnalyst 2024)"
+        },
+        {
+            "var_name": "Truck_distance",
+            "type": "LITERATURE",
+            "full_name": "Truck distance",
+            "user_grade": "MANDATORY",
+            "value": 60.0,
+            "physical_unit": "km",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$d_{truck}$",
+            "reference": "CCS_Minerals_ET.lua",
+            "description": "Distance the serpentine travels by lorry"
+        },
+        {
+            "var_name": "Train_distance",
+            "type": "LITERATURE",
+            "full_name": "Train distance",
+            "user_grade": "MANDATORY",
+            "value": 240.0,
+            "physical_unit": "km",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$d_{train}$",
+            "reference": "CCS_Minerals_ET.lua",
+            "description": "Distance the serpentine travels by freight train"
+        },
+        {
+            "var_name": "dtmin",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2",
+            "user_grade": "MANDATORY",
+            "value": 5.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min}/2$",
+            "reference": "CCS_Serp_ET.lua; CCS_Serp_PreT_ET.lua",
+            "description": "Minimum temperature difference contribution of the streams"
+        },
+        {
+            "var_name": "R_T",
+            "type": "LITERATURE",
+            "full_name": "Reactor temperature",
+            "user_grade": "MANDATORY",
+            "value": 155.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_R$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Temperature of the direct carbonation reactor"
+        },
+        {
+            "var_name": "R_Q",
+            "type": "LITERATURE",
+            "full_name": "Heat of carbonation",
+            "user_grade": "MANDATORY",
+            "value": -1116.31,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_R$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Heat released by the exothermic carbonation in the Aspen model (ΔH = -64 kJ/mol)"
+        },
+        {
+            "var_name": "R_M",
+            "type": "LITERATURE",
+            "full_name": "CO2 to the reactor",
+            "user_grade": "MANDATORY",
+            "value": 0.856,
+            "physical_unit": "t/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_R$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "CO2 mineralized in the Aspen model"
+        },
+        {
+            "var_name": "R_To",
+            "type": "LITERATURE",
+            "full_name": "Mineral outlet temperature",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{R,out}$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Temperature the MgCO3 and SiO2 are cooled to"
+        },
+        {
+            "var_name": "R_Qo",
+            "type": "LITERATURE",
+            "full_name": "Mineral cooling",
+            "user_grade": "MANDATORY",
+            "value": 108.6,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{R,out}$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Cooling of the minerals leaving the reactor in the Aspen model"
+        },
+        {
+            "var_name": "CO2Min_ref_LOAD",
+            "type": "LITERATURE",
+            "full_name": "Reference CO2 mineralized",
+            "user_grade": "MANDATORY",
+            "value": 1.0,
+            "physical_unit": "t/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,ref}$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Reference CO2 flow mineralized, the size of the reactor investment"
+        },
+        {
+            "var_name": "Reactor_eff",
+            "type": "LITERATURE",
+            "full_name": "Reactor efficiency",
+            "user_grade": "MANDATORY",
+            "value": 0.735,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\eta_R$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Conversion of the direct carbonation reactor; it raises the serpentine needed above the stoichiometric 2.1 t per t of CO2"
+        },
+        {
+            "var_name": "PostProcessing_Elec",
+            "type": "LITERATURE",
+            "full_name": "Post-processing electricity",
+            "user_grade": "MANDATORY",
+            "value": 53.0,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{post}$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Electricity of the solid-liquid separation (e.g. hydrocyclone) per t/h of CO2"
+        },
+        {
+            "var_name": "FmaxReactor",
+            "type": "LITERATURE",
+            "full_name": "Maximum reactor size",
+            "user_grade": "MANDATORY",
+            "value": 100.0,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$F_{max,R}$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Largest reactor, in t/h of CO2"
+        },
+        {
+            "var_name": "FminReactor",
+            "type": "LITERATURE",
+            "full_name": "Minimum reactor size",
+            "user_grade": "MANDATORY",
+            "value": 0.0,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$F_{min,R}$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Smallest reactor, in t/h of CO2"
+        },
+        {
+            "var_name": "Op_hours",
+            "type": "CONTEXT",
+            "full_name": "Operating hours",
+            "user_grade": "MANDATORY",
+            "value": 8760.0,
+            "physical_unit": "h/year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$t_{op}$",
+            "reference": "CCS_Serp_ET.lua; CCS_Serp_PreT_ET.lua",
+            "description": "Operating hours per year"
+        },
+        {
+            "var_name": "Spec_Reactor_Cost",
+            "type": "LITERATURE",
+            "full_name": "Specific reactor cost",
+            "user_grade": "MANDATORY",
+            "value": 58400.0,
+            "physical_unit": "EUR/(t/day)",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_R$",
+            "reference": "Huijgen et al. (2007)",
+            "description": "Reactor investment per t/day of CO2 sequestered (Huijgen et al., 2007), 2007 prices"
+        },
+        {
+            "var_name": "CEPCI_2020",
+            "type": "CONTEXT",
+            "full_name": "CEPCI 2020",
+            "user_grade": "MANDATORY",
+            "value": 596.2,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CEPCI_{2020}$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Chemical Engineering Plant Cost Index of 2020, the year the costs are updated to"
+        },
+        {
+            "var_name": "CEPCI_2007",
+            "type": "CONTEXT",
+            "full_name": "CEPCI 2007",
+            "user_grade": "MANDATORY",
+            "value": 525.4,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CEPCI_{2007}$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Chemical Engineering Plant Cost Index of 2007, the year of the cost data"
+        },
+        {
+            "var_name": "Serpentine_mass",
+            "type": "CALCULATED",
+            "full_name": "Serpentine demand",
+            "user_grade": "MANDATORY",
+            "value": 2.857142857142857,
+            "physical_unit": "t/h",
+            "formula": "2.1/Reactor_eff",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{serp}$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Activated serpentine per t of CO2: stoichiometric 2.1 t divided by the reactor efficiency"
+        },
+        {
+            "var_name": "RQ",
+            "type": "CALCULATED",
+            "full_name": "Specific heat of carbonation",
+            "user_grade": "MANDATORY",
+            "value": -1304.1004672897195,
+            "physical_unit": "kWh/t",
+            "formula": "R_Q/R_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_R$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Heat released per t of CO2 mineralized"
+        },
+        {
+            "var_name": "RQo",
+            "type": "CALCULATED",
+            "full_name": "Specific mineral cooling",
+            "user_grade": "MANDATORY",
+            "value": 126.86915887850466,
+            "physical_unit": "kWh/t",
+            "formula": "R_Qo/R_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{R,out}$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Cooling of the minerals per t of CO2 mineralized"
+        },
+        {
+            "var_name": "Annuity",
+            "type": "CALCULATED",
+            "full_name": "Annualization factor",
+            "user_grade": "MANDATORY",
+            "value": 0.07822671821227395,
+            "physical_unit": "-",
+            "formula": "(i*(i+1)**n)/((i+1)**n-1)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$a$",
+            "reference": "CCS_Serp_ET.lua; CCS_Serp_PreT_ET.lua",
+            "description": "Capital recovery factor"
+        },
+        {
+            "var_name": "Cinv2_Reactor",
+            "type": "CALCULATED",
+            "full_name": "Annualized reactor investment",
+            "user_grade": "MANDATORY",
+            "value": 124417.39472489129,
+            "physical_unit": "EUR/year",
+            "formula": "Spec_Reactor_Cost*CO2Min_ref_LOAD*24*(CEPCI_2020/CEPCI_2007)*Annuity",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_R$",
+            "reference": "CCS_Serp_ET.lua",
+            "description": "Specific cost times the CO2 in t/day, updated from 2007 to 2020 with the CEPCI and annualized"
+        },
+        {
+            "var_name": "MC_W",
+            "type": "LITERATURE",
+            "full_name": "Compressor power",
+            "user_grade": "MANDATORY",
+            "value": 382.498,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{MC}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Power of the multistage CO2 compressor in the Aspen model"
+        },
+        {
+            "var_name": "FG_M",
+            "type": "LITERATURE",
+            "full_name": "CO2 flow of the Aspen model",
+            "user_grade": "MANDATORY",
+            "value": 2.418,
+            "physical_unit": "t/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{FG}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "CO2 flow compressed in the Aspen model"
+        },
+        {
+            "var_name": "Air_Q1",
+            "type": "LITERATURE",
+            "full_name": "Duty of intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": -13.73,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{1}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Cooling after compressor stage 1 in the Aspen model (negative: heat released)"
+        },
+        {
+            "var_name": "Air_Q2",
+            "type": "LITERATURE",
+            "full_name": "Duty of intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": -93.93,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{2}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Cooling after compressor stage 2 in the Aspen model (negative: heat released)"
+        },
+        {
+            "var_name": "Air_Q3",
+            "type": "LITERATURE",
+            "full_name": "Duty of intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": -100.31,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{3}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Cooling after compressor stage 3 in the Aspen model (negative: heat released)"
+        },
+        {
+            "var_name": "Air_Q4",
+            "type": "LITERATURE",
+            "full_name": "Duty of intercooler 4",
+            "user_grade": "MANDATORY",
+            "value": -119.73,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{4}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Cooling after compressor stage 4 in the Aspen model (negative: heat released)"
+        },
+        {
+            "var_name": "MC_S1_Ti",
+            "type": "LITERATURE",
+            "full_name": "Inlet temperature of intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": 114.48,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{S1,in}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the CO2 leaving compressor stage 1"
+        },
+        {
+            "var_name": "MC_S1_To",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": 95.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{S1,out}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the CO2 leaving intercooler 1"
+        },
+        {
+            "var_name": "MC_S2_Ti",
+            "type": "LITERATURE",
+            "full_name": "Inlet temperature of intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": 234.2,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{S2,in}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the CO2 leaving compressor stage 2"
+        },
+        {
+            "var_name": "MC_S2_To",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": 110.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{S2,out}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the CO2 leaving intercooler 2"
+        },
+        {
+            "var_name": "MC_S3_Ti",
+            "type": "LITERATURE",
+            "full_name": "Inlet temperature of intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": 253.934,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{S3,in}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the CO2 leaving compressor stage 3"
+        },
+        {
+            "var_name": "MC_S3_To",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": 130.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{S3,out}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the CO2 leaving intercooler 3"
+        },
+        {
+            "var_name": "MC_S4_Ti",
+            "type": "LITERATURE",
+            "full_name": "Inlet temperature of intercooler 4",
+            "user_grade": "MANDATORY",
+            "value": 280.66,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{S4,in}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the CO2 leaving compressor stage 4"
+        },
+        {
+            "var_name": "MC_S4_To",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of intercooler 4",
+            "user_grade": "MANDATORY",
+            "value": 144.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{S4,out}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the CO2 leaving intercooler 4"
+        },
+        {
+            "var_name": "B5_Ti",
+            "type": "LITERATURE",
+            "full_name": "Activation inlet temperature",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{B5,in}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the ground serpentine entering the activation"
+        },
+        {
+            "var_name": "B5_To",
+            "type": "LITERATURE",
+            "full_name": "Activation temperature",
+            "user_grade": "MANDATORY",
+            "value": 600.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{B5,out}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the thermal activation (dehydroxylation) of the serpentine"
+        },
+        {
+            "var_name": "B5_Q",
+            "type": "LITERATURE",
+            "full_name": "Activation heat",
+            "user_grade": "MANDATORY",
+            "value": 484.5,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{B5}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Heat of the activation of the serpentine in the Aspen model"
+        },
+        {
+            "var_name": "Serp_M",
+            "type": "LITERATURE",
+            "full_name": "Serpentine flow of the Aspen model",
+            "user_grade": "MANDATORY",
+            "value": 2.0,
+            "physical_unit": "t/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{serp}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Serpentine flow of the Aspen model"
+        },
+        {
+            "var_name": "Cooling_Q",
+            "type": "LITERATURE",
+            "full_name": "Activated serpentine cooling",
+            "user_grade": "MANDATORY",
+            "value": 484.5,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{cool}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Cooling of the activated serpentine back to 25 °C in the Aspen model"
+        },
+        {
+            "var_name": "H3_Ti",
+            "type": "LITERATURE",
+            "full_name": "Preheating inlet temperature",
+            "user_grade": "MANDATORY",
+            "value": 29.7,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{H3,in}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the serpentine slurry entering the preheater"
+        },
+        {
+            "var_name": "H3_To",
+            "type": "LITERATURE",
+            "full_name": "Preheating outlet temperature",
+            "user_grade": "MANDATORY",
+            "value": 155.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{H3,out}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Temperature of the slurry entering the reactor"
+        },
+        {
+            "var_name": "H3_Q",
+            "type": "LITERATURE",
+            "full_name": "Preheating duty",
+            "user_grade": "MANDATORY",
+            "value": 109.7275,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{H3}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Heat to preheat the serpentine slurry to the reactor temperature in the Aspen model"
+        },
+        {
+            "var_name": "Pump_Serp",
+            "type": "LITERATURE",
+            "full_name": "Slurry pump power",
+            "user_grade": "MANDATORY",
+            "value": 9.578,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{pump}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Power of the slurry pump in the Aspen model"
+        },
+        {
+            "var_name": "Captured_CO2",
+            "type": "LITERATURE",
+            "full_name": "Reference CO2 mineralized",
+            "user_grade": "MANDATORY",
+            "value": 1000.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Reference mineralization capacity, 1 t/h"
+        },
+        {
+            "var_name": "Factory_lifetime",
+            "type": "LITERATURE",
+            "full_name": "Factory lifetime",
+            "user_grade": "MANDATORY",
+            "value": 50.0,
+            "physical_unit": "year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n_{fac}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Lifetime of the mineralization factory, for its construction impacts"
+        },
+        {
+            "var_name": "Mass_min_MC",
+            "type": "LITERATURE",
+            "full_name": "Minimum compressor size",
+            "user_grade": "MANDATORY",
+            "value": 150.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{MC,min}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Smallest CO2 flow of the compressor cost linearization"
+        },
+        {
+            "var_name": "Mass_max_MC",
+            "type": "LITERATURE",
+            "full_name": "Maximum compressor size",
+            "user_grade": "MANDATORY",
+            "value": 1500.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{MC,max}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Largest CO2 flow of the compressor cost linearization"
+        },
+        {
+            "var_name": "Pump_P",
+            "type": "LITERATURE",
+            "full_name": "Pump pressure",
+            "user_grade": "MANDATORY",
+            "value": 100.0,
+            "physical_unit": "barg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$P_{pump}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Discharge pressure of the slurry pump"
+        },
+        {
+            "var_name": "Mass_min_Pump",
+            "type": "LITERATURE",
+            "full_name": "Minimum pump size",
+            "user_grade": "MANDATORY",
+            "value": 0.5,
+            "physical_unit": "t/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{P,min}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Smallest slurry flow of the pump cost linearization"
+        },
+        {
+            "var_name": "Mass_max_Pump",
+            "type": "LITERATURE",
+            "full_name": "Maximum pump size",
+            "user_grade": "MANDATORY",
+            "value": 30.0,
+            "physical_unit": "t/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{P,max}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Largest slurry flow of the pump cost linearization"
+        },
+        {
+            "var_name": "Scaling_min_Pump",
+            "type": "LITERATURE",
+            "full_name": "Minimum pump scaling",
+            "user_grade": "MANDATORY",
+            "value": 0.0,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$s_{min}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Scaling factor of the smallest pretreatment unit"
+        },
+        {
+            "var_name": "Scaling_max_Pump",
+            "type": "LITERATURE",
+            "full_name": "Maximum pump scaling",
+            "user_grade": "MANDATORY",
+            "value": 10.0,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$s_{max}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Scaling factor of the largest pretreatment unit"
+        },
+        {
+            "var_name": "CS_material",
+            "type": "CONTEXT",
+            "full_name": "Material",
+            "user_grade": "MANDATORY",
+            "value": "CS",
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$mat$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Material of construction for the costs: CS carbon steel"
+        },
+        {
+            "var_name": "MCW",
+            "type": "CALCULATED",
+            "full_name": "Specific compression power",
+            "user_grade": "MANDATORY",
+            "value": 158.18775847808104,
+            "physical_unit": "kWh/t",
+            "formula": "MC_W/FG_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$w_{MC}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Compressor power per t of CO2"
+        },
+        {
+            "var_name": "CO2Q1",
+            "type": "CALCULATED",
+            "full_name": "Specific duty of intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": -5.678246484698097,
+            "physical_unit": "kWh/t",
+            "formula": "Air_Q1/FG_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{1}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Duty of intercooler 1 per t of CO2"
+        },
+        {
+            "var_name": "CO2Q2",
+            "type": "CALCULATED",
+            "full_name": "Specific duty of intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": -38.84615384615385,
+            "physical_unit": "kWh/t",
+            "formula": "Air_Q2/FG_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{2}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Duty of intercooler 2 per t of CO2"
+        },
+        {
+            "var_name": "CO2Q3",
+            "type": "CALCULATED",
+            "full_name": "Specific duty of intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": -41.484698097601324,
+            "physical_unit": "kWh/t",
+            "formula": "Air_Q3/FG_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{3}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Duty of intercooler 3 per t of CO2"
+        },
+        {
+            "var_name": "CO2Q4",
+            "type": "CALCULATED",
+            "full_name": "Specific duty of intercooler 4",
+            "user_grade": "MANDATORY",
+            "value": -49.516129032258064,
+            "physical_unit": "kWh/t",
+            "formula": "Air_Q4/FG_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{4}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Duty of intercooler 4 per t of CO2"
+        },
+        {
+            "var_name": "B5Q",
+            "type": "CALCULATED",
+            "full_name": "Specific activation heat",
+            "user_grade": "MANDATORY",
+            "value": 242.25,
+            "physical_unit": "kWh/t",
+            "formula": "B5_Q/Serp_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{B5}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Activation heat per t of serpentine"
+        },
+        {
+            "var_name": "CoolingQ",
+            "type": "CALCULATED",
+            "full_name": "Specific activated serpentine cooling",
+            "user_grade": "MANDATORY",
+            "value": 242.25,
+            "physical_unit": "kWh/t",
+            "formula": "Cooling_Q/Serp_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{cool}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Cooling per t of serpentine"
+        },
+        {
+            "var_name": "H3Q",
+            "type": "CALCULATED",
+            "full_name": "Specific preheating duty",
+            "user_grade": "MANDATORY",
+            "value": 54.86375,
+            "physical_unit": "kWh/t",
+            "formula": "H3_Q/Serp_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{H3}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Preheating per t of serpentine"
+        },
+        {
+            "var_name": "PumpSerp",
+            "type": "CALCULATED",
+            "full_name": "Specific pump power",
+            "user_grade": "MANDATORY",
+            "value": 4.789,
+            "physical_unit": "kWh/t",
+            "formula": "Pump_Serp/Serp_M",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$w_{pump}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Pump power per t of serpentine"
+        },
+        {
+            "var_name": "mult_factory",
+            "type": "CALCULATED",
+            "full_name": "Factory impact multiplier",
+            "user_grade": "MANDATORY",
+            "value": 2.2831050228310503e-06,
+            "physical_unit": "-",
+            "formula": "1000/(Factory_lifetime*Captured_CO2*Op_hours)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$m_{fac}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Share of one magnesium factory (ecoinvent functional unit) per t/h of CO2 over the factory lifetime"
+        },
+        {
+            "var_name": "Fmin_Pump",
+            "type": "CALCULATED",
+            "full_name": "Minimum pump power",
+            "user_grade": "MANDATORY",
+            "value": 2.3945,
+            "physical_unit": "kW",
+            "formula": "PumpSerp*Mass_min_Pump",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{P,min}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Power of the smallest pump of the cost linearization"
+        },
+        {
+            "var_name": "Fmax_Pump",
+            "type": "CALCULATED",
+            "full_name": "Maximum pump power",
+            "user_grade": "MANDATORY",
+            "value": 143.67,
+            "physical_unit": "kW",
+            "formula": "PumpSerp*Mass_max_Pump",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{P,max}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Power of the largest pump of the cost linearization"
+        },
+        {
+            "var_name": "costMin_Pump",
+            "type": "CALCULATED",
+            "full_name": "Cost of the smallest pump",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{P,min}$",
+            "reference": "equipmentcost library (OSMOSE)",
+            "description": "Grass-roots cost of the centrifugal pump of power Fmin_Pump. Computed in OSMOSE by the equipmentcost library; the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "costMax_Pump",
+            "type": "CALCULATED",
+            "full_name": "Cost of the largest pump",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{P,max}$",
+            "reference": "equipmentcost library (OSMOSE)",
+            "description": "Grass-roots cost of the centrifugal pump of power Fmax_Pump. Computed in OSMOSE by the equipmentcost library; the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "costinv2_Pump",
+            "type": "CALCULATED",
+            "full_name": "Variable pump investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR/kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{P,2}$",
+            "reference": "equipmentcost library (OSMOSE)",
+            "description": "Slope of the linearized pump cost. Computed in OSMOSE by the equipmentcost library; the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "costinv1_Pump",
+            "type": "CALCULATED",
+            "full_name": "Fixed pump investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{P,1}$",
+            "reference": "equipmentcost library (OSMOSE)",
+            "description": "Intercept of the linearized pump cost. Computed in OSMOSE by the equipmentcost library; the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "Cinv1_Pump",
+            "type": "CALCULATED",
+            "full_name": "Annualized fixed pump investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR/year",
+            "formula": "costinv1_Pump*Annuity",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{P,1}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Fixed pump investment times the annualization factor"
+        },
+        {
+            "var_name": "Cinv2_Pump",
+            "type": "CALCULATED",
+            "full_name": "Annualized variable pump investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR/((t/h)·year)",
+            "formula": "costinv2_Pump*PumpSerp*Annuity",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{P,2}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Variable pump investment per kW times the pump power per t/h of serpentine (PumpSerp) and the annualization factor, so that it applies per t/h of serpentine, the size of the unit"
+        },
+        {
+            "var_name": "Fmin_Pump_unit",
+            "type": "CALCULATED",
+            "full_name": "Minimum size of the pretreatment",
+            "user_grade": "MANDATORY",
+            "value": 0.0,
+            "physical_unit": "-",
+            "formula": "Mass_min_Pump*Scaling_min_Pump",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$F_{min}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Smallest size of the pretreatment unit"
+        },
+        {
+            "var_name": "Fmax_Pump_unit",
+            "type": "CALCULATED",
+            "full_name": "Maximum size of the pretreatment",
+            "user_grade": "MANDATORY",
+            "value": 300.0,
+            "physical_unit": "-",
+            "formula": "Mass_max_Pump*Scaling_max_Pump",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$F_{max}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Largest size of the pretreatment unit"
+        },
+        {
+            "var_name": "Fmin_MC",
+            "type": "CALCULATED",
+            "full_name": "Minimum compressor power",
+            "user_grade": "MANDATORY",
+            "value": 23.728163771712154,
+            "physical_unit": "kW",
+            "formula": "MCW*Mass_min_MC/1000",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{MC,min}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Power of the smallest compressor of the cost linearization"
+        },
+        {
+            "var_name": "Fmax_MC",
+            "type": "CALCULATED",
+            "full_name": "Maximum compressor power",
+            "user_grade": "MANDATORY",
+            "value": 237.28163771712155,
+            "physical_unit": "kW",
+            "formula": "MCW*Mass_max_MC/1000",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{MC,max}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Power of the largest compressor of the cost linearization"
+        },
+        {
+            "var_name": "costMin_MC",
+            "type": "CALCULATED",
+            "full_name": "Cost of the smallest compressor",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{MC,min}$",
+            "reference": "equipmentcost library (OSMOSE)",
+            "description": "Grass-roots cost of the rotary compressor of power Fmin_MC. Computed in OSMOSE by the equipmentcost library; the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "costMax_MC",
+            "type": "CALCULATED",
+            "full_name": "Cost of the largest compressor",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{MC,max}$",
+            "reference": "equipmentcost library (OSMOSE)",
+            "description": "Grass-roots cost of the rotary compressor of power Fmax_MC. Computed in OSMOSE by the equipmentcost library; the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "costinv2_MC",
+            "type": "CALCULATED",
+            "full_name": "Variable compressor investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR/kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{MC,2}$",
+            "reference": "equipmentcost library (OSMOSE)",
+            "description": "Slope of the linearized compressor cost. Computed in OSMOSE by the equipmentcost library; the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "costinv1_MC",
+            "type": "CALCULATED",
+            "full_name": "Fixed compressor investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{MC,1}$",
+            "reference": "equipmentcost library (OSMOSE)",
+            "description": "Intercept of the linearized compressor cost, set to 0 when negative. Computed in OSMOSE by the equipmentcost library; the library is not distributed with the model, so no value is given"
+        },
+        {
+            "var_name": "Cinv1_MC",
+            "type": "CALCULATED",
+            "full_name": "Annualized fixed compressor investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR/year",
+            "formula": "costinv1_MC*Annuity",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{MC,1}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Fixed compressor investment times the annualization factor"
+        },
+        {
+            "var_name": "Cinv2_MC",
+            "type": "CALCULATED",
+            "full_name": "Annualized variable compressor investment",
+            "user_grade": "MANDATORY",
+            "value": null,
+            "physical_unit": "EUR/((t/h)·year)",
+            "formula": "costinv2_MC*MCW*Annuity",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{MC,2}$",
+            "reference": "CCS_Serp_PreT_ET.lua",
+            "description": "Variable compressor investment per kW times the compression power per t/h of CO2 (MCW) and the annualization factor, so that it applies per t/h of CO2, the size of the unit"
+        }
+    ],
+    "units": [
+        {
+            "unit_description": "Conversion of the CO2 flow from kg/h, the unit of the other models, to t/h, the unit of the mineralization models.",
+            "unit_info": {
+                "unit_name": "CO2toCO2_elim",
+                "full_name": "CO2 unit conversion",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 100000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "1,000 kg/h of CO2 in, 1 t/h out.",
+            "connectors": [
+                {
+                    "name": "CO2",
+                    "full_name": "Captured CO2",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1000.0,
+                        "formula": null,
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Captured CO2 from the capture unit (layer CO2)"
+                },
+                {
+                    "name": "CO2_ELIM",
+                    "full_name": "CO2 to mineralize",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 to mineralize, in t/h (layer CO2_elim)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "No investment.",
+            "equipments": [],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Accounts for the construction of the mineralization plant: ecoinvent magnesium factory construction (RER), mult_factory factories per t/h of CO2.",
+            "unit_info": {
+                "unit_name": "Min_Factory",
+                "full_name": "Mineralization factory",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 100000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "CO2 passes through, in t/h.",
+            "connectors": [
+                {
+                    "name": "CO2_ELIM",
+                    "full_name": "CO2 to mineralize",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 to mineralize (layer CO2_elim)"
+                },
+                {
+                    "name": "CO2_TO_PRET",
+                    "full_name": "CO2 to the pretreatment",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 to the compression (layer DC_Serp_CO2)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "No investment; only construction impacts.",
+            "equipments": [],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Four-stage intercooled compression of the CO2 to the reactor pressure. Per t of CO2: 158 kWh of electricity and 135 kWh of intercooling between 281 and 95 °C.",
+            "unit_info": {
+                "unit_name": "CO2_PreT",
+                "full_name": "CO2 compression",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 10000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "CO2 and electricity in, compressed CO2 out, per t/h of CO2.",
+            "connectors": [
+                {
+                    "name": "CO2_TO_PRET",
+                    "full_name": "CO2 to the pretreatment",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 to compress (layer DC_Serp_CO2)"
+                },
+                {
+                    "name": "CO2_MIN",
+                    "full_name": "CO2 to the reactor",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Compressed CO2 to the reactor (layer CO2_Min)"
+                },
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 158.18775847808104,
+                        "formula": "=MCW",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Electricity of the compressor (layer Elec)"
+                }
+            ],
+            "heat_streams_description": "Four intercoolers, hot streams whose heat (95-281 °C) can be recovered.",
+            "heat_streams": [
+                {
+                    "name": "Stage1",
+                    "full_name": "Intercooler 1",
+                    "description": "Cooling of the CO2 after compressor stage 1",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 114.48,
+                        "formula": "=MC_S1_Ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 95.0,
+                        "formula": "=MC_S1_To",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": -5.678246484698097,
+                        "formula": "=CO2Q1",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "Stage2",
+                    "full_name": "Intercooler 2",
+                    "description": "Cooling of the CO2 after compressor stage 2",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 234.2,
+                        "formula": "=MC_S2_Ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 110.0,
+                        "formula": "=MC_S2_To",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": -38.84615384615385,
+                        "formula": "=CO2Q2",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "Stage3",
+                    "full_name": "Intercooler 3",
+                    "description": "Cooling of the CO2 after compressor stage 3",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 253.934,
+                        "formula": "=MC_S3_Ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 130.0,
+                        "formula": "=MC_S3_To",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": -41.484698097601324,
+                        "formula": "=CO2Q3",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "Stage4",
+                    "full_name": "Intercooler 4",
+                    "description": "Cooling of the CO2 after compressor stage 4",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 280.66,
+                        "formula": "=MC_S4_Ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 144.0,
+                        "formula": "=MC_S4_To",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": -49.516129032258064,
+                        "formula": "=CO2Q4",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "Rotary compressor, costed by the OSMOSE equipmentcost library between 150 and 1,500 kg/h.",
+            "equipments": [
+                {
+                    "name": "CO2_PreT_compressor",
+                    "full_name": "Rotary CO2 compressor",
+                    "type": "Asset",
+                    "subtype": "",
+                    "reference": "equipmentcost library (OSMOSE)",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 25,
+                        "formula": "=n",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": null,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": null,
+                        "formula": null,
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.06,
+                        "formula": "=i",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized fixed investment (Cinv1)",
+                            "value": null,
+                            "formula": "=Cinv1_MC",
+                            "unit": "EUR/year"
+                        },
+                        {
+                            "parameter": "Annualized variable investment (Cinv2)",
+                            "value": null,
+                            "formula": "=Cinv2_MC",
+                            "unit": "EUR/year"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Supply of serpentine, quarried and shipped by train and lorry. Life-cycle impacts (ecoinvent v3.10): limestone quarry operation (CH) for 1,000 kg per t, as no serpentine dataset exists; freight train (CH) for Train_distance t·km per t; lorry 16-32 t EURO3 (RER) for Truck_distance t·km per t.",
+            "unit_info": {
+                "unit_name": "Serp_Mrkt",
+                "full_name": "Serpentine market",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 100000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit delivers the material; its size is the flow in t/h.",
+            "connectors": [
+                {
+                    "name": "SERPENTINE",
+                    "full_name": "Serpentine",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "Mg3Si2O5(OH)4[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Serpentine bought (layer Serp)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "No investment.",
+            "equipments": [],
+            "operating_cost_description": "Purchase cost (positive) or sale revenue (negative) per t of material.",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 24.0,
+                    "formula": "=Serpentine_cost",
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Crushing and grinding of the serpentine (83 kWh per t), with magnetic separation of 10 % of magnetite. Impacts: ecoinvent rock crushing (RER), 10,000 per t/h.",
+            "unit_info": {
+                "unit_name": "Grinding",
+                "full_name": "Serpentine grinding",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 10000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "Per t/h of serpentine: 0.9 t/h of ground serpentine and 0.1 t/h of magnetite.",
+            "connectors": [
+                {
+                    "name": "SERPENTINE",
+                    "full_name": "Serpentine",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "Mg3Si2O5(OH)4[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Serpentine from the market (layer Serp)"
+                },
+                {
+                    "name": "GROUND_SERP",
+                    "full_name": "Ground serpentine",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 0.9,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Ground serpentine (layer Grd_Serp)"
+                },
+                {
+                    "name": "MAGNETITE",
+                    "full_name": "Magnetite",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 0.1,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "Fe3O4[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Magnetite separated (layer Magnetite)"
+                },
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 83.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Electricity of the grinding (layer Elec)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "No investment.",
+            "equipments": [],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Thermal activation of the ground serpentine at 600 °C (242 kWh per t), cooling back to 25 °C, preheating of the slurry to 155 °C (55 kWh per t) and pumping to the reactor.",
+            "unit_info": {
+                "unit_name": "Serp_PreT",
+                "full_name": "Serpentine activation and preheating",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": "=Fmin_Pump_unit",
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 300.0,
+                    "formula": "=Fmax_Pump_unit",
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "Per t/h of ground serpentine: 1 t/h of activated serpentine, and electricity of the slurry pump.",
+            "connectors": [
+                {
+                    "name": "GROUND_SERP",
+                    "full_name": "Ground serpentine",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Ground serpentine (layer Grd_Serp)"
+                },
+                {
+                    "name": "ACTIVATED_SERP",
+                    "full_name": "Activated serpentine",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": 155,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Activated serpentine slurry at 155 °C (layer PreT_Serp)"
+                },
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 4.789,
+                        "formula": "=PumpSerp",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Electricity of the slurry pump (layer Elec)"
+                }
+            ],
+            "heat_streams_description": "The activation is a cold stream from 25 to 600 °C and the cooling a hot stream of the same duty from 600 to 25 °C, so the activation heat can largely be recovered; the preheating is a cold stream to 155 °C.",
+            "heat_streams": [
+                {
+                    "name": "Activation_Q",
+                    "full_name": "Serpentine activation",
+                    "description": "Heating of the serpentine to 600 °C for its activation",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": 25.0,
+                        "formula": "=B5_Ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 600.0,
+                        "formula": "=B5_To",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 242.25,
+                        "formula": "=B5Q",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "PreT_Q",
+                    "full_name": "Slurry preheating",
+                    "description": "Preheating of the serpentine slurry from 29.7 to 155 °C",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": 29.7,
+                        "formula": "=H3_Ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 155.0,
+                        "formula": "=H3_To",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 54.86375,
+                        "formula": "=H3Q",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "Cooling",
+                    "full_name": "Activated serpentine cooling",
+                    "description": "Cooling of the activated serpentine from 600 to 25 °C",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 600.0,
+                        "formula": "=B5_To",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 25.0,
+                        "formula": "=B5_Ti",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 242.25,
+                        "formula": "=CoolingQ",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "Centrifugal slurry pump, costed by the OSMOSE equipmentcost library between 0.5 and 30 t/h.",
+            "equipments": [
+                {
+                    "name": "Serp_PreT_pump",
+                    "full_name": "Centrifugal slurry pump",
+                    "type": "Asset",
+                    "subtype": "",
+                    "reference": "equipmentcost library (OSMOSE)",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 25,
+                        "formula": "=n",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": null,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": null,
+                        "formula": null,
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.06,
+                        "formula": "=i",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized fixed investment (Cinv1)",
+                            "value": null,
+                            "formula": "=Cinv1_Pump",
+                            "unit": "EUR/year"
+                        },
+                        {
+                            "parameter": "Annualized variable investment (Cinv2)",
+                            "value": null,
+                            "formula": "=Cinv2_Pump",
+                            "unit": "EUR/year"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Supply of sodium chloride for the carbonation solvent. Life-cycle impacts (ecoinvent v3.10): market for sodium chloride, brine solution (GLO), 1,000 kg per t.",
+            "unit_info": {
+                "unit_name": "NaCl_Mrkt",
+                "full_name": "Sodium chloride market",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 1000000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit delivers the material; its size is the flow in t/h.",
+            "connectors": [
+                {
+                    "name": "NACL",
+                    "full_name": "Sodium chloride",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "NaCl[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Sodium chloride bought (layer NaCl)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "No investment.",
+            "equipments": [],
+            "operating_cost_description": "Purchase cost (positive) or sale revenue (negative) per t of material.",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 120.0,
+                    "formula": "=NaCl_cost",
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Supply of sodium bicarbonate for the carbonation solvent. Life-cycle impacts (ecoinvent v3.10): market for sodium percarbonate, powder (RER), 1,000 kg per t, as sodium bicarbonate is not in this version.",
+            "unit_info": {
+                "unit_name": "NaHCO3_Mrkt",
+                "full_name": "Sodium bicarbonate market",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 1000000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit delivers the material; its size is the flow in t/h.",
+            "connectors": [
+                {
+                    "name": "NAHCO3",
+                    "full_name": "Sodium bicarbonate",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "NaHCO3[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Sodium bicarbonate bought (layer NaHCO3)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "No investment.",
+            "equipments": [],
+            "operating_cost_description": "Purchase cost (positive) or sale revenue (negative) per t of material.",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 375.0,
+                    "formula": "=NaHCO3_cost",
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Aqueous direct carbonation of activated serpentine at 155 °C with a NaCl/NaHCO3 solvent: per t of CO2, 2.86 t of serpentine give 1.916 t of MgCO3 and 0.91 t of SiO2. The reaction releases 1,304 kWh of heat per t of CO2. The unit counts -1,000 kg of CO2 per t of CO2 mineralized as impact (Impact2), the stored CO2.",
+            "unit_info": {
+                "unit_name": "Carbonation",
+                "full_name": "Direct carbonation reactor",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": "=FminReactor",
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 100.0,
+                    "formula": "=FmaxReactor",
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "Per t/h of CO2: activated serpentine, NaCl and NaHCO3 in, hot MgCO3 and SiO2 out, and electricity for the solid-liquid separation.",
+            "connectors": [
+                {
+                    "name": "ACTIVATED_SERP",
+                    "full_name": "Activated serpentine",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 2.857142857142857,
+                        "formula": "=Serpentine_mass",
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": 155,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Activated and preheated serpentine (layer PreT_Serp)"
+                },
+                {
+                    "name": "CO2_MIN",
+                    "full_name": "CO2 to the reactor",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "Yes",
+                    "description": "Compressed CO2 fed to the reactor (layer CO2_Min)"
+                },
+                {
+                    "name": "MGCO3_HOT",
+                    "full_name": "Magnesium carbonate from the reactor",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.916,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": 155,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "MgCO3[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Magnesium carbonate leaving the reactor (layer MgCO3_Prd)"
+                },
+                {
+                    "name": "SIO2_HOT",
+                    "full_name": "Silica from the reactor",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 0.91,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": 155,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "SiO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Silica leaving the reactor (layer SiO2_Prd)"
+                },
+                {
+                    "name": "NACL",
+                    "full_name": "Sodium chloride",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 0.4067,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "NaCl[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Sodium chloride of the solvent (layer NaCl)"
+                },
+                {
+                    "name": "NAHCO3",
+                    "full_name": "Sodium bicarbonate",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 0.3738,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "NaHCO3[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Sodium bicarbonate of the solvent (layer NaHCO3)"
+                },
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 53.0,
+                        "formula": "=PostProcessing_Elec",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Electricity of the solid-liquid separation (layer Elec)"
+                }
+            ],
+            "heat_streams_description": "The heat of reaction is released at the constant reactor temperature, 155 °C.",
+            "heat_streams": [
+                {
+                    "name": "Heat",
+                    "full_name": "Heat of carbonation",
+                    "description": "Exothermic heat of the carbonation at 155 °C",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 155.0,
+                        "formula": "=R_T",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 155.0,
+                        "formula": "=R_T",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": -1304.1004672897195,
+                        "formula": "=RQ",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "One reactor whose investment is proportional to the CO2 mineralized.",
+            "equipments": [
+                {
+                    "name": "Carbonation_reactor",
+                    "full_name": "Direct carbonation reactor",
+                    "type": "Asset",
+                    "subtype": "",
+                    "reference": "",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 1.0,
+                        "formula": "=CO2Min_ref_LOAD",
+                        "unit": "t/h"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 25.0,
+                        "formula": "=n",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": 2020,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": 1590471.869052151,
+                        "formula": "=Spec_Reactor_Cost*CO2Min_ref_LOAD*24*(CEPCI_2020/CEPCI_2007)",
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.06,
+                        "formula": "=i",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized investment",
+                            "value": 124417.39472489129,
+                            "formula": "=Cinv2_Reactor",
+                            "unit": "EUR/year"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Cooling of the MgCO3 from the reactor temperature to 25 °C.",
+            "unit_info": {
+                "unit_name": "MgCO3_Conv",
+                "full_name": "Magnesium carbonate cooling",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 10000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "Hot MgCO3 in, cooled MgCO3 out; the size is the MgCO3 flow in t/h.",
+            "connectors": [
+                {
+                    "name": "MGCO3_HOT",
+                    "full_name": "Magnesium carbonate from the reactor",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": 155,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "MgCO3[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Magnesium carbonate from the reactor (layer MgCO3_Prd)"
+                },
+                {
+                    "name": "MGCO3",
+                    "full_name": "Magnesium carbonate",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "MgCO3[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Cooled magnesium carbonate (layer MgCO3)"
+                }
+            ],
+            "heat_streams_description": "The cooling uses RQo, the cooling of all the minerals per t of CO2, per t of MgCO3.",
+            "heat_streams": [
+                {
+                    "name": "Heat",
+                    "full_name": "MgCO3 cooling",
+                    "description": "Cooling of the magnesium carbonate from 155 to 25 °C",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 155.0,
+                        "formula": "=R_T",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 25.0,
+                        "formula": "=R_To",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 126.86915887850466,
+                        "formula": "=RQo",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "No investment.",
+            "equipments": [],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Cooling of the SiO2 from the reactor temperature to 25 °C.",
+            "unit_info": {
+                "unit_name": "SiO2_Conv",
+                "full_name": "Silica cooling",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 100000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "Hot SiO2 in, cooled SiO2 out; the size is the SiO2 flow in t/h.",
+            "connectors": [
+                {
+                    "name": "SIO2_HOT",
+                    "full_name": "Silica from the reactor",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": 155,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "SiO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Silica from the reactor (layer SiO2_Prd)"
+                },
+                {
+                    "name": "SIO2",
+                    "full_name": "Silica",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "SiO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Cooled silica (layer SiO2)"
+                }
+            ],
+            "heat_streams_description": "The cooling reuses RQo, the cooling per t of CO2 of the Aspen model, per t of SiO2.",
+            "heat_streams": [
+                {
+                    "name": "Heat",
+                    "full_name": "SiO2 cooling",
+                    "description": "Cooling of the silica from 155 to 25 °C",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 155.0,
+                        "formula": "=R_T",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 25.0,
+                        "formula": "=R_To",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 126.86915887850466,
+                        "formula": "=RQo",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "No investment.",
+            "equipments": [],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Sale of the magnesium carbonate. Life-cycle impacts (ecoinvent v3.10): credit of -500 kg of Portland cement (CH) per t, as magnesite is not in ecoinvent: half of it is assumed to replace cement.",
+            "unit_info": {
+                "unit_name": "MgCO3_Sink",
+                "full_name": "Magnesium carbonate sink",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 1000000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes the material; its size is the flow in t/h.",
+            "connectors": [
+                {
+                    "name": "MGCO3",
+                    "full_name": "Magnesium carbonate",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "MgCO3[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Magnesium carbonate sold (layer MgCO3)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "No investment.",
+            "equipments": [],
+            "operating_cost_description": "Purchase cost (positive) or sale revenue (negative) per t of material.",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": -200.0,
+                    "formula": "=MgCO3_value",
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Sale of the silica. Life-cycle impacts (ecoinvent v3.10): credit of -950 kg of Portland cement (CH) per t: silica replaces 95 % of its mass of cement (Ostovari et al., 2020).",
+            "unit_info": {
+                "unit_name": "SiO2_Sink",
+                "full_name": "Silica sink",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 1000000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes the material; its size is the flow in t/h.",
+            "connectors": [
+                {
+                    "name": "SIO2",
+                    "full_name": "Silica",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "SiO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Silica sold (layer SiO2)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "No investment.",
+            "equipments": [],
+            "operating_cost_description": "Purchase cost (positive) or sale revenue (negative) per t of material.",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": -50.0,
+                    "formula": "=SiO2_value",
+                    "unit": "EUR/h"
+                }
+            }
+        },
+        {
+            "unit_description": "Sale of the magnetite separated at the grinding. Life-cycle impacts (ecoinvent v3.10): credit of -1,000 kg of magnetite (GLO) per t.",
+            "unit_info": {
+                "unit_name": "Magnetite_Sink",
+                "full_name": "Magnetite sink",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 1000000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes the material; its size is the flow in t/h.",
+            "connectors": [
+                {
+                    "name": "MAGNETITE",
+                    "full_name": "Magnetite",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "t/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(S)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "Fe3O4[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Magnetite sold (layer Magnetite)"
+                }
+            ],
+            "heat_streams_description": "The unit has no heat stream.",
+            "heat_streams": [],
+            "equipments_description": "No investment.",
+            "equipments": [],
+            "operating_cost_description": "The OSMOSE file writes the sale value as cost2 (lower case), which OSMOSE ignores: the magnetite is sold at no value. Writing Cost2 = 'Magnetite_value' would apply the -30 EUR/t.",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        }
+    ],
+    "custom_constraints": [
+        {
+            "name": "",
+            "equation": "",
+            "type": ""
+        }
+    ]
+}

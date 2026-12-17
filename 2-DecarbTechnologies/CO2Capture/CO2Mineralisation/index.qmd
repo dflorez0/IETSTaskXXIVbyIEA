@@ -1,0 +1,103 @@
+# CO₂ mineralization with serpentine {.unnumbered}
+
+{{< model-viewer JSON/CO2_Mineralisation.json view="card" >}}
+
+## Description
+
+Mineralization stores CO~2~ permanently by reacting it with a rock rich in magnesium or calcium into a stable carbonate. Serpentine, a magnesium silicate, Mg~3~Si~2~O~5~(OH)~4~, is abundant, but reacts slowly unless it is ground and thermally activated: heated to about 600 °C, it loses its hydroxyl groups and becomes reactive. In aqueous direct carbonation, the activated serpentine is mixed with water, sodium chloride and sodium bicarbonate into a slurry, which reacts with CO~2~ under pressure at about 155 °C into magnesium carbonate and silica, releasing heat. The products can be sold: magnesium carbonate and silica can replace part of the cement in concrete, and the magnetite removed during grinding is an iron ore.
+
+The model, by Rafael Castro-Amoedo and Mouhannad Abou Daher with Dareen Dardor as contributor (EPFL IPESE), describes ex-situ mineralization by aqueous direct carbonation of activated serpentine, from the CO~2~ captured to the sale of the products. It follows Castro-Amoedo et al. (2023), and is used in the assessment of carbon capture, use and storage pathways for secondary aluminium production of Dardor et al. (2026). It joins three OSMOSE files: the CO~2~ compression and the pretreatment of the serpentine (`CCS_Serp_PreT_ET.lua`), the carbonation reactor and the cooling of its products (`CCS_Serp_ET.lua`), and the markets of the raw materials and products (`CCS_Minerals_ET.lua`). Its fourteen units are each sized by the optimization, per 1 t/h of their main flow, and linked by layers in t/h:
+
+| Unit | Role | Per t/h of | Electricity | Heat |
+|:--|:--|:--|--:|:--|
+| `CO2toCO2_elim`, `Min_Factory` | Convert the CO~2~ from kg/h to t/h; carry the impacts of building the factory | CO~2~ | — | — |
+| `CO2_PreT` | Four-stage compression of the CO~2~ | CO~2~ | 158.2 kW | 135.5 kW released from 281 to 95 °C |
+| `Serp_Mrkt`, `Grinding` | Purchase of serpentine; grinding, which removes 10 % as magnetite | serpentine | 83 kW | — |
+| `Serp_PreT` | Activation at 600 °C, cooling, preheating to 155 °C and pumping of the ground serpentine | serpentine | 4.8 kW | 242.3 kW in and out at 25–600 °C, 54.9 kW in at 30–155 °C |
+| `NaCl_Mrkt`, `NaHCO3_Mrkt` | Purchase of the additives of the slurry | additive | — | — |
+| `Carbonation` | Direct carbonation reactor at 155 °C | CO~2~ | 53 kW | 1,304 kW released at 155 °C |
+| `MgCO3_Conv`, `SiO2_Conv` | Cooling of the products to 25 °C | product | — | 126.9 kW released from 155 °C |
+| `MgCO3_Sink`, `SiO2_Sink`, `Magnetite_Sink` | Sale of the products | product | — | — |
+
+: Units of the mineralization model. {.striped}
+
+Per tonne of CO~2~ mineralized, the reactor takes 2.86 t of activated serpentine, 3.17 t of serpentine bought before grinding, 0.41 t of sodium chloride and 0.37 t of sodium bicarbonate, and gives 1.92 t of magnesium carbonate, 0.91 t of silica and, from the grinding, 0.32 t of magnetite. The chain takes about 490 kWh of electricity per tonne of CO~2~: 158 for the compression, 263 for the grinding, 14 for the pumping and 53 for the separation of the products.
+
+## Key figures
+
+Minimum utility requirements of each unit on its own, from its heat streams. Choose the unit in the list; the scale factor *f* multiplies every duty and flow of the unit, as the optimization does with its size.
+
+{{< model-viewer JSON/CO2_Mineralisation.json view="summary" >}}
+
+### Flows
+
+{{< model-viewer JSON/CO2_Mineralisation.json view="flows" >}}
+
+## Model
+
+Throughout this page, names written like `Serpentine_mass` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+
+**CO~2~ compression.** The compression of the CO~2~ comes from an Aspen Plus model of a four-stage compressor for 2.418 t/h of CO~2~ (`FG_M`), 382.5 kW (`MC_W`): 158.2 kWh per tonne (`MCW`). Its intercoolers release 135.5 kWh/t, from 114 to 281 °C down to 95 to 144 °C, hot enough for the preheating of the slurry.
+
+**Serpentine pretreatment.** The grinding takes 83 kWh per tonne of serpentine (Sipilä et al., 2008) and separates 10 % of it as magnetite. The thermal activation, from an Aspen Plus model for 2 t/h of serpentine (`Serp_M`), heats the ground serpentine from 25 to 600 °C, 242.3 kWh/t (`B5Q`), and cools it back to 25 °C, releasing the same heat (`CoolingQ`). The activated serpentine is then mixed into a slurry, preheated from 29.7 to 155 °C, 54.9 kWh/t (`H3Q`), and pumped to 100 barg, 4.8 kWh/t (`PumpSerp`).
+
+**Carbonation.** The reactor needs 2.1 t of serpentine per tonne of CO~2~ by stoichiometry; with a conversion, `Reactor_eff`, of 73.5 %, it takes `Serpentine_mass`, 2.86 t. The heat of reaction, from a reactor model for 0.856 t/h of CO~2~ (`R_M`), is 1,304 kWh per tonne of CO~2~ (`RQ`), released at 155 °C; the products are cooled to 25 °C with 126.9 kWh per tonne of CO~2~ (`RQo`). The separation of the solids from the liquid, for instance in hydrocyclones, takes 53 kW per t/h of CO~2~.
+
+**Costs.** The reactor costs 58,400 EUR per t/day of CO~2~ in 2007 (Huijgen et al., 2007); brought to 2020 with the CEPCI and annualized over 25 years at 6 %, it gives `Cinv2_Reactor`, 124,417 EUR/year per t/h of CO~2~, or 14.2 EUR per tonne. The compressor and the slurry pump are costed with the `equipmentcost` library of OSMOSE, linearized between 150 and 1,500 kg/h of CO~2~ and between 0.5 and 30 t/h of slurry; the library is not public, so these values are not given in the JSON description. As OSMOSE applies the variable investments to the size of the units, in t/h, the investments per kW are multiplied by the power per t/h: 158.2 kW per t/h of CO~2~ for the compressor (`MCW`) and 4.79 kW per t/h of serpentine for the pump (`PumpSerp`). The serpentine costs 24 EUR/t, the sodium chloride 120 EUR/t and the sodium bicarbonate 375 EUR/t; the magnesium carbonate sells for 200 EUR/t (Pasquier et al., 2016), the silica for 50 EUR/t, the price of Portland cement, and the magnetite for 30 EUR/t.
+
+{{< model-viewer JSON/CO2_Mineralisation.json view="equations" >}}
+
+### Using the model
+
+The unit `CO2toCO2_elim` takes the CO~2~ from the `CO2` layer, in kg/h, on which the capture models put the captured CO~2~, and passes it on in t/h. The carbonation reactor is sized from 0 to `FmaxReactor` = 100 t/h of CO~2~, and has a negative impact, `Impact2` = −1,000 per t/h, for the 1,000 kg of CO~2~ it stores. All the other units follow from the layers; the sinks of the products can be set to zero, as noted in the OSMOSE file, if the products are disposed of rather than sold.
+
+The OSMOSE files also attach life cycle inventories of ecoinvent 3.10 to the units: the quarrying and transport of the serpentine (60 km by lorry and 240 km by train), the additives, the grinding, the construction of the factory over 50 years, and the substitution of cement by the silica (95 %) and the magnesium carbonate (50 %). The JSON description does not cover these impacts.
+
+### Modelling choices
+
+**Activation heat.** The activation heat and the heat released by cooling the activated serpentine are equal, so the model counts the sensible heat of the serpentine only. If the hot activated serpentine can preheat the incoming one, the whole chain needs only 12 kW of hot utility per t/h of CO~2~, for the top of the activation near 600 °C, and releases about 1,650 kW, mostly the heat of reaction at 155 °C; in practice, heat exchange between solids is limited.
+
+**Cooling of the products.** The cooling of the products, `RQo`, is per tonne of CO~2~, but the units `MgCO3_Conv` and `SiO2_Conv` each apply it per tonne of their product, 1.92 t of magnesium carbonate and 0.91 t of silica per tonne of CO~2~. They release 358.5 kW per t/h of CO~2~ instead of 126.9 kW.
+
+**Magnetite.** The unit `Magnetite_Sink` gives its price as `cost2` instead of `Cost2`, so OSMOSE does not take it into account: the magnetite is disposed of at no cost or revenue.
+
+**Investment per t/h.** In the original OSMOSE file, the variable investments of the compressor and of the pump, per kW, were applied to the size of the units, in t/h, which underestimated them by factors of 158 and 4.8. `Cinv2_MC` and `Cinv2_Pump` are now multiplied by `MCW` and `PumpSerp`.
+
+**Mass balance.** The additives, sodium chloride and sodium bicarbonate, are counted as consumed, but do not appear in the products; the water of the slurry is not modelled.
+
+## Variables
+
+{{< model-viewer JSON/CO2_Mineralisation.json view="variables" >}}
+
+## Units and connectors
+
+{{< model-viewer JSON/CO2_Mineralisation.json view="unit" >}}
+
+## Heat integration
+
+The chain needs heat for the activation of the serpentine, up to 600 °C, and for the preheating of the slurry, up to 155 °C. It releases the heat of the activated serpentine as it cools, the heat of reaction at 155 °C, the heat of the products cooled from 155 °C and that of the intercoolers of the CO~2~ compression. All the streams are in the default heat cascade; the views below show one unit at a time.
+
+### Heat streams
+
+{{< model-viewer JSON/CO2_Mineralisation.json view="streams" >}}
+
+### Composite curves
+
+{{< model-viewer JSON/CO2_Mineralisation.json view="cc" >}}
+
+### Grand composite curve
+
+{{< model-viewer JSON/CO2_Mineralisation.json view="gcc" >}}
+
+## Supplementary material
+
+| File | Content |
+|:--|:--|
+| [CCS_Serp_PreT_ET.lua](Osmoses/CCS_Serp_PreT_ET.lua) | OSMOSE (Lua) implementation of the CO~2~ compression and the serpentine pretreatment |
+| [CCS_Serp_ET.lua](Osmoses/CCS_Serp_ET.lua) | OSMOSE (Lua) implementation of the carbonation reactor and the cooling of its products |
+| [CCS_Minerals_ET.lua](Osmoses/CCS_Minerals_ET.lua) | OSMOSE (Lua) implementation of the markets of raw materials and products |
+| [CO2_Mineralisation.json](JSON/CO2_Mineralisation.json) | Model description of the three files in the Task XXIV JSON format |
+
+## References
+
+{{< model-viewer JSON/CO2_Mineralisation.json view="references" >}}

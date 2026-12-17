@@ -1,0 +1,1068 @@
+{
+    "header": {
+        "uid": "",
+        "name": "CO2_network_REF",
+        "full_name": "Refrigeration with a CO2 network",
+        "ET_model_type": "regular",
+        "authors_and_contributors": "Raluca Suciu (EPFL IPESE); revisited by Maziar Kermani and Daniel Flórez-Orrego (EPFL IPESE)",
+        "contact_info": "daniel.florezorrego@epfl.ch",
+        "creation_date": "",
+        "last_updated": "17.12.2026",
+        "status": "Maintained",
+        "version": "1.0",
+        "confidentiality": "Open",
+        "sharing_layer": "1",
+        "grade": "GRAY-BOX",
+        "reference_capacity": "1 kg/s of CO2 condensing heat (m_CO2)",
+        "TRL": "",
+        "keywords": [
+            "CO2 network",
+            "District heating and cooling",
+            "Heat pump",
+            "Refrigeration",
+            "CO2 refrigerant"
+        ],
+        "description": "Refrigeration unit that uses the CO2 of a CO2 district energy network as refrigerant: liquid CO2 is expanded and evaporated at -4 °C, then compressed back to the vapour line of the network.",
+        "DOI": "",
+        "main_related_publication": "Suciu, R., Girardin, L., Maréchal, F., Towards energy-autonomous cities using CO2 networks and Power to Gas storage. Proceedings of ECOS 2016, Portorož, Slovenia, June 19-23, 2016",
+        "references": "[1] Suciu, R., Girardin, L., Maréchal, F., Towards energy-autonomous cities using CO2 networks and Power to Gas storage. Proceedings of ECOS 2016, Portorož, Slovenia, June 19-23, 2016;\n[2] Henchoz, S., Weber, C., Maréchal, F., Favrat, D., Performance and profitability perspectives of a CO2 based district energy network in Geneva's City Centre. Energy 85 (2015) 221-235, DOI: https://doi.org/10.1016/j.energy.2015.03.079;\n[3] Li, H., Cao, F., Bu, X., Wang, L., Wang, X., Performance characteristics of R1234yf ejector-expansion refrigeration cycle. Applied Energy 121 (2014) 96-103, DOI: https://doi.org/10.1016/j.apenergy.2014.01.079;\n[4] Bell, I.H., Wronski, J., Quoilin, S., Lemort, V., Pure and pseudo-pure fluid thermophysical property evaluation and the open-source thermophysical property library CoolProp. Industrial & Engineering Chemistry Research 53 (2014) 2498-2508, DOI: https://doi.org/10.1021/ie4037844",
+        "software": "OSMOSE",
+        "software_file": "CO2_network_REF_ET.lua",
+        "block_flow_diagram": "",
+        "url": "https://github.com/dflorez0/IETSTaskXXIVbyIEA/tree/main/2-DecarbTechnologies/CO2Capture/CO2Transportation",
+        "supplementary_material": "See SUPPL MATERIAL tab",
+        "hierarchy": "utility"
+    },
+    "variables": [
+        {
+            "var_name": "Trs",
+            "type": "LITERATURE",
+            "full_name": "Refrigeration supply temperature",
+            "user_grade": "MANDATORY",
+            "value": 1.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{rs}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Supply temperature of the refrigeration service"
+        },
+        {
+            "var_name": "Trr",
+            "type": "LITERATURE",
+            "full_name": "Refrigeration return temperature",
+            "user_grade": "MANDATORY",
+            "value": 6.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{rr}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Return temperature of the refrigeration service (not used by the equations)"
+        },
+        {
+            "var_name": "substance",
+            "type": "CONTEXT",
+            "full_name": "Refrigerant",
+            "user_grade": "MANDATORY",
+            "value": "CO2",
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$fluid$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Working fluid of the cycle, CO2 of the network itself"
+        },
+        {
+            "var_name": "m_CO2",
+            "type": "LITERATURE",
+            "full_name": "Reference CO2 flow",
+            "user_grade": "MANDATORY",
+            "value": 1.0,
+            "physical_unit": "kg/s",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Reference CO2 flow of the network, 1 kg/s"
+        },
+        {
+            "var_name": "comp",
+            "type": "CONTEXT",
+            "full_name": "Composition",
+            "user_grade": "MANDATORY",
+            "value": "1",
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$x$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Molar composition of the working fluid (pure)"
+        },
+        {
+            "var_name": "tool",
+            "type": "CONTEXT",
+            "full_name": "Property library",
+            "user_grade": "MANDATORY",
+            "value": "coolprop",
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$tool$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Library computing the fluid states"
+        },
+        {
+            "var_name": "T_CO2_13",
+            "type": "LITERATURE",
+            "full_name": "Liquid CO2 temperature",
+            "user_grade": "MANDATORY",
+            "value": 13.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{CO_2,liq}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Temperature of the liquid line of the CO2 network"
+        },
+        {
+            "var_name": "T_CO2_13_K",
+            "type": "LITERATURE",
+            "full_name": "Liquid CO2 temperature (K)",
+            "user_grade": "MANDATORY",
+            "value": 286.15,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{CO_2,liq}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Temperature of the liquid line of the CO2 network, in K"
+        },
+        {
+            "var_name": "T_CO2_15",
+            "type": "LITERATURE",
+            "full_name": "CO2 vapour temperature",
+            "user_grade": "MANDATORY",
+            "value": 15.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{CO_2,vap}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Temperature of the vapour line of the CO2 network"
+        },
+        {
+            "var_name": "T_CO2_15_K",
+            "type": "LITERATURE",
+            "full_name": "CO2 vapour temperature (K)",
+            "user_grade": "MANDATORY",
+            "value": 288.15,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{CO_2,vap}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Temperature of the vapour line of the CO2 network, in K"
+        },
+        {
+            "var_name": "P_CO2_13",
+            "type": "LITERATURE",
+            "full_name": "Liquid CO2 pressure",
+            "user_grade": "MANDATORY",
+            "value": 5100000.0,
+            "physical_unit": "Pa",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$P_{CO_2,liq}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Pressure of the liquid line of the CO2 network"
+        },
+        {
+            "var_name": "P_CO2_15",
+            "type": "LITERATURE",
+            "full_name": "CO2 vapour pressure",
+            "user_grade": "MANDATORY",
+            "value": 5000000.0,
+            "physical_unit": "Pa",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$P_{CO_2,vap}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Pressure of the vapour line of the CO2 network"
+        },
+        {
+            "var_name": "dTmin_rr",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin refrigerant/service",
+            "user_grade": "MANDATORY",
+            "value": 5.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{rr}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Temperature difference between the refrigeration supply and the evaporating CO2"
+        },
+        {
+            "var_name": "dTmin_ref",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of the evaporator",
+            "user_grade": "MANDATORY",
+            "value": 2.5,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min}/2$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Minimum temperature difference contribution of the evaporator stream"
+        },
+        {
+            "var_name": "dT_superheat",
+            "type": "LITERATURE",
+            "full_name": "Superheating",
+            "user_grade": "MANDATORY",
+            "value": 2.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{sh}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Superheating of the vapour at the evaporator outlet"
+        },
+        {
+            "var_name": "dT_subcool",
+            "type": "LITERATURE",
+            "full_name": "Subcooling",
+            "user_grade": "MANDATORY",
+            "value": 1.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{sc}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Subcooling of the liquid at the condenser outlet"
+        },
+        {
+            "var_name": "dTmin_rc",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin refrigerant/CO2",
+            "user_grade": "MANDATORY",
+            "value": 1.4,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{rc}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Temperature difference refrigerant/CO2 (not used by the equations)"
+        },
+        {
+            "var_name": "costinv1",
+            "type": "LITERATURE",
+            "full_name": "Fixed investment",
+            "user_grade": "MANDATORY",
+            "value": 5680.0,
+            "physical_unit": "EUR",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{inv,1}$",
+            "reference": "Henchoz et al. (2015)",
+            "description": "Fixed part of the investment of the heat pump or chiller (Henchoz et al., 2015)"
+        },
+        {
+            "var_name": "costinv2",
+            "type": "LITERATURE",
+            "full_name": "Specific investment",
+            "user_grade": "MANDATORY",
+            "value": 1240.0,
+            "physical_unit": "EUR/kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{inv,2}$",
+            "reference": "Henchoz et al. (2015)",
+            "description": "Investment per kW of electricity of the compressor (Henchoz et al., 2015); heat pumps cost 200-400 EUR/kW of heat (Arpagaus et al.)"
+        },
+        {
+            "var_name": "i",
+            "type": "CONTEXT",
+            "full_name": "Interest rate",
+            "user_grade": "MANDATORY",
+            "value": 0.08,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$i$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Interest rate"
+        },
+        {
+            "var_name": "n",
+            "type": "CONTEXT",
+            "full_name": "Lifetime",
+            "user_grade": "MANDATORY",
+            "value": 40.0,
+            "physical_unit": "year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Lifetime of the equipment"
+        },
+        {
+            "var_name": "T_evap",
+            "type": "CALCULATED",
+            "full_name": "Evaporating temperature",
+            "user_grade": "MANDATORY",
+            "value": 269.15,
+            "physical_unit": "K",
+            "formula": "Trs+273.15-dTmin_rr",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{evap}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Evaporating temperature of the working fluid"
+        },
+        {
+            "var_name": "T_cond",
+            "type": "CALCULATED",
+            "full_name": "Condensing temperature",
+            "user_grade": "MANDATORY",
+            "value": 287.15,
+            "physical_unit": "K",
+            "formula": "T_CO2_13+273.15+dT_subcool",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{cond}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Condensing temperature of the working fluid"
+        },
+        {
+            "var_name": "T_cond_sc",
+            "type": "CALCULATED",
+            "full_name": "Subcooled liquid temperature",
+            "user_grade": "MANDATORY",
+            "value": 286.15,
+            "physical_unit": "K",
+            "formula": "T_cond-dT_subcool",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{cond,sc}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Temperature of the subcooled liquid at the condenser outlet"
+        },
+        {
+            "var_name": "T_evap_sh",
+            "type": "CALCULATED",
+            "full_name": "Superheated vapour temperature",
+            "user_grade": "MANDATORY",
+            "value": 271.15,
+            "physical_unit": "K",
+            "formula": "T_evap+dT_superheat",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{evap,sh}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Temperature of the superheated vapour at the evaporator outlet"
+        },
+        {
+            "var_name": "RF1_P",
+            "type": "CALCULATED",
+            "full_name": "Saturated liquid at the condenser outlet, pressure",
+            "user_grade": "MANDATORY",
+            "value": 4965765.442462068,
+            "physical_unit": "Pa",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$P_{RF1}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: pressure of CO2, saturated liquid at the condenser outlet (T = T_cond, Q = 0)"
+        },
+        {
+            "var_name": "RF1sc_P",
+            "type": "CALCULATED",
+            "full_name": "Subcooled liquid at the condenser outlet, pressure",
+            "user_grade": "MANDATORY",
+            "value": 4965765.442462068,
+            "physical_unit": "Pa",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$P_{RF1sc}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: pressure of CO2, subcooled liquid at the condenser outlet (T = T_cond_sc, P = RF1_P)"
+        },
+        {
+            "var_name": "RF1sc_H",
+            "type": "CALCULATED",
+            "full_name": "Subcooled liquid at the condenser outlet, specific enthalpy",
+            "user_grade": "MANDATORY",
+            "value": 233778.0529427356,
+            "physical_unit": "J/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$h_{RF1sc}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: specific enthalpy of CO2, subcooled liquid at the condenser outlet (T = T_cond_sc, P = RF1_P)"
+        },
+        {
+            "var_name": "RF3_P",
+            "type": "CALCULATED",
+            "full_name": "Saturated vapour at the evaporator outlet, pressure",
+            "user_grade": "MANDATORY",
+            "value": 3130271.2421479346,
+            "physical_unit": "Pa",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$P_{RF3}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: pressure of CO2, saturated vapour at the evaporator outlet (T = T_evap, Q = 1)"
+        },
+        {
+            "var_name": "RF3sh_P",
+            "type": "CALCULATED",
+            "full_name": "Superheated vapour at the compressor inlet, pressure",
+            "user_grade": "MANDATORY",
+            "value": 3130271.2421479346,
+            "physical_unit": "Pa",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$P_{RF3sh}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: pressure of CO2, superheated vapour at the compressor inlet (T = T_evap_sh, P = RF3_P)"
+        },
+        {
+            "var_name": "RF3sh_T",
+            "type": "CALCULATED",
+            "full_name": "Superheated vapour at the compressor inlet, temperature",
+            "user_grade": "MANDATORY",
+            "value": 271.15,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{RF3sh}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: temperature of CO2, superheated vapour at the compressor inlet (T = T_evap_sh, P = RF3_P)"
+        },
+        {
+            "var_name": "RF3sh_H",
+            "type": "CALCULATED",
+            "full_name": "Superheated vapour at the compressor inlet, specific enthalpy",
+            "user_grade": "MANDATORY",
+            "value": 436263.03273555153,
+            "physical_unit": "J/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$h_{RF3sh}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: specific enthalpy of CO2, superheated vapour at the compressor inlet (T = T_evap_sh, P = RF3_P)"
+        },
+        {
+            "var_name": "RF3sh_S",
+            "type": "CALCULATED",
+            "full_name": "Superheated vapour at the compressor inlet, specific entropy",
+            "user_grade": "MANDATORY",
+            "value": 1879.4241875164387,
+            "physical_unit": "J/(kg·K)",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$S_{RF3sh}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: specific entropy of CO2, superheated vapour at the compressor inlet (T = T_evap_sh, P = RF3_P)"
+        },
+        {
+            "var_name": "RF2_T",
+            "type": "CALCULATED",
+            "full_name": "Two-phase mixture at the expansion valve outlet, temperature",
+            "user_grade": "MANDATORY",
+            "value": 269.1500000000017,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{RF2}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: temperature of CO2, two-phase mixture at the expansion valve outlet (P = RF3sh_P, H = RF1sc_H)"
+        },
+        {
+            "var_name": "RF2_H",
+            "type": "CALCULATED",
+            "full_name": "Two-phase mixture at the expansion valve outlet, specific enthalpy",
+            "user_grade": "MANDATORY",
+            "value": 233778.0529427356,
+            "physical_unit": "J/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$h_{RF2}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: specific enthalpy of CO2, two-phase mixture at the expansion valve outlet (P = RF3sh_P, H = RF1sc_H)"
+        },
+        {
+            "var_name": "eta_c_mech",
+            "type": "CALCULATED",
+            "full_name": "Mechanical efficiency",
+            "user_grade": "MANDATORY",
+            "value": 0.85,
+            "physical_unit": "-",
+            "formula": "0.85",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\eta_{mech}$",
+            "reference": "Li et al. (2014)",
+            "description": "Mechanical efficiency of the compressor (Li et al., 2014)"
+        },
+        {
+            "var_name": "eta_c_is",
+            "type": "CALCULATED",
+            "full_name": "Isentropic efficiency",
+            "user_grade": "MANDATORY",
+            "value": 0.8527426546194979,
+            "physical_unit": "-",
+            "formula": "0.874-0.0134*RF1_P/RF3_P",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\eta_{is}$",
+            "reference": "Li et al. (2014)",
+            "description": "Isentropic efficiency of the compressor as a function of the pressure ratio (Li et al., 2014)"
+        },
+        {
+            "var_name": "RF4is_H",
+            "type": "CALCULATED",
+            "full_name": "Isentropic compressor outlet, specific enthalpy",
+            "user_grade": "MANDATORY",
+            "value": 454298.0431515288,
+            "physical_unit": "J/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$h_{RF4is}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: specific enthalpy of CO2, isentropic compressor outlet (P = RF1_P, S = RF3sh_S)"
+        },
+        {
+            "var_name": "H4",
+            "type": "CALCULATED",
+            "full_name": "Compressor outlet enthalpy",
+            "user_grade": "MANDATORY",
+            "value": 457412.45022777806,
+            "physical_unit": "J/kg",
+            "formula": "RF3sh_H+(RF4is_H-RF3sh_H)/eta_c_is",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$h_4$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Actual enthalpy at the compressor outlet, from the isentropic one and the isentropic efficiency"
+        },
+        {
+            "var_name": "RF4_H",
+            "type": "CALCULATED",
+            "full_name": "Actual compressor outlet, specific enthalpy",
+            "user_grade": "MANDATORY",
+            "value": 457412.45022777806,
+            "physical_unit": "J/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$h_{RF4}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: specific enthalpy of CO2, actual compressor outlet (P = RF1sc_P, H = H4)"
+        },
+        {
+            "var_name": "CO2_13_H",
+            "type": "CALCULATED",
+            "full_name": "Liquid CO2 of the network, specific enthalpy",
+            "user_grade": "MANDATORY",
+            "value": 233393.9399538157,
+            "physical_unit": "J/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$h_{CO2\\_13}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: specific enthalpy of CO2, liquid CO2 of the network (T = T_CO2_13_K, P = P_CO2_13)"
+        },
+        {
+            "var_name": "CO2_15_H",
+            "type": "CALCULATED",
+            "full_name": "CO2 vapour of the network, specific enthalpy",
+            "user_grade": "MANDATORY",
+            "value": 419818.4534955846,
+            "physical_unit": "J/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$h_{CO2\\_15}$",
+            "reference": "CoolProp 6 (CO2)",
+            "description": "CoolProp: specific enthalpy of CO2, CO2 vapour of the network (T = T_CO2_15_K, P = P_CO2_15)"
+        },
+        {
+            "var_name": "RF_Qc",
+            "type": "CALCULATED",
+            "full_name": "Condensing duty",
+            "user_grade": "MANDATORY",
+            "value": 186.4245135417689,
+            "physical_unit": "kW",
+            "formula": "(CO2_15_H-CO2_13_H)*m_CO2/1000",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_c$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Heat of condensation of 1 kg/s of network CO2 from 15 to 13 °C"
+        },
+        {
+            "var_name": "m_CO2actual",
+            "type": "CALCULATED",
+            "full_name": "CO2 flow of the chiller",
+            "user_grade": "MANDATORY",
+            "value": 0.833612878005318,
+            "physical_unit": "kg/s",
+            "formula": "RF_Qc*1000/(RF4_H-RF1sc_H)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,RF}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "CO2 flow through the chiller whose condensing heat, including the desuperheating, equals RF_Qc"
+        },
+        {
+            "var_name": "RF_E",
+            "type": "CALCULATED",
+            "full_name": "Compressor power",
+            "user_grade": "MANDATORY",
+            "value": 20.741678569212905,
+            "physical_unit": "kW",
+            "formula": "m_CO2actual*(RF4_H-RF3sh_H)/eta_c_mech/1000",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Electricity of the compressor"
+        },
+        {
+            "var_name": "RF_Qe",
+            "type": "CALCULATED",
+            "full_name": "Refrigeration duty",
+            "user_grade": "MANDATORY",
+            "value": 168.79408675793795,
+            "physical_unit": "kW",
+            "formula": "m_CO2actual*(RF3sh_H-RF2_H)/1000",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_e$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Heat taken by the evaporator"
+        },
+        {
+            "var_name": "T_evap_in",
+            "type": "CALCULATED",
+            "full_name": "Evaporator inlet temperature",
+            "user_grade": "MANDATORY",
+            "value": -3.9999999999982947,
+            "physical_unit": "°C",
+            "formula": "RF2_T-273.15",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{evap,in}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Temperature of the CO2 after the expansion valve"
+        },
+        {
+            "var_name": "T_evap_out",
+            "type": "CALCULATED",
+            "full_name": "Evaporator outlet temperature",
+            "user_grade": "MANDATORY",
+            "value": -2.0,
+            "physical_unit": "°C",
+            "formula": "RF3sh_T-273.15",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{evap,out}$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Temperature of the superheated CO2 at the evaporator outlet"
+        },
+        {
+            "var_name": "RF_COP",
+            "type": "CALCULATED",
+            "full_name": "Coefficient of performance",
+            "user_grade": "MANDATORY",
+            "value": 8.137918355772845,
+            "physical_unit": "-",
+            "formula": "RF_Qe/RF_E",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$COP$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Refrigeration duty over compressor power"
+        },
+        {
+            "var_name": "Cinv1",
+            "type": "CALCULATED",
+            "full_name": "Annualized fixed investment",
+            "user_grade": "MANDATORY",
+            "value": 476.32571732332474,
+            "physical_unit": "EUR/year",
+            "formula": "costinv1*(i*((1+i)**n)/((1+i)**n-1))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_1$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Fixed investment times the annualization factor"
+        },
+        {
+            "var_name": "Cinv2",
+            "type": "CALCULATED",
+            "full_name": "Annualized variable investment",
+            "user_grade": "MANDATORY",
+            "value": 2156.856638113206,
+            "physical_unit": "EUR/year",
+            "formula": "costinv2*RF_E*(i*((1+i)**n)/((1+i)**n-1))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_2$",
+            "reference": "CO2_network_REF_ET.lua",
+            "description": "Variable investment at the reference size times the annualization factor"
+        }
+    ],
+    "units": [
+        {
+            "unit_description": "Direct-expansion chiller on the network CO2: it takes liquid CO2, evaporates it at -4 °C to supply refrigeration at 1 °C, and compresses it to the vapour line of the network.",
+            "unit_info": {
+                "unit_name": "RF_ref",
+                "full_name": "CO2 refrigeration unit",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 100000.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes liquid CO2 from the network and returns it as vapour (layers CO2_liq and CO2_vap), and takes electricity.",
+            "connectors": [
+                {
+                    "name": "CO2_LIQ",
+                    "full_name": "Liquid CO2 (network)",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 0.833612878005318,
+                        "formula": "=m_CO2actual",
+                        "unit": "kg/s"
+                    },
+                    "temperature": {
+                        "value": 13,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": 51,
+                        "formula": null,
+                        "unit": "bar"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(L)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "Yes",
+                    "description": "Liquid CO2 from the network (layer CO2_liq)"
+                },
+                {
+                    "name": "CO2_VAP",
+                    "full_name": "CO2 vapour (network)",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 0.833612878005318,
+                        "formula": "=m_CO2actual",
+                        "unit": "kg/s"
+                    },
+                    "temperature": {
+                        "value": 15,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": 50,
+                        "formula": null,
+                        "unit": "bar"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 vapour back to the network (layer CO2_vap)"
+                },
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 20.741678569212905,
+                        "formula": "=RF_E",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Electricity of the compressor (layer Elec)"
+                }
+            ],
+            "heat_streams_description": "The evaporator is a cold stream of the separate heat cascade heatRF, where it meets the refrigeration demand.",
+            "heat_streams": [
+                {
+                    "name": "Heat_ref",
+                    "full_name": "Evaporator (refrigeration)",
+                    "description": "Refrigeration supplied by the evaporating CO2",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": -3.9999999999982947,
+                        "formula": "=T_evap_in",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": -2.0,
+                        "formula": "=T_evap_out",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 168.79408675793795,
+                        "formula": "=RF_Qe",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.5,
+                        "formula": "=dTmin_ref",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "heat_cascade": "heatRF",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "One chiller, whose investment has a fixed part and a part proportional to the compressor power.",
+            "equipments": [
+                {
+                    "name": "RF_ref_investment",
+                    "full_name": "CO2 chiller",
+                    "type": "Asset",
+                    "subtype": "",
+                    "reference": "Henchoz et al. (2015)",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 20.741678569212905,
+                        "formula": "=RF_E",
+                        "unit": "kW"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 40.0,
+                        "formula": "=n",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": 2015,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": 31399.681425824,
+                        "formula": "=costinv1+costinv2*RF_E",
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.08,
+                        "formula": "=i",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized fixed investment (Cinv1)",
+                            "value": 476.32571732332474,
+                            "formula": "=Cinv1",
+                            "unit": "EUR/year"
+                        },
+                        {
+                            "parameter": "Annualized variable investment (Cinv2)",
+                            "value": 2156.856638113206,
+                            "formula": "=Cinv2",
+                            "unit": "EUR/year"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        }
+    ],
+    "custom_constraints": [
+        {
+            "name": "",
+            "equation": "",
+            "type": ""
+        }
+    ]
+}

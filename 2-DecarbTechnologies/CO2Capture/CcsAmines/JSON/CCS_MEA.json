@@ -1,0 +1,1689 @@
+{
+    "header": {
+        "uid": "",
+        "name": "CCS_MEA",
+        "full_name": "Post-combustion CO2 capture with MEA and CO2 compression",
+        "ET_model_type": "regular",
+        "authors_and_contributors": "Rafailia Mitraki (ULiège); contributor: Muhammad Salman (ULiège)",
+        "contact_info": "salman3692@yahoo.com",
+        "creation_date": "",
+        "last_updated": "17.12.2026",
+        "status": "Maintained",
+        "version": "1.0",
+        "confidentiality": "Open",
+        "sharing_layer": "1",
+        "grade": "GRAY-BOX",
+        "reference_capacity": "17,110 kg/h of CO2 in the flue gas at 20 mol% (CO2_in_refLOAD)",
+        "TRL": "9",
+        "keywords": [
+            "CO2 capture",
+            "Post-combustion",
+            "Chemical absorption",
+            "MEA",
+            "Amines",
+            "CO2 compression"
+        ],
+        "description": "Post-combustion capture of CO2 by chemical absorption in monoethanolamine (MEA), followed by the compression of the CO2 to 35 bar (Fluxys network specification) or 150 bar. The energy demand and the equipment cost come from the shortcut correlations of Kim and Léonard (2024) as functions of the CO2 fraction and flow of the flue gas; the investment follows the NETL methodology.",
+        "DOI": "https://doi.org/10.2139/ssrn.4967576",
+        "main_related_publication": "Kim, S.-M., Léonard, G., CO2 capture technologies and shortcut cost correlations for different inlet CO2 concentrations and flow rates. 1. Chemical absorption. SSRN preprint (2024), DOI: https://doi.org/10.2139/ssrn.4967576",
+        "references": "[1] Kim, S.-M., Léonard, G., CO2 capture technologies and shortcut cost correlations for different inlet CO2 concentrations and flow rates. 1. Chemical absorption. SSRN preprint (2024), DOI: https://doi.org/10.2139/ssrn.4967576;\n[2] Flórez-Orrego, D., Ribeiro Domingos, M., Nakashima, R.N., Teles dos Santos, M., de Oliveira Junior, S., Syngas purification by common solvents. In: Advances in Synthesis Gas: Methods, Technologies and Applications, Volume 2. Elsevier (2023), DOI: https://doi.org/10.1016/B978-0-323-91877-0.00018-0",
+        "software": "OSMOSE",
+        "software_file": "CCS_MEA.lua",
+        "block_flow_diagram": "",
+        "url": "https://github.com/dflorez0/IETSTaskXXIVbyIEA/tree/main/2-DecarbTechnologies/CO2Capture/CcsAmines",
+        "supplementary_material": "See SUPPL MATERIAL tab",
+        "hierarchy": "utility"
+    },
+    "variables": [
+        {
+            "var_name": "CO2_in_refLOAD",
+            "type": "LITERATURE",
+            "full_name": "CO2 in the flue gas",
+            "user_grade": "MANDATORY",
+            "value": 17110.4,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,in}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Reference CO2 flow in the flue gas fed to the capture unit"
+        },
+        {
+            "var_name": "xCO2",
+            "type": "LITERATURE",
+            "full_name": "CO2 molar fraction in the flue gas",
+            "user_grade": "MANDATORY",
+            "value": 0.2,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$x_{CO_2}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Molar fraction of CO2 in the humid flue gas entering the capture unit (the correlations hold for 5 to 70 mol%)"
+        },
+        {
+            "var_name": "YOH",
+            "type": "CONTEXT",
+            "full_name": "Yearly operating hours",
+            "user_grade": "MANDATORY",
+            "value": 8760.0,
+            "physical_unit": "h/year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$t_{op}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Yearly operating hours"
+        },
+        {
+            "var_name": "fluxysCond",
+            "type": "CONTEXT",
+            "full_name": "Compression target switch",
+            "user_grade": "MANDATORY",
+            "value": 1.0,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$s_{Fluxys}$",
+            "reference": "CCS_MEA.lua",
+            "description": "1 compresses the CO2 to 35 bar, the specification of the Fluxys network (Aspen model); 0 compresses it to 150 bar (Kim and Léonard)"
+        },
+        {
+            "var_name": "captureEfficiency",
+            "type": "LITERATURE",
+            "full_name": "Capture efficiency",
+            "user_grade": "MANDATORY",
+            "value": 0.9,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\eta_{cap}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Fraction of the CO2 in the flue gas that is captured"
+        },
+        {
+            "var_name": "T_in_MEA",
+            "type": "LITERATURE",
+            "full_name": "Flue gas inlet temperature",
+            "user_grade": "MANDATORY",
+            "value": 150.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in,MEA}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Temperature of the flue gas entering the capture unit, the upper end of its cooling"
+        },
+        {
+            "var_name": "dtmin_gas",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of gas streams",
+            "user_grade": "MANDATORY",
+            "value": 8.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,gas}/2$",
+            "reference": "CCS_MEA.lua",
+            "description": "Minimum temperature difference contribution of gas streams (not used by the streams of this model)"
+        },
+        {
+            "var_name": "dtmin_liq",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of liquid streams",
+            "user_grade": "MANDATORY",
+            "value": 5.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,liq}/2$",
+            "reference": "CCS_MEA.lua",
+            "description": "Minimum temperature difference contribution of liquid streams (not used by the streams of this model)"
+        },
+        {
+            "var_name": "dtmin_2ph",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of two-phase streams",
+            "user_grade": "MANDATORY",
+            "value": 2.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,2ph}/2$",
+            "reference": "CCS_MEA.lua",
+            "description": "Minimum temperature difference contribution of two-phase (condensing or evaporating) streams"
+        },
+        {
+            "var_name": "steamTemp",
+            "type": "LITERATURE",
+            "full_name": "Reboiler steam temperature",
+            "user_grade": "MANDATORY",
+            "value": 133.5,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{steam}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Saturation temperature of the 3 bar steam that heats the stripper reboiler"
+        },
+        {
+            "var_name": "T_out_CL1",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": 28.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{out,CL1}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Outlet temperature of the first intercooler of the compression train"
+        },
+        {
+            "var_name": "T_out_CL2",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": 28.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{out,CL2}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Outlet temperature of the second intercooler of the compression train"
+        },
+        {
+            "var_name": "T_out_CL3",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": 28.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{out,CL3}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Outlet temperature of the third intercooler of the compression train"
+        },
+        {
+            "var_name": "a_TEC_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient a of the equipment cost of the MEA plant correlation",
+            "user_grade": "MANDATORY",
+            "value": 1.756,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$a_{TEC\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient a of the correlation of the equipment cost of the MEA plant (MEUR) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "b_TEC_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient b of the equipment cost of the MEA plant correlation",
+            "user_grade": "MANDATORY",
+            "value": 74.03,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$b_{TEC\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient b of the correlation of the equipment cost of the MEA plant (MEUR) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "c_TEC_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient c of the equipment cost of the MEA plant correlation",
+            "user_grade": "MANDATORY",
+            "value": -0.6319,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{TEC\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient c of the correlation of the equipment cost of the MEA plant (MEUR) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "m_TEC_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient m of the equipment cost of the MEA plant correlation",
+            "user_grade": "MANDATORY",
+            "value": 0.8049,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$m_{TEC\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient m of the correlation of the equipment cost of the MEA plant (MEUR) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "n_TEC_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient n of the equipment cost of the MEA plant correlation",
+            "user_grade": "MANDATORY",
+            "value": 0.1115,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n_{TEC\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient n of the correlation of the equipment cost of the MEA plant (MEUR) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "a_cool_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient a of the cooling duty correlation",
+            "user_grade": "MANDATORY",
+            "value": 10.04,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$a_{cool\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient a of the correlation of the cooling duty (MJ/kg) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "b_cool_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient b of the cooling duty correlation",
+            "user_grade": "MANDATORY",
+            "value": -33.73,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$b_{cool\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient b of the correlation of the cooling duty (MJ/kg) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "c_cool_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient c of the cooling duty correlation",
+            "user_grade": "MANDATORY",
+            "value": 2.905,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{cool\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient c of the correlation of the cooling duty (MJ/kg) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "n_cool_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient n of the cooling duty correlation",
+            "user_grade": "MANDATORY",
+            "value": 0.2108,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n_{cool\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient n of the correlation of the cooling duty (MJ/kg) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "a_RD_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient a of the reboiler duty correlation",
+            "user_grade": "MANDATORY",
+            "value": 1.471,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$a_{RD\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient a of the correlation of the reboiler duty (MJ/kg) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "b_RD_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient b of the reboiler duty correlation",
+            "user_grade": "MANDATORY",
+            "value": -35.83,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$b_{RD\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient b of the correlation of the reboiler duty (MJ/kg) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "c_RD_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient c of the reboiler duty correlation",
+            "user_grade": "MANDATORY",
+            "value": 3.56,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{RD\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient c of the correlation of the reboiler duty (MJ/kg) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "n_RD_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient n of the reboiler duty correlation",
+            "user_grade": "MANDATORY",
+            "value": -0.0158,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n_{RD\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient n of the correlation of the reboiler duty (MJ/kg) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "a_El_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient a of the electricity consumption correlation",
+            "user_grade": "MANDATORY",
+            "value": 10.42,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$a_{El\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient a of the correlation of the electricity consumption (kWh/t) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "b_El_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient b of the electricity consumption correlation",
+            "user_grade": "MANDATORY",
+            "value": -23.49,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$b_{El\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient b of the correlation of the electricity consumption (kWh/t) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "c_El_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient c of the electricity consumption correlation",
+            "user_grade": "MANDATORY",
+            "value": 2.164,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{El\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient c of the correlation of the electricity consumption (kWh/t) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "n_El_MEA",
+            "type": "LITERATURE",
+            "full_name": "Coefficient n of the electricity consumption correlation",
+            "user_grade": "MANDATORY",
+            "value": -1.235,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n_{El\\_MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Coefficient n of the correlation of the electricity consumption (kWh/t) with the CO2 molar fraction of the flue gas"
+        },
+        {
+            "var_name": "i",
+            "type": "CONTEXT",
+            "full_name": "Interest rate",
+            "user_grade": "MANDATORY",
+            "value": 0.06,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$i$",
+            "reference": "CCS_MEA.lua",
+            "description": "Interest rate used to annualize the investment"
+        },
+        {
+            "var_name": "n",
+            "type": "CONTEXT",
+            "full_name": "Lifetime",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n$",
+            "reference": "CCS_MEA.lua",
+            "description": "Economic lifetime of the unit"
+        },
+        {
+            "var_name": "F",
+            "type": "CALCULATED",
+            "full_name": "Flue gas molar flow",
+            "user_grade": "MANDATORY",
+            "value": 0.5399782877628823,
+            "physical_unit": "kmol/s",
+            "formula": "CO2_in_refLOAD/(3600*44.01*xCO2)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$F$",
+            "reference": "CCS_MEA.lua",
+            "description": "Total molar flow of flue gas entering the capture unit, from the CO2 flow and its molar fraction"
+        },
+        {
+            "var_name": "YearlyCaptureSize",
+            "type": "CALCULATED",
+            "full_name": "Yearly capture size",
+            "user_grade": "MANDATORY",
+            "value": 0.1348983936,
+            "physical_unit": "Mt/year",
+            "formula": "((((F*xCO2)*44.01)*captureEfficiency)/1e9)*3600*YOH",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,cap,y}$",
+            "reference": "CCS_MEA.lua",
+            "description": "CO2 captured per year, the size variable of the cost correlations"
+        },
+        {
+            "var_name": "CO2Captured_ref",
+            "type": "CALCULATED",
+            "full_name": "CO2 captured",
+            "user_grade": "MANDATORY",
+            "value": 15399.360000000002,
+            "physical_unit": "kg/h",
+            "formula": "CO2_in_refLOAD*captureEfficiency",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,cap}$",
+            "reference": "CCS_MEA.lua",
+            "description": "CO2 captured and compressed"
+        },
+        {
+            "var_name": "CO2NetEmission_ref",
+            "type": "CALCULATED",
+            "full_name": "CO2 released",
+            "user_grade": "MANDATORY",
+            "value": 1711.039999999999,
+            "physical_unit": "kg/h",
+            "formula": "CO2_in_refLOAD-CO2Captured_ref",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,rel}$",
+            "reference": "CCS_MEA.lua",
+            "description": "CO2 not captured, released with the treated flue gas"
+        },
+        {
+            "var_name": "SpecPowerCons",
+            "type": "CALCULATED",
+            "full_name": "Specific electricity of the capture",
+            "user_grade": "MANDATORY",
+            "value": 1.78535098344837,
+            "physical_unit": "kWh/t",
+            "formula": "a_El_MEA*exp(b_El_MEA*xCO2)+c_El_MEA*exp(n_El_MEA*xCO2)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$e_{MEA}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Electricity of the capture plant (blowers, pumps) per t of CO2 captured, correlated with the CO2 fraction"
+        },
+        {
+            "var_name": "PowerCons_MEA",
+            "type": "CALCULATED",
+            "full_name": "Electricity of the capture",
+            "user_grade": "MANDATORY",
+            "value": 27.493262520475493,
+            "physical_unit": "kW",
+            "formula": "SpecPowerCons*CO2Captured_ref/1000",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{MEA}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Electricity of the capture plant"
+        },
+        {
+            "var_name": "SpecSteamCons",
+            "type": "CALCULATED",
+            "full_name": "Specific reboiler duty",
+            "user_grade": "MANDATORY",
+            "value": 3.5499043651585054,
+            "physical_unit": "MJ/kg",
+            "formula": "a_RD_MEA*exp(b_RD_MEA*xCO2)+c_RD_MEA*exp(n_RD_MEA*xCO2)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{reb}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Heat of the stripper reboiler per kg of CO2 captured, correlated with the CO2 fraction"
+        },
+        {
+            "var_name": "SteamCons_MEA",
+            "type": "CALCULATED",
+            "full_name": "Reboiler duty",
+            "user_grade": "MANDATORY",
+            "value": 15185.070912402023,
+            "physical_unit": "kW",
+            "formula": "SpecSteamCons*1000*CO2Captured_ref/3600",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{reb}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Heat of the stripper reboiler, supplied as steam at 133.5 °C"
+        },
+        {
+            "var_name": "SpecCWCons",
+            "type": "CALCULATED",
+            "full_name": "Specific cooling duty of the capture",
+            "user_grade": "MANDATORY",
+            "value": 3.0418959849946314,
+            "physical_unit": "MJ/kg",
+            "formula": "a_cool_MEA*exp(b_cool_MEA*xCO2)+c_cool_MEA*exp(n_cool_MEA*xCO2)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{cool}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Cooling of the capture plant (flue gas cooler, absorber, condenser, lean amine) per kg of CO2 captured, correlated with the CO2 fraction"
+        },
+        {
+            "var_name": "CWCons_MEA",
+            "type": "CALCULATED",
+            "full_name": "Cooling duty of the capture",
+            "user_grade": "MANDATORY",
+            "value": 13012.014265413038,
+            "physical_unit": "kW",
+            "formula": "SpecCWCons*1000*CO2Captured_ref/3600",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{cool}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Cooling of the capture plant"
+        },
+        {
+            "var_name": "TEC_MEA",
+            "type": "CALCULATED",
+            "full_name": "Equipment cost of the capture plant",
+            "user_grade": "MANDATORY",
+            "value": 10.944842971922903,
+            "physical_unit": "MEUR",
+            "formula": "a_TEC_MEA+b_TEC_MEA*((xCO2**n_TEC_MEA)+c_TEC_MEA)*F**m_TEC_MEA",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$TEC_{MEA}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Total equipment cost of the MEA capture plant, correlated with the CO2 fraction and the flue gas flow"
+        },
+        {
+            "var_name": "SpecPowerCons_compLoop",
+            "type": "CALCULATED",
+            "full_name": "Specific electricity of the compression",
+            "user_grade": "MANDATORY",
+            "value": 0.0679,
+            "physical_unit": "kWh/kg",
+            "formula": "fluxysCond*0.0679+(1-fluxysCond)*0.08756",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$e_{comp}$",
+            "reference": "Aspen Plus model (fluxysCond = 1) or Kim and Léonard (2024) (fluxysCond = 0)",
+            "description": "Electricity of the CO2 compression train per kg of CO2 captured: 0.0679 kWh/kg to 35 bar (Aspen), 0.08756 kWh/kg to 150 bar (Kim and Léonard)"
+        },
+        {
+            "var_name": "T_in_CL1",
+            "type": "CALCULATED",
+            "full_name": "Inlet temperature of intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": 141.7,
+            "physical_unit": "°C",
+            "formula": "fluxysCond*141.7+(1-fluxysCond)*106",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in,CL1}$",
+            "reference": "Aspen Plus model (fluxysCond = 1) or Kim and Léonard (2024) (fluxysCond = 0)",
+            "description": "Temperature of the CO2 leaving the first compressor stage"
+        },
+        {
+            "var_name": "T_in_CL2",
+            "type": "CALCULATED",
+            "full_name": "Inlet temperature of intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": 122.1,
+            "physical_unit": "°C",
+            "formula": "fluxysCond*122.1+(1-fluxysCond)*157",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in,CL2}$",
+            "reference": "Aspen Plus model (fluxysCond = 1) or Kim and Léonard (2024) (fluxysCond = 0)",
+            "description": "Temperature of the CO2 leaving the second compressor stage"
+        },
+        {
+            "var_name": "T_in_CL3",
+            "type": "CALCULATED",
+            "full_name": "Inlet temperature of intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": 106.1,
+            "physical_unit": "°C",
+            "formula": "fluxysCond*106.1+(1-fluxysCond)*169",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in,CL3}$",
+            "reference": "Aspen Plus model (fluxysCond = 1) or Kim and Léonard (2024) (fluxysCond = 0)",
+            "description": "Temperature of the CO2 leaving the third compressor stage"
+        },
+        {
+            "var_name": "T_in_CL4",
+            "type": "CALCULATED",
+            "full_name": "Inlet temperature of intercooler 4",
+            "user_grade": "MANDATORY",
+            "value": 28.0,
+            "physical_unit": "°C",
+            "formula": "fluxysCond*28+(1-fluxysCond)*44",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in,CL4}$",
+            "reference": "Aspen Plus model (fluxysCond = 1) or Kim and Léonard (2024) (fluxysCond = 0)",
+            "description": "Temperature of the CO2 leaving the fourth compressor stage; the 35 bar train has no fourth stage"
+        },
+        {
+            "var_name": "T_out_CL4",
+            "type": "CALCULATED",
+            "full_name": "Outlet temperature of intercooler 4",
+            "user_grade": "MANDATORY",
+            "value": 28.0,
+            "physical_unit": "°C",
+            "formula": "fluxysCond*28+(1-fluxysCond)*30",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{out,CL4}$",
+            "reference": "Aspen Plus model (fluxysCond = 1) or Kim and Léonard (2024) (fluxysCond = 0)",
+            "description": "Outlet temperature of the fourth intercooler"
+        },
+        {
+            "var_name": "SpecCWCons_compLoop_1",
+            "type": "CALCULATED",
+            "full_name": "Specific duty of intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": 0.0398,
+            "physical_unit": "kWh/kg",
+            "formula": "fluxysCond*0.0398+(1-fluxysCond)*0.0284",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{CL1}$",
+            "reference": "Aspen Plus model (fluxysCond = 1) or Kim and Léonard (2024) (fluxysCond = 0)",
+            "description": "Duty of the first intercooler per kg of CO2 captured"
+        },
+        {
+            "var_name": "SpecCWCons_compLoop_2",
+            "type": "CALCULATED",
+            "full_name": "Specific duty of intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": 0.0256,
+            "physical_unit": "kWh/kg",
+            "formula": "fluxysCond*0.0256+(1-fluxysCond)*0.0365",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{CL2}$",
+            "reference": "Aspen Plus model (fluxysCond = 1) or Kim and Léonard (2024) (fluxysCond = 0)",
+            "description": "Duty of the second intercooler per kg of CO2 captured"
+        },
+        {
+            "var_name": "SpecCWCons_compLoop_3",
+            "type": "CALCULATED",
+            "full_name": "Specific duty of intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": 0.0226,
+            "physical_unit": "kWh/kg",
+            "formula": "fluxysCond*0.0226+(1-fluxysCond)*0.0889",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{CL3}$",
+            "reference": "Aspen Plus model (fluxysCond = 1) or Kim and Léonard (2024) (fluxysCond = 0)",
+            "description": "Duty of the third intercooler per kg of CO2 captured"
+        },
+        {
+            "var_name": "SpecCWCons_compLoop_4",
+            "type": "CALCULATED",
+            "full_name": "Specific duty of intercooler 4",
+            "user_grade": "MANDATORY",
+            "value": 0.0,
+            "physical_unit": "kWh/kg",
+            "formula": "fluxysCond*0+(1-fluxysCond)*0.0112",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$q_{CL4}$",
+            "reference": "Aspen Plus model (fluxysCond = 1) or Kim and Léonard (2024) (fluxysCond = 0)",
+            "description": "Duty of the fourth intercooler per kg of CO2 captured"
+        },
+        {
+            "var_name": "TEC_Comp",
+            "type": "CALCULATED",
+            "full_name": "Equipment cost of the compression",
+            "user_grade": "MANDATORY",
+            "value": 1.296720093085281,
+            "physical_unit": "MEUR",
+            "formula": "3.5094*(YearlyCaptureSize**(-0.503))*YearlyCaptureSize",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$TEC_{comp}$",
+            "reference": "Kim and Léonard (2024)",
+            "description": "Total equipment cost of the CO2 compression train, correlated with the yearly capture size"
+        },
+        {
+            "var_name": "PowerCons_compLoop",
+            "type": "CALCULATED",
+            "full_name": "Electricity of the compression",
+            "user_grade": "MANDATORY",
+            "value": 1045.6165440000002,
+            "physical_unit": "kW",
+            "formula": "SpecPowerCons_compLoop*CO2Captured_ref",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{comp}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Electricity of the CO2 compression train"
+        },
+        {
+            "var_name": "CWCons_compLoop1",
+            "type": "CALCULATED",
+            "full_name": "Duty of intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": 612.8945280000002,
+            "physical_unit": "kW",
+            "formula": "SpecCWCons_compLoop_1*CO2Captured_ref",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{CL1}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Heat released by the first intercooler"
+        },
+        {
+            "var_name": "CWCons_compLoop2",
+            "type": "CALCULATED",
+            "full_name": "Duty of intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": 394.2236160000001,
+            "physical_unit": "kW",
+            "formula": "SpecCWCons_compLoop_2*CO2Captured_ref",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{CL2}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Heat released by the second intercooler"
+        },
+        {
+            "var_name": "CWCons_compLoop3",
+            "type": "CALCULATED",
+            "full_name": "Duty of intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": 348.02553600000005,
+            "physical_unit": "kW",
+            "formula": "SpecCWCons_compLoop_3*CO2Captured_ref",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{CL3}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Heat released by the third intercooler"
+        },
+        {
+            "var_name": "CWCons_compLoop4",
+            "type": "CALCULATED",
+            "full_name": "Duty of intercooler 4",
+            "user_grade": "MANDATORY",
+            "value": 0.0,
+            "physical_unit": "kW",
+            "formula": "SpecCWCons_compLoop_4*CO2Captured_ref",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{CL4}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Heat released by the fourth intercooler"
+        },
+        {
+            "var_name": "ElecCons_total",
+            "type": "CALCULATED",
+            "full_name": "Electricity demand",
+            "user_grade": "MANDATORY",
+            "value": 1073.1098065204758,
+            "physical_unit": "kW",
+            "formula": "PowerCons_MEA+PowerCons_compLoop",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{CCS}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Electricity of the capture plant and of the compression train"
+        },
+        {
+            "var_name": "TEC",
+            "type": "CALCULATED",
+            "full_name": "Total equipment cost",
+            "user_grade": "MANDATORY",
+            "value": 12.241563065008183,
+            "physical_unit": "MEUR",
+            "formula": "TEC_MEA+TEC_Comp",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$TEC$",
+            "reference": "CCS_MEA.lua",
+            "description": "Equipment of the capture plant and of the compression train"
+        },
+        {
+            "var_name": "SF",
+            "type": "CALCULATED",
+            "full_name": "Supporting facilities",
+            "user_grade": "MANDATORY",
+            "value": 8.740476028415843,
+            "physical_unit": "MEUR",
+            "formula": "0.714*TEC",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$SF$",
+            "reference": "CCS_MEA.lua",
+            "description": "Supporting facilities, 71.4 % of the equipment cost"
+        },
+        {
+            "var_name": "TLC",
+            "type": "CALCULATED",
+            "full_name": "Labour cost",
+            "user_grade": "MANDATORY",
+            "value": 7.76335446456689,
+            "physical_unit": "MEUR",
+            "formula": "0.37*(TEC+SF)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$TLC$",
+            "reference": "CCS_MEA.lua",
+            "description": "Direct and indirect labour, 37 % of the equipment cost and supporting facilities"
+        },
+        {
+            "var_name": "BEC",
+            "type": "CALCULATED",
+            "full_name": "Bare erected cost",
+            "user_grade": "MANDATORY",
+            "value": 28.74539355799092,
+            "physical_unit": "MEUR",
+            "formula": "TEC+SF+TLC",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$BEC$",
+            "reference": "CCS_MEA.lua",
+            "description": "Equipment, supporting facilities and labour"
+        },
+        {
+            "var_name": "ECM",
+            "type": "CALCULATED",
+            "full_name": "Engineering and construction management",
+            "user_grade": "MANDATORY",
+            "value": 2.874539355799092,
+            "physical_unit": "MEUR",
+            "formula": "0.1*BEC",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$ECM$",
+            "reference": "CCS_MEA.lua",
+            "description": "Engineering and construction management, 10 % of the bare erected cost"
+        },
+        {
+            "var_name": "EPC",
+            "type": "CALCULATED",
+            "full_name": "Engineering, procurement and construction cost",
+            "user_grade": "MANDATORY",
+            "value": 31.61993291379001,
+            "physical_unit": "MEUR",
+            "formula": "BEC+ECM",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$EPC$",
+            "reference": "CCS_MEA.lua",
+            "description": "Bare erected cost plus engineering and construction management"
+        },
+        {
+            "var_name": "PcC",
+            "type": "CALCULATED",
+            "full_name": "Process contingency",
+            "user_grade": "MANDATORY",
+            "value": 7.904983228447502,
+            "physical_unit": "MEUR",
+            "formula": "0.25*EPC",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$PcC$",
+            "reference": "CCS_MEA.lua",
+            "description": "Process contingency, 25 % of the EPC cost"
+        },
+        {
+            "var_name": "PjC",
+            "type": "CALCULATED",
+            "full_name": "Project contingency",
+            "user_grade": "MANDATORY",
+            "value": 13.510334972255732,
+            "physical_unit": "MEUR",
+            "formula": "0.2*(BEC+EPC+0.25*BEC)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$PjC$",
+            "reference": "CCS_MEA.lua",
+            "description": "Project contingency, 20 % of the bare erected cost, the EPC cost and 25 % of the bare erected cost"
+        },
+        {
+            "var_name": "costMEA",
+            "type": "CALCULATED",
+            "full_name": "Initial solvent cost",
+            "user_grade": "MANDATORY",
+            "value": 0.3797916520542227,
+            "physical_unit": "MEUR",
+            "formula": "1.02*(YearlyCaptureSize/0.7)**0.6",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C_{MEA}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Cost of the first fill of MEA solvent"
+        },
+        {
+            "var_name": "TPC",
+            "type": "CALCULATED",
+            "full_name": "Total plant cost",
+            "user_grade": "MANDATORY",
+            "value": 53.415042766547465,
+            "physical_unit": "MEUR",
+            "formula": "PjC+PcC+EPC+costMEA",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$TPC$",
+            "reference": "CCS_MEA.lua",
+            "description": "Project and process contingencies, EPC cost and first solvent fill"
+        },
+        {
+            "var_name": "OC",
+            "type": "CALCULATED",
+            "full_name": "Owner's cost",
+            "user_grade": "MANDATORY",
+            "value": 8.012256414982119,
+            "physical_unit": "MEUR",
+            "formula": "0.15*TPC",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$OC$",
+            "reference": "CCS_MEA.lua",
+            "description": "Owner's cost, 15 % of the total plant cost"
+        },
+        {
+            "var_name": "CAPEX",
+            "type": "CALCULATED",
+            "full_name": "Total investment",
+            "user_grade": "MANDATORY",
+            "value": 61.427299181529584,
+            "physical_unit": "MEUR",
+            "formula": "TPC+OC",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CAPEX$",
+            "reference": "CCS_MEA.lua",
+            "description": "Total plant cost plus owner's cost"
+        },
+        {
+            "var_name": "num",
+            "type": "CALCULATED",
+            "full_name": "Annuity numerator",
+            "user_grade": "MANDATORY",
+            "value": 0.2575122431846093,
+            "physical_unit": "-",
+            "formula": "i*(1+i)**n",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$num$",
+            "reference": "CCS_MEA.lua",
+            "description": "Numerator of the capital recovery factor: i(1+i)^n"
+        },
+        {
+            "var_name": "den",
+            "type": "CALCULATED",
+            "full_name": "Annuity denominator",
+            "user_grade": "MANDATORY",
+            "value": 3.291870719743488,
+            "physical_unit": "-",
+            "formula": "((1+i)**n)-1",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$den$",
+            "reference": "CCS_MEA.lua",
+            "description": "Denominator of the capital recovery factor: (1+i)^n-1"
+        },
+        {
+            "var_name": "AnnualizedCAPEX",
+            "type": "CALCULATED",
+            "full_name": "Annualized investment",
+            "user_grade": "MANDATORY",
+            "value": 4805256.023614561,
+            "physical_unit": "EUR/year",
+            "formula": "CAPEX*num*1e6/den",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_{a}$",
+            "reference": "CCS_MEA.lua",
+            "description": "Investment times the capital recovery factor"
+        }
+    ],
+    "units": [
+        {
+            "unit_description": "Absorption of the CO2 of the flue gas in an aqueous MEA solution, regeneration of the solvent in a stripper heated by 3 bar steam, and compression of the released CO2 with intercooling. With 20 mol% CO2 in the flue gas, each kg of CO2 captured takes 3.55 MJ of reboiler heat and 0.07 kWh of electricity. The unit enters the problem when add_CCS is 1; its size goes from 0 to the reference flow.",
+            "unit_info": {
+                "unit_name": "CCSPost",
+                "full_name": "MEA capture plant and CO2 compression",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 1.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes the CO2 contained in the flue gas and electricity, and delivers the compressed CO2; the CO2 not captured is released. The flows count the CO2 only.",
+            "connectors": [
+                {
+                    "name": "CO2_IN_FLUE_GAS",
+                    "full_name": "CO2 in the flue gas",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 17110.4,
+                        "formula": "=CO2_in_refLOAD",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 in the flue gas fed to the absorber (layer CO2inFlueGas)"
+                },
+                {
+                    "name": "CO2",
+                    "full_name": "Captured CO2",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 15399.360000000002,
+                        "formula": "=CO2Captured_ref",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": 35,
+                        "formula": null,
+                        "unit": "bar"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "Yes",
+                    "description": "Captured CO2, compressed to 35 bar (fluxysCond = 1) or 150 bar (fluxysCond = 0) (layer CO2)"
+                },
+                {
+                    "name": "CO2_EMISSION",
+                    "full_name": "CO2 emitted",
+                    "scope": "GLOBAL",
+                    "type": "EMISSIONS",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1711.039999999999,
+                        "formula": "=CO2NetEmission_ref",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 not captured, released with the treated flue gas (layer EnvCO2Em)"
+                },
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1073.1098065204758,
+                        "formula": "=ElecCons_total",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Electricity of the capture plant and of the compression train (layer Elec)"
+                }
+            ],
+            "heat_streams_description": "All heat streams are in the separate heat cascade HREC, the heat recovery cascade the capture unit shares with the plant it serves: the reboiler is a cold stream at 133.5 °C, the cooling of the capture plant and the intercoolers are hot streams.",
+            "heat_streams": [
+                {
+                    "name": "qt_steam_ccs",
+                    "full_name": "Reboiler steam",
+                    "description": "Steam condensing at 133.5 °C in the stripper reboiler",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": 133.5,
+                        "formula": "=steamTemp",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 133.5,
+                        "formula": "=steamTemp",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 15185.070912402023,
+                        "formula": "=SteamCons_MEA",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.0,
+                        "formula": "=dtmin_2ph",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "HREC",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "qt_cw_ccs",
+                    "full_name": "Capture plant cooling",
+                    "description": "Cooling of the capture plant, placed between the flue gas inlet temperature and the first intercooler inlet temperature",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 150.0,
+                        "formula": "=T_in_MEA",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 141.7,
+                        "formula": "=T_in_CL1",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 13012.014265413038,
+                        "formula": "=CWCons_MEA",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.0,
+                        "formula": "=dtmin_2ph",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "HREC",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "qt_cw_compLoop1",
+                    "full_name": "Intercooler 1",
+                    "description": "Cooling of the CO2 after compressor stage 1",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 141.7,
+                        "formula": "=T_in_CL1",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 28.0,
+                        "formula": "=T_out_CL1",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 612.8945280000002,
+                        "formula": "=CWCons_compLoop1",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.0,
+                        "formula": "=dtmin_2ph",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "HREC",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "qt_cw_compLoop2",
+                    "full_name": "Intercooler 2",
+                    "description": "Cooling of the CO2 after compressor stage 2",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 122.1,
+                        "formula": "=T_in_CL2",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 28.0,
+                        "formula": "=T_out_CL2",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 394.2236160000001,
+                        "formula": "=CWCons_compLoop2",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.0,
+                        "formula": "=dtmin_2ph",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "HREC",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "qt_cw_compLoop3",
+                    "full_name": "Intercooler 3",
+                    "description": "Cooling of the CO2 after compressor stage 3",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 106.1,
+                        "formula": "=T_in_CL3",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 28.0,
+                        "formula": "=T_out_CL3",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 348.02553600000005,
+                        "formula": "=CWCons_compLoop3",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.0,
+                        "formula": "=dtmin_2ph",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "HREC",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "qt_cw_compLoop4",
+                    "full_name": "Intercooler 4",
+                    "description": "Cooling of the CO2 after compressor stage 4",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": 28.0,
+                        "formula": "=T_in_CL4",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 28.0,
+                        "formula": "=T_out_CL4",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": "=CWCons_compLoop4",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.0,
+                        "formula": "=dtmin_2ph",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "HREC",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "One capture plant, whose investment combines the MEA plant, the compression train and the first solvent fill.",
+            "equipments": [
+                {
+                    "name": "CCSPost_investment",
+                    "full_name": "Investment of the MEA capture plant and compression",
+                    "type": "Asset",
+                    "subtype": "",
+                    "reference": "",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 15399.360000000002,
+                        "formula": "=CO2Captured_ref",
+                        "unit": "kg/h"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 25.0,
+                        "formula": "=n",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": null,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": 61427299.18152958,
+                        "formula": "=CAPEX*1e6",
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.06,
+                        "formula": "=i",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized investment",
+                            "value": 4805256.023614561,
+                            "formula": "=AnnualizedCAPEX",
+                            "unit": "EUR/year"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        }
+    ],
+    "custom_constraints": [
+        {
+            "name": "",
+            "equation": "",
+            "type": ""
+        }
+    ]
+}

@@ -1,0 +1,62 @@
+# Cryogenic carbon capture {.unnumbered}
+
+{{< model-viewer JSON/CCSUnitCryo.json view="card" >}}
+
+## Description
+
+Cryogenic capture separates the CO~2~ of a flue gas by cooling it until the CO~2~ desublimates as a solid, at about −100 °C for a flue gas at atmospheric pressure, while the nitrogen and oxygen stay in the gas. In the dynamically operated packed beds of Tuinier et al. (2011), the flue gas flows through a bed of packing cooled beforehand by a refrigerant: water and then CO~2~ freeze on the cold packing, and the CO~2~ is recovered by warming the bed, which is then cooled again for the next cycle. The process needs no solvent and gives a very pure CO~2~, but its whole energy demand is refrigeration, supplied by electricity. The technology is still under development.
+
+The model, by Dareen Dardor and Daniel Flórez-Orrego (EPFL IPESE), is a black box of a post-combustion capture plant with cryogenic packed beds, used in the assessment of carbon capture, use and storage pathways for secondary aluminium production of Dardor et al. (2026). Per 1,000 kg/h of CO~2~ in the flue gas, it captures 99 %, 990 kg/h, at 99.99 % purity by mass, and takes 990 kW of electricity.
+
+## Key figures
+
+Flows of the unit at its reference size. The scale factor *f* multiplies every flow on this page, as the optimization does with the unit's size. The unit has no heat streams.
+
+{{< model-viewer JSON/CCSUnitCryo.json view="summary" >}}
+
+### Flows
+
+{{< model-viewer JSON/CCSUnitCryo.json view="flows" >}}
+
+## Model
+
+Throughout this page, names written like `PowerCons` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+
+**Capture and energy.** The capture efficiency, `captureEfficiency`, 99 %, splits the CO~2~ in the flue gas, `CO2intake_ref_LOAD`, into the captured flow, `CO2fuelCaptured_ref_LOAD`, and the CO~2~ released, `CO2fuelReleased_ref_LOAD`. The packed beds need 1.8 MJ of refrigeration per kg of CO~2~ (Tuinier et al., 2011), which the model takes as 3.6 MJ, 1 kWh, of electricity per kg of CO~2~ captured, `SpecPowerCons`: 990 kW for `PowerCons`.
+
+**Investment cost.** The specific investment, `Spec_CCSCost`, 50,000 EUR per t/day of CO~2~ captured, is taken equal to that of a cryogenic air separation unit of 2014, from the cost comparison of laterite treatment processes cited in the OSMOSE file. Brought to 2020 with the CEPCI and annualized over `n` = 25 years at `i` = 6 %, it gives `Cinv2_CCS`, 96,176 EUR/year.
+
+{{< model-viewer JSON/CCSUnitCryo.json view="equations" >}}
+
+### Using the model
+
+The unit is a utility sized from 0 to 1,000,000 times its reference flow of 1,000 kg/h of CO~2~. The plant it serves must put its CO~2~ on the `CO2inFlueGas` layer; the captured CO~2~ leaves on the `CO2` layer, the CO~2~ released on `EnvCO2Em`, and the electricity comes from the `Elec` layer, as in the [Aqualung membrane](../Membranes/index.qmd#aqualung) model by the same authors.
+
+### Modelling choices
+
+**Refrigeration.** The refrigeration is counted as electricity, with a coefficient of performance of 0.5, so the unit has no heat streams: the cold of the CO~2~ and of the flue gas leaving the beds, which could precool the incoming flue gas, is not modelled.
+
+**Product.** The model gives no pressure or phase for the captured CO~2~; its compression or liquefaction is left to the models that use or store it.
+
+## Variables
+
+{{< model-viewer JSON/CCSUnitCryo.json view="variables" >}}
+
+## Units and connectors
+
+{{< model-viewer JSON/CCSUnitCryo.json view="unit" >}}
+
+## Heat integration
+
+The unit has no heat streams: its refrigeration is counted as electricity.
+
+## Supplementary material
+
+| File | Content |
+|:--|:--|
+| [CCSUnitCryo_ET.lua](Osmoses/CCSUnitCryo_ET.lua) | OSMOSE (Lua) implementation of the model |
+| [CCSUnitCryo.json](JSON/CCSUnitCryo.json) | Model description in the Task XXIV JSON format |
+
+## References
+
+{{< model-viewer JSON/CCSUnitCryo.json view="references" >}}

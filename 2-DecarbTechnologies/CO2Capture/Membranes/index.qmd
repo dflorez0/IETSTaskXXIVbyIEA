@@ -1,0 +1,99 @@
+# Membrane-based carbon capture {.unnumbered}
+
+{{< model-viewer JSON/CCS_membrane.json view="card" >}}
+
+## Description
+
+Membranes separate the CO~2~ of a flue gas by its faster permeation through a thin polymer layer. The driving force is the difference of CO~2~ partial pressure across the membrane, set by compressing the feed, by a vacuum on the permeate side, or by both. Membranes need no solvent and no steam, so their energy demand is electricity for the compressors and vacuum pumps; it falls as the CO~2~ fraction of the flue gas rises, which suits the CO~2~-rich flue gases of cement and lime kilns.
+
+The folder holds two models of post-combustion capture with membranes, used in different studies:
+
+| Model | Membrane | Reference size | CO~2~ captured | Electricity | Heat released | Annualized investment |
+|:--|:--|--:|--:|--:|--:|--:|
+| [Polaris](#model) | Polaris polymeric membranes, with compression of the CO~2~ to 150 bar | 164,605 kg/h of CO~2~ | 148,145 kg/h | 74,560 kW | 103,148 kW | 12.16 MEUR/year |
+| [Aqualung](#aqualung) | Aqualung hollow-fibre membranes under vacuum, CO~2~ at 1 bar | 1,000 kg/h of CO~2~ | 900 kg/h | 336.6 kW | — | 79,882 EUR/year |
+
+: Membrane capture models, at their reference size. {.striped}
+
+The Polaris model, by Rafailia Mitraki (ULiège), uses the shortcut correlations of Kim and Léonard (2024) for the energy demand and the cost of a Polaris membrane plant, as functions of the CO~2~ fraction and flow of the flue gas, and compresses the captured CO~2~ to 150 bar. At its reference size, it treats the flue gas of a process making 208,361 kg/h of product at 0.79 kg of CO~2~ per kg, 164,605 kg/h of CO~2~ at 20 mol%, and captures 90 % of it. This page documents the Polaris model, and then the [Aqualung](#aqualung) model.
+
+## Key figures
+
+Flows and duties of the unit at its reference size. The scale factor *f* multiplies every duty and flow on this page, as the optimization does with the unit's size. All the heat streams are in the heat cascade `HREC`, so the minimum utilities of the default cascade are zero (see [Heat integration](#heat-integration)).
+
+{{< model-viewer JSON/CCS_membrane.json view="summary" >}}
+
+### Flows
+
+{{< model-viewer JSON/CCS_membrane.json view="flows" >}}
+
+## Model
+
+Throughout this page, names written like `CWCons_pr` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+
+**Flue gas.** The production of the emitting process, `massProduct`, and its specific emission, `CO2toProduct`, give the CO~2~ in the flue gas, `CO2_in_refLOAD`. With its molar fraction, `xCO2`, they give the molar flow of the flue gas, `F`, 5.19 kmol/s, and the yearly capture size, `YearlyCaptureSize`, 1.30 Mt/year. The capture efficiency, `captureEfficiency`, 90 %, splits the CO~2~ into the captured flow, `CO2Captured_ref`, and the CO~2~ released, `CO2NetEmission_ref`.
+
+**Capture plant.** Two correlations of the form *a* exp(*b* `xCO2`) + *c* exp(*m* `xCO2`) give, per unit of CO~2~ captured, the electricity of the capture plant, `SpecPowerCons_pr`, 163.1 kWh/t at 20 mol%, and its cooling duty, `SpecCWCons_pr`, 1.85 MJ/kg. The cooling duty, `CWCons_pr`, 76,029 kW, is split between the coolers of the plant in fixed shares: 51 % in the direct contact cooler that cools the flue gas from 170 to 38 °C, 15 % and 1 % in two heat exchangers, HX1 and HX2, and 25 % and 8 % in the intercoolers of two multi-stage compressors, a (three stages) and b (two stages).
+
+**Compression.** The captured CO~2~ is compressed to 150 bar in four stages, with a specific power, `SpecPowerCons_compLoop`, of 0.112 kWh/kg, 16,570 kW, and intercoolers that release 0.659 MJ/kg, 27,119 kW, from 106 to 169 °C down to 28 to 30 °C. The electricity demand, `ElecCons_total`, is 2.4 times the electricity of the capture plant plus that of the compression: 74,560 kW, or 0.50 kWh per kg of CO~2~ captured.
+
+**Investment cost.** The cost of the Polaris membranes, `membraneCost_Polaris`, 29.3 MEUR, grows with the yearly capture size and falls with `xCO2`; the other equipment of the plant, `TEC_wo_membr`, is correlated with `xCO2` and `F`, 15.2 MEUR. Supporting facilities, engineering, contingencies, royalties, inventory, financing and owner's cost, and a 20 % system contingency for a new technology bring the investment of the membrane plant, `CAPEX_m`, to 112.4 MEUR. The compression, whose equipment cost, `TEC_Comp`, is correlated with the yearly capture size, adds `CAPEX_cl`, 18.3 MEUR, following the NETL methodology. Annualized over `n` = 30 years at `i` = 8.5 %, the investment, `CAPEX`, 130.7 MEUR, gives `AnnualizedCAPEX`, 12.16 MEUR/year.
+
+{{< model-viewer JSON/CCS_membrane.json view="equations" >}}
+
+### Using the model
+
+The unit is a utility sized from 0 to `Fmax` = 100,000 times its reference flow. Its layers carry the CO~2~ only: the unit takes its CO~2~ from the layer of the [cement](../../../3-IndustrialProcesses/HeavyIndustry/Cement/index.qmd) model, `CO2_in_flue_gas`, which also carries the moisture evaporated in the raw mill; the captured CO~2~ leaves on the `CO2` layer at 150 bar, and the CO~2~ released on `EnvCO2Em`. To serve another plant, put its CO~2~ on `CO2_in_flue_gas` or change the layer of the unit to `CO2inFlueGas`, the layer of the [glass](../../../3-IndustrialProcesses/HeavyIndustry/Glass/index.qmd) model and of the other capture models. Change `massProduct`, `CO2toProduct` and `xCO2` to those of the process to treat; according to the OSMOSE file, the correlations hold for CO~2~ fractions of 5 to 70 mol% and flue gas flows of 0.035 to 20 kmol/s.
+
+### Modelling choices
+
+**Activation.** In the OSMOSE file, the unit enters the problem when the variable `addCCS_membrane` is 1, which it computes from the switches `addCement`, `add_CCSCement` and `add_membrane` of the cement case study. These switches are not defined in the file, which runs on its own only once they are; `addCCS_membrane` is left out of the JSON description.
+
+**Electricity.** The factor 2.4 on the electricity of the capture plant in `ElecCons_total` is not explained in the OSMOSE file. Without it, the electricity demand would be 40,732 kW, 0.27 kWh/kg.
+
+**Heat cascade.** All heat streams are in the separate heat cascade `HREC`, the heat recovery cascade the capture unit shares with the plant it serves, as in the [glass](../../../3-IndustrialProcesses/HeavyIndustry/Glass/index.qmd) and [cement](../../../3-IndustrialProcesses/HeavyIndustry/Cement/index.qmd) models.
+
+**Layers.** The layers of the OSMOSE file were renamed to those of the Aqualung model and the other models of the database: `scope_1` to `EnvCO2Em` and `Electricity` to `Elec`. The flue gas layer stays `CO2_in_flue_gas`, the layer of the cement model, which is kept apart from `CO2inFlueGas` because it also carries the moisture of the raw mill. The unused layers `Flue_gas` and `EnvironCO2` and a second declaration of `HREC` were removed.
+
+## Variables
+
+{{< model-viewer JSON/CCS_membrane.json view="variables" >}}
+
+## Units and connectors
+
+{{< model-viewer JSON/CCS_membrane.json view="unit" >}}
+
+## Heat integration
+
+The unit has no heat demand. It releases 103,148 kW, 2.5 MJ per kg of CO~2~ captured, in twelve hot streams: the direct contact cooler from 170 °C, the intercoolers of the compressors of the capture plant from 184 °C and below, the two heat exchangers below 50 °C, and the intercoolers of the CO~2~ compression from 106 to 169 °C. All the streams are in the heat cascade `HREC`, so the key figures and composite curves of the default cascade do not include them.
+
+### Heat streams
+
+{{< model-viewer JSON/CCS_membrane.json view="streams" >}}
+
+## Aqualung {#aqualung}
+
+The Aqualung model, by Dareen Dardor and Daniel Flórez-Orrego (EPFL IPESE), is a black box of a post-combustion capture plant with Aqualung hollow-fibre membranes, used in the assessment of carbon capture, use and storage pathways for secondary aluminium production of Dardor et al. (2026). The permeate is kept at 0.4 bar by vacuum pumps, which take 0.35 kWh per kg of CO~2~ captured (Hägg et al., 2017), and recompressed to 1 bar, which takes 0.024 kWh/kg (Aspen Plus). Per 1,000 kg/h of CO~2~ in the flue gas, the unit captures 90 %, 900 kg/h, and takes 336.6 kW of electricity. The product is reported at 95 mol% CO~2~, 97 % by mass; the nitrogen left in it, vented when the CO~2~ is liquefied, is not tracked. The investment, 45,000 EUR per t/day of CO~2~ captured (Hägg et al., 2017), is brought from 2017 to 2020 with the CEPCI and annualized over 25 years at 6 %: 79,882 EUR/year. The unit has no heat streams, and uses the layers `CO2inFlueGas`, `CO2`, `EnvCO2Em` and `Elec`.
+
+{{< model-viewer JSON/CCSUnitMembrane.json >}}
+
+## Supplementary material
+
+| File | Content |
+|:--|:--|
+| [CCS_membrane.lua](Osmoses/CCS_membrane.lua) | OSMOSE (Lua) implementation of the Polaris model |
+| [CCS_membrane.json](JSON/CCS_membrane.json) | Polaris model description in the Task XXIV JSON format |
+| [CCSUnitMembrane_ET.lua](Osmoses/CCSUnitMembrane_ET.lua) | OSMOSE (Lua) implementation of the Aqualung model |
+| [CCSUnitMembrane.json](JSON/CCSUnitMembrane.json) | Aqualung model description in the Task XXIV JSON format |
+| Membrane-based CO~2~ capture separation unit in Aspen Plus | AspenTech example of a membrane CO~2~ separation unit (Aspen Technology, 2024), available to AspenTech customers on [AspenTech support](https://esupport.aspentech.com/); it has no DOI |
+| [Syngas purification by common solvents](https://doi.org/10.1016/B978-0-323-91877-0.00018-0) | Book chapter on CO~2~ removal from gases (Flórez-Orrego et al., 2023) |
+
+## References
+
+### Polaris
+
+{{< model-viewer JSON/CCS_membrane.json view="references" >}}
+
+### Aqualung
+
+{{< model-viewer JSON/CCSUnitMembrane.json view="references" >}}

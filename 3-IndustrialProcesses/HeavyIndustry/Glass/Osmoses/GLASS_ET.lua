@@ -44,7 +44,7 @@ et:addLayers { Cullet_ext         = { type = 'ResourceBalance', unit = 'kg/h' } 
 et:addLayers { Oxygen             = { type = 'ResourceBalance', unit = 'kg/h' } }
 et:addLayers { Nitrogen           = { type = 'ResourceBalance', unit = 'kg/h' } }
 et:addLayers { hydrogen           = { type = 'ResourceBalance', unit = 'kg/h' } }
-et:addLayers { Flue_gas           = { type = 'ResourceBalance', unit = 'kg/h' } }
+et:addLayers { CO2inFlueGas       = { type = 'ResourceBalance', unit = 'kg/h' } }
 et:addLayers { Naturalgas         = { type = 'ResourceBalance', unit = 'kg/h' } }
 
 -- Energy
@@ -105,7 +105,7 @@ et['glass_melting_solids']:addStreams {
   -- Outputs
   wastewater          = rs({ 'wastewater',  'out', 'wastewater_out'      }),
   solid_waste         = rs({ 'solid_waste', 'out', 'solid_waste_out'     }),
-  CO2_emissions       = rs({ 'Flue_gas',    'out', 'CO2emissions'        }),
+  CO2_emissions       = rs({ 'CO2inFlueGas', 'out', 'CO2emissions'        }),
   melted_glass_out    = rs({ 'melted_glass','out', 'melted_glass_solids' }),
 
   -- Preheating: 25 → 200°C (HREC cascade)

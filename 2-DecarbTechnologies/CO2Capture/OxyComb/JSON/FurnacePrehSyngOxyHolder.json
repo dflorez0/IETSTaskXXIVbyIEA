@@ -1,0 +1,1934 @@
+{
+    "header": {
+        "uid": "",
+        "name": "FurnacePrehSyngOxyHolder",
+        "full_name": "Biomass syngas oxy-fuel furnace for the holding furnaces",
+        "ET_model_type": "regular",
+        "authors_and_contributors": "Daniel Flórez-Orrego, EPFL IPESE research group",
+        "contact_info": "daniel.florezorrego@epfl.ch",
+        "creation_date": "",
+        "last_updated": "17.12.2026",
+        "status": "Maintained",
+        "version": "1.0",
+        "confidentiality": "Open",
+        "sharing_layer": "1",
+        "grade": "GRAY-BOX",
+        "reference_capacity": "1000 kW of useful heat (Furnace_syngas_LOAD)",
+        "TRL": "7",
+        "keywords": [
+            "Oxy-fuel combustion",
+            "CO2 capture",
+            "Furnace",
+            "Biomass syngas",
+            "Aluminium"
+        ],
+        "description": "Oxy-fuel furnace burning biomass syngas with oxygen, with flue gas condensation and CO2 capture, set for the holding furnaces, which keep the molten aluminium liquid before casting of a secondary aluminium plant. Useful heat as radiant and convective heat, wall and hot gas escape losses, and oxygen preheating.",
+        "DOI": "",
+        "main_related_publication": "Dardor, D., Flórez-Orrego, D., Ribeiro Domingos, M., Germanier, R., Margni, M., Maréchal, F., Techno-economic assessment of carbon capture, utilization, and storage pathways for decarbonizing secondary aluminium production. Manuscript submitted to the Journal of CO2 Utilization (2026)",
+        "references": "[1] Dardor, D., Flórez-Orrego, D., Ribeiro Domingos, M., Germanier, R., Margni, M., Maréchal, F., Techno-economic assessment of carbon capture, utilization, and storage pathways for decarbonizing secondary aluminium production. Manuscript submitted to the Journal of CO2 Utilization (2026);\n[2] Adiabatic flame temperatures, https://www.thoughtco.com/flame-temperatures-table-607307;\n[3] Maréchal, F., Kalitventzeff, B., Process integration: Selection of the optimal utility system. Computers & Chemical Engineering 22 (Supplement 1) (1998) S149-S156, DOI: https://doi.org/10.1016/S0098-1354(98)00049-0",
+        "software": "OSMOSE",
+        "software_file": "FurnacePrehSyngOxyHolder_ET.lua",
+        "block_flow_diagram": "",
+        "url": "https://github.com/dflorez0/IETSTaskXXIVbyIEA/tree/main/2-DecarbTechnologies/CO2Capture/OxyComb",
+        "supplementary_material": "See SUPPL MATERIAL tab",
+        "hierarchy": "utility"
+    },
+    "variables": [
+        {
+            "var_name": "dtmin_radiation",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of the radiant heat",
+            "user_grade": "MANDATORY",
+            "value": 2.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,rad}/2$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Minimum temperature difference contribution of the radiant heat"
+        },
+        {
+            "var_name": "dtmin_convection",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of convective heat and oxygen preheating",
+            "user_grade": "MANDATORY",
+            "value": 8.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,conv}/2$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Minimum temperature difference contribution of the convective heat and of the oxygen preheating"
+        },
+        {
+            "var_name": "dtmin_2ph",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of the flue gas condensation",
+            "user_grade": "MANDATORY",
+            "value": 2.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,2ph}/2$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Minimum temperature difference contribution of the flue gas cooling below the stack temperature, where its water condenses"
+        },
+        {
+            "var_name": "dtmin_0",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of the losses",
+            "user_grade": "MANDATORY",
+            "value": 0.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,0}/2$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Minimum temperature difference contribution of the loss streams"
+        },
+        {
+            "var_name": "Tad",
+            "type": "LITERATURE",
+            "full_name": "Adiabatic flame temperature",
+            "user_grade": "MANDATORY",
+            "value": 2560.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{ad}$",
+            "reference": "Aspen HYSYS, via the OSMOSE file",
+            "description": "Adiabatic flame temperature of the syngas with stoichiometric oxygen; depends on the fuel"
+        },
+        {
+            "var_name": "To",
+            "type": "CONTEXT",
+            "full_name": "Ambient and reference temperature",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_0$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Ambient temperature, also the reference temperature of the enthalpies"
+        },
+        {
+            "var_name": "Trad",
+            "type": "LITERATURE",
+            "full_name": "Radiant section temperature",
+            "user_grade": "MANDATORY",
+            "value": 1100.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{rad}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Temperature at which the radiant heat is delivered (convention)"
+        },
+        {
+            "var_name": "Troof",
+            "type": "LITERATURE",
+            "full_name": "Flue gas temperature after the convection section",
+            "user_grade": "MANDATORY",
+            "value": 760.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{roof}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Flue gas temperature at the end of the convection section (roof)"
+        },
+        {
+            "var_name": "Tstack",
+            "type": "LITERATURE",
+            "full_name": "Stack temperature",
+            "user_grade": "MANDATORY",
+            "value": 100.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{stack}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Flue gas temperature at the stack, above the water dew point at 1 bar"
+        },
+        {
+            "var_name": "Trecycl",
+            "type": "LITERATURE",
+            "full_name": "CO2 recycle temperature",
+            "user_grade": "MANDATORY",
+            "value": 30.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{recycl}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Temperature the flue gas is cooled to, condensing its water, before the CO2 is recycled or captured"
+        },
+        {
+            "var_name": "Twall",
+            "type": "LITERATURE",
+            "full_name": "Wall temperature",
+            "user_grade": "MANDATORY",
+            "value": 60.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{wall}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Outer wall temperature (not used by the equations)"
+        },
+        {
+            "var_name": "Tloss",
+            "type": "LITERATURE",
+            "full_name": "Loss dissipation temperature",
+            "user_grade": "MANDATORY",
+            "value": 30.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{loss}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Temperature at which the wall losses and the escaping hot gas dissipate their heat"
+        },
+        {
+            "var_name": "MWoxy",
+            "type": "LITERATURE",
+            "full_name": "Molar mass of oxygen",
+            "user_grade": "MANDATORY",
+            "value": 32.0,
+            "physical_unit": "kg/kmol",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$MW_{O_2}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Molar mass of O2"
+        },
+        {
+            "var_name": "MWfuel",
+            "type": "LITERATURE",
+            "full_name": "Molar mass of the fuel",
+            "user_grade": "MANDATORY",
+            "value": 19.0,
+            "physical_unit": "kg/kmol",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$MW_{fuel}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Molar mass of the fuel, syngas"
+        },
+        {
+            "var_name": "MWCO2",
+            "type": "LITERATURE",
+            "full_name": "Molar mass of CO2",
+            "user_grade": "MANDATORY",
+            "value": 44.0,
+            "physical_unit": "kg/kmol",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$MW_{CO_2}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Molar mass of CO2"
+        },
+        {
+            "var_name": "LHV",
+            "type": "LITERATURE",
+            "full_name": "Lower heating value of the fuel",
+            "user_grade": "MANDATORY",
+            "value": 14381.0,
+            "physical_unit": "kJ/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$LHV$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Lower heating value of the syngas at 25 °C and 1 bar"
+        },
+        {
+            "var_name": "molratst",
+            "type": "LITERATURE",
+            "full_name": "Stoichiometric oxygen-to-fuel molar ratio",
+            "user_grade": "MANDATORY",
+            "value": 0.6,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n_{O_2,st}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Stoichiometric molar ratio of O2 to fuel"
+        },
+        {
+            "var_name": "a",
+            "type": "LITERATURE",
+            "full_name": "Excess oxygen ratio",
+            "user_grade": "MANDATORY",
+            "value": 1.02,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$a$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Ratio of the actual to the stoichiometric oxygen flow"
+        },
+        {
+            "var_name": "specCO2em",
+            "type": "LITERATURE",
+            "full_name": "Specific CO2 emission of the syngas",
+            "user_grade": "MANDATORY",
+            "value": 1.26,
+            "physical_unit": "kg/kg",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$e_{CO_2}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "CO2 produced per kg of syngas burned (Aspen HYSYS)"
+        },
+        {
+            "var_name": "cpo2",
+            "type": "LITERATURE",
+            "full_name": "Heat capacity of oxygen",
+            "user_grade": "MANDATORY",
+            "value": 1.02,
+            "physical_unit": "kJ/(kg·K)",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{p,O_2}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Specific heat capacity of oxygen at 400 °C and 1 bar"
+        },
+        {
+            "var_name": "cpsyng",
+            "type": "LITERATURE",
+            "full_name": "Heat capacity of the syngas",
+            "user_grade": "MANDATORY",
+            "value": 1.68,
+            "physical_unit": "kJ/(kg·K)",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{p,syn}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Specific heat capacity of the syngas (not used by the equations)"
+        },
+        {
+            "var_name": "cpco2",
+            "type": "LITERATURE",
+            "full_name": "Heat capacity of CO2",
+            "user_grade": "MANDATORY",
+            "value": 1.2,
+            "physical_unit": "kJ/(kg·K)",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{p,CO_2}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Specific heat capacity of the recycled CO2"
+        },
+        {
+            "var_name": "Tprin",
+            "type": "LITERATURE",
+            "full_name": "Oxygen preheating temperature",
+            "user_grade": "MANDATORY",
+            "value": 26.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{preh}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Oxygen preheating temperature, between To and Trad; preheating is only useful below the pinch of the process it serves"
+        },
+        {
+            "var_name": "Furnace_syngas_LOAD",
+            "type": "LITERATURE",
+            "full_name": "Useful heat load",
+            "user_grade": "MANDATORY",
+            "value": 1000.0,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q_{load}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Fuel power converted into useful heat at the reference size; the maximum capacity is 400 times this value"
+        },
+        {
+            "var_name": "recyCO2factor",
+            "type": "LITERATURE",
+            "full_name": "CO2 recycle factor",
+            "user_grade": "MANDATORY",
+            "value": 0.0,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$f_{recy}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Recycled CO2 per kg of CO2 produced, to lower the flame temperature; 0 by default (a high value may keep the solver from converging)"
+        },
+        {
+            "var_name": "walllossfactor",
+            "type": "LITERATURE",
+            "full_name": "Wall loss fraction",
+            "user_grade": "MANDATORY",
+            "value": 0.5,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$f_{wall}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Fraction of the fuel power lost through the walls; walllossfactor + hotgasescfactor < 1"
+        },
+        {
+            "var_name": "hotgasescfactor",
+            "type": "LITERATURE",
+            "full_name": "Hot gas escape fraction",
+            "user_grade": "MANDATORY",
+            "value": 0.35,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$f_{esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Fraction of the fuel power lost with the hot gas escaping the furnace"
+        },
+        {
+            "var_name": "inst2avgratio",
+            "type": "LITERATURE",
+            "full_name": "Installed to average power ratio",
+            "user_grade": "MANDATORY",
+            "value": 2.6,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$r_{inst}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Ratio of installed to average power, inferred from the measured fuel consumption"
+        },
+        {
+            "var_name": "Spec_heaterOxyCost_installed",
+            "type": "LITERATURE",
+            "full_name": "Specific cost of the installed oxy-fuel furnace",
+            "user_grade": "MANDATORY",
+            "value": 250.0,
+            "physical_unit": "EUR/kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{oxy,inst}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Investment per kW of installed furnace"
+        },
+        {
+            "var_name": "n",
+            "type": "CONTEXT",
+            "full_name": "Lifetime",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "year",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$n$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Lifetime of the furnace"
+        },
+        {
+            "var_name": "i",
+            "type": "CONTEXT",
+            "full_name": "Interest rate",
+            "user_grade": "MANDATORY",
+            "value": 0.06,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$i$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Interest rate"
+        },
+        {
+            "var_name": "CEPCI_2020",
+            "type": "CONTEXT",
+            "full_name": "CEPCI 2020",
+            "user_grade": "MANDATORY",
+            "value": 596.2,
+            "physical_unit": "-",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CEPCI_{2020}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Chemical Engineering Plant Cost Index of 2020 (the cost is already in 2020 prices)"
+        },
+        {
+            "var_name": "v",
+            "type": "CALCULATED",
+            "full_name": "Stoichiometric oxygen-to-fuel mass ratio",
+            "user_grade": "MANDATORY",
+            "value": 1.0105263157894737,
+            "physical_unit": "kg/kg",
+            "formula": "molratst*MWoxy/MWfuel",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$v$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Mass of stoichiometric oxygen per mass of fuel"
+        },
+        {
+            "var_name": "CO2ToFuelratio",
+            "type": "CALCULATED",
+            "full_name": "CO2 produced per kg of fuel",
+            "user_grade": "MANDATORY",
+            "value": 1.26,
+            "physical_unit": "kg/kg",
+            "formula": "specCO2em",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$r_{CO_2}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Mass of CO2 produced per mass of fuel (specCO2em)"
+        },
+        {
+            "var_name": "cpg",
+            "type": "CALCULATED",
+            "full_name": "Flue gas heat capacity flow, stoichiometric oxygen (useful heat)",
+            "user_grade": "MANDATORY",
+            "value": 0.39447731755424065,
+            "physical_unit": "kW/K",
+            "formula": "Furnace_syngas_LOAD/(Tad-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CP_{load}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat capacity flow of the flue gas with stoichiometric oxygen, useful heat share"
+        },
+        {
+            "var_name": "Tad_corr",
+            "type": "CALCULATED",
+            "full_name": "Flame temperature with excess oxygen and CO2 recycle (useful heat)",
+            "user_grade": "MANDATORY",
+            "value": 2550.8215502017465,
+            "physical_unit": "°C",
+            "formula": "To+(Furnace_syngas_LOAD/(cpg+(cpo2*(a-1)*v*Furnace_syngas_LOAD/LHV)+(cpco2*recyCO2factor*CO2ToFuelratio*Furnace_syngas_LOAD/LHV)))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{ad,load}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Adiabatic flame temperature corrected for the excess oxygen and the recycled CO2, useful heat share"
+        },
+        {
+            "var_name": "cpg_corr",
+            "type": "CALCULATED",
+            "full_name": "Flue gas heat capacity flow, corrected (useful heat)",
+            "user_grade": "MANDATORY",
+            "value": 0.3959107878860747,
+            "physical_unit": "kW/K",
+            "formula": "Furnace_syngas_LOAD/(Tad_corr-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CP^{corr}_{load}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat capacity flow of the flue gas including the excess oxygen and the recycled CO2, useful heat share"
+        },
+        {
+            "var_name": "Q_radiation",
+            "type": "CALCULATED",
+            "full_name": "Radiant heat (useful heat)",
+            "user_grade": "MANDATORY",
+            "value": 574.3959030224697,
+            "physical_unit": "kW",
+            "formula": "(Furnace_syngas_LOAD*(Tad_corr-Trad)/(Tad_corr-To))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{rad}_{load}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat released by the flue gas from the flame temperature down to Trad, useful heat share"
+        },
+        {
+            "var_name": "Q_convroof",
+            "type": "CALCULATED",
+            "full_name": "Convective heat, Trad to Troof (useful heat)",
+            "user_grade": "MANDATORY",
+            "value": 134.60966788126538,
+            "physical_unit": "kW",
+            "formula": "(Furnace_syngas_LOAD*(Trad-Troof)/(Tad_corr-To))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{conv}_{load}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat released by the flue gas from Trad to Troof, useful heat share"
+        },
+        {
+            "var_name": "Q_convrecov",
+            "type": "CALCULATED",
+            "full_name": "Recovered convective heat, Troof to Tstack (useful heat)",
+            "user_grade": "MANDATORY",
+            "value": 261.30112000480926,
+            "physical_unit": "kW",
+            "formula": "(Furnace_syngas_LOAD*(Troof-Tstack)/(Tad_corr-To))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{rec}_{load}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat released by the flue gas from Troof to Tstack, useful heat share"
+        },
+        {
+            "var_name": "Q_preh",
+            "type": "CALCULATED",
+            "full_name": "Oxygen preheating load (useful heat)",
+            "user_grade": "MANDATORY",
+            "value": 0.07167351659170176,
+            "physical_unit": "kW",
+            "formula": "cpo2*v*Furnace_syngas_LOAD/LHV*(Tprin-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{preh}_{load}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat to preheat the stoichiometric oxygen from To to Tprin, useful heat share"
+        },
+        {
+            "var_name": "Q_stack",
+            "type": "CALCULATED",
+            "full_name": "Stack heat (useful heat)",
+            "user_grade": "MANDATORY",
+            "value": 29.693309091455603,
+            "physical_unit": "kW",
+            "formula": "cpg_corr*(Tstack-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{stack}_{load}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat left in the flue gas from Tstack down to To, useful heat share"
+        },
+        {
+            "var_name": "Q_radpreh",
+            "type": "CALCULATED",
+            "full_name": "Radiant heat with oxygen preheating (useful heat)",
+            "user_grade": "MANDATORY",
+            "value": 574.4675765390614,
+            "physical_unit": "kW",
+            "formula": "Q_preh+Q_radiation",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{rad+preh}_{load}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Radiant heat plus the oxygen preheating load, which raises the heat available above Trad, useful heat share"
+        },
+        {
+            "var_name": "Furnace_syngas_WALL",
+            "type": "CALCULATED",
+            "full_name": "Wall loss",
+            "user_grade": "MANDATORY",
+            "value": 3333.333333333333,
+            "physical_unit": "kW",
+            "formula": "walllossfactor*Furnace_syngas_LOAD/(1-walllossfactor-hotgasescfactor)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q_{wall}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Fuel power lost through the furnace walls"
+        },
+        {
+            "var_name": "cpg_wl",
+            "type": "CALCULATED",
+            "full_name": "Flue gas heat capacity flow, stoichiometric oxygen (wall loss)",
+            "user_grade": "MANDATORY",
+            "value": 1.3149243918474687,
+            "physical_unit": "kW/K",
+            "formula": "Furnace_syngas_WALL/(Tad-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CP_{wl}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat capacity flow of the flue gas with stoichiometric oxygen, wall loss share"
+        },
+        {
+            "var_name": "Tad_corr_wl",
+            "type": "CALCULATED",
+            "full_name": "Flame temperature with excess oxygen and CO2 recycle (wall loss)",
+            "user_grade": "MANDATORY",
+            "value": 2550.821550201747,
+            "physical_unit": "°C",
+            "formula": "To+(Furnace_syngas_WALL/(cpg_wl+(cpo2*(a-1)*v*Furnace_syngas_WALL/LHV)+(cpco2*recyCO2factor*CO2ToFuelratio*Furnace_syngas_WALL/LHV)))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{ad,wl}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Adiabatic flame temperature corrected for the excess oxygen and the recycled CO2, wall loss share"
+        },
+        {
+            "var_name": "cpg_corr_wl",
+            "type": "CALCULATED",
+            "full_name": "Flue gas heat capacity flow, corrected (wall loss)",
+            "user_grade": "MANDATORY",
+            "value": 1.3197026262869151,
+            "physical_unit": "kW/K",
+            "formula": "Furnace_syngas_WALL/(Tad_corr_wl-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CP^{corr}_{wl}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat capacity flow of the flue gas including the excess oxygen and the recycled CO2, wall loss share"
+        },
+        {
+            "var_name": "Q_radiation_wl",
+            "type": "CALCULATED",
+            "full_name": "Radiant heat (wall loss)",
+            "user_grade": "MANDATORY",
+            "value": 1914.653010074899,
+            "physical_unit": "kW",
+            "formula": "(Furnace_syngas_WALL*(Tad_corr_wl-Trad)/(Tad_corr_wl-To))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{rad}_{wl}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat released by the flue gas from the flame temperature down to Trad, wall loss share"
+        },
+        {
+            "var_name": "Q_convroof_wl",
+            "type": "CALCULATED",
+            "full_name": "Convective heat, Trad to Troof (wall loss)",
+            "user_grade": "MANDATORY",
+            "value": 448.6988929375512,
+            "physical_unit": "kW",
+            "formula": "(Furnace_syngas_WALL*(Trad-Troof)/(Tad_corr_wl-To))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{conv}_{wl}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat released by the flue gas from Trad to Troof, wall loss share"
+        },
+        {
+            "var_name": "Q_convrecov_wl",
+            "type": "CALCULATED",
+            "full_name": "Recovered convective heat, Troof to Tstack (wall loss)",
+            "user_grade": "MANDATORY",
+            "value": 871.0037333493641,
+            "physical_unit": "kW",
+            "formula": "(Furnace_syngas_WALL*(Troof-Tstack)/(Tad_corr_wl-To))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{rec}_{wl}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat released by the flue gas from Troof to Tstack, wall loss share"
+        },
+        {
+            "var_name": "Q_preh_wl",
+            "type": "CALCULATED",
+            "full_name": "Oxygen preheating load (wall loss)",
+            "user_grade": "MANDATORY",
+            "value": 0.23891172197233923,
+            "physical_unit": "kW",
+            "formula": "cpo2*v*Furnace_syngas_WALL/LHV*(Tprin-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{preh}_{wl}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat to preheat the stoichiometric oxygen from To to Tprin, wall loss share"
+        },
+        {
+            "var_name": "Q_stack_wl",
+            "type": "CALCULATED",
+            "full_name": "Stack heat (wall loss)",
+            "user_grade": "MANDATORY",
+            "value": 98.97769697151864,
+            "physical_unit": "kW",
+            "formula": "cpg_corr_wl*(Tstack-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{stack}_{wl}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat left in the flue gas from Tstack down to To, wall loss share"
+        },
+        {
+            "var_name": "Q_radpreh_wl",
+            "type": "CALCULATED",
+            "full_name": "Radiant heat with oxygen preheating (wall loss)",
+            "user_grade": "MANDATORY",
+            "value": 1914.8919217968712,
+            "physical_unit": "kW",
+            "formula": "Q_preh_wl+Q_radiation_wl",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{rad+preh}_{wl}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Radiant heat plus the oxygen preheating load, which raises the heat available above Trad, wall loss share"
+        },
+        {
+            "var_name": "Furnace_syngas_ESC",
+            "type": "CALCULATED",
+            "full_name": "Hot gas escape loss",
+            "user_grade": "MANDATORY",
+            "value": 2333.333333333333,
+            "physical_unit": "kW",
+            "formula": "hotgasescfactor*Furnace_syngas_LOAD/(1-walllossfactor-hotgasescfactor)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q_{esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Fuel power lost with the hot gas escaping the furnace"
+        },
+        {
+            "var_name": "cpg_ae",
+            "type": "CALCULATED",
+            "full_name": "Flue gas heat capacity flow, stoichiometric oxygen (hot gas escape)",
+            "user_grade": "MANDATORY",
+            "value": 0.920447074293228,
+            "physical_unit": "kW/K",
+            "formula": "Furnace_syngas_ESC/(Tad-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CP_{esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat capacity flow of the flue gas with stoichiometric oxygen, hot gas escape share"
+        },
+        {
+            "var_name": "Tad_corr_ae",
+            "type": "CALCULATED",
+            "full_name": "Flame temperature with excess oxygen and CO2 recycle (hot gas escape)",
+            "user_grade": "MANDATORY",
+            "value": 2550.8215502017465,
+            "physical_unit": "°C",
+            "formula": "To+(Furnace_syngas_ESC/(cpg_ae+(cpo2*(a-1)*v*Furnace_syngas_ESC/LHV)+(cpco2*recyCO2factor*CO2ToFuelratio*Furnace_syngas_ESC/LHV)))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{ad,esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Adiabatic flame temperature corrected for the excess oxygen and the recycled CO2, hot gas escape share"
+        },
+        {
+            "var_name": "cpg_corr_ae",
+            "type": "CALCULATED",
+            "full_name": "Flue gas heat capacity flow, corrected (hot gas escape)",
+            "user_grade": "MANDATORY",
+            "value": 0.9237918384008408,
+            "physical_unit": "kW/K",
+            "formula": "Furnace_syngas_ESC/(Tad_corr_ae-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$CP^{corr}_{esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat capacity flow of the flue gas including the excess oxygen and the recycled CO2, hot gas escape share"
+        },
+        {
+            "var_name": "Q_radiation_ae",
+            "type": "CALCULATED",
+            "full_name": "Radiant heat (hot gas escape)",
+            "user_grade": "MANDATORY",
+            "value": 1340.2571070524293,
+            "physical_unit": "kW",
+            "formula": "(Furnace_syngas_ESC*(Tad_corr_ae-Trad)/(Tad_corr_ae-To))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{rad}_{esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat released by the flue gas from the flame temperature down to Trad, hot gas escape share"
+        },
+        {
+            "var_name": "Q_convroof_ae",
+            "type": "CALCULATED",
+            "full_name": "Convective heat, Trad to Troof (hot gas escape)",
+            "user_grade": "MANDATORY",
+            "value": 314.0892250562859,
+            "physical_unit": "kW",
+            "formula": "(Furnace_syngas_ESC*(Trad-Troof)/(Tad_corr_ae-To))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{conv}_{esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat released by the flue gas from Trad to Troof, hot gas escape share"
+        },
+        {
+            "var_name": "Q_convrecov_ae",
+            "type": "CALCULATED",
+            "full_name": "Recovered convective heat, Troof to Tstack (hot gas escape)",
+            "user_grade": "MANDATORY",
+            "value": 609.702613344555,
+            "physical_unit": "kW",
+            "formula": "(Furnace_syngas_ESC*(Troof-Tstack)/(Tad_corr_ae-To))",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{rec}_{esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat released by the flue gas from Troof to Tstack, hot gas escape share"
+        },
+        {
+            "var_name": "Q_preh_ae",
+            "type": "CALCULATED",
+            "full_name": "Oxygen preheating load (hot gas escape)",
+            "user_grade": "MANDATORY",
+            "value": 0.16723820538063744,
+            "physical_unit": "kW",
+            "formula": "cpo2*v*Furnace_syngas_ESC/LHV*(Tprin-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{preh}_{esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat to preheat the stoichiometric oxygen from To to Tprin, hot gas escape share"
+        },
+        {
+            "var_name": "Q_stack_ae",
+            "type": "CALCULATED",
+            "full_name": "Stack heat (hot gas escape)",
+            "user_grade": "MANDATORY",
+            "value": 69.28438788006306,
+            "physical_unit": "kW",
+            "formula": "cpg_corr_ae*(Tstack-To)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{stack}_{esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat left in the flue gas from Tstack down to To, hot gas escape share"
+        },
+        {
+            "var_name": "Q_radpreh_ae",
+            "type": "CALCULATED",
+            "full_name": "Radiant heat with oxygen preheating (hot gas escape)",
+            "user_grade": "MANDATORY",
+            "value": 1340.42434525781,
+            "physical_unit": "kW",
+            "formula": "Q_preh_ae+Q_radiation_ae",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{rad+preh}_{esc}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Radiant heat plus the oxygen preheating load, which raises the heat available above Trad, hot gas escape share"
+        },
+        {
+            "var_name": "Q_total_ae",
+            "type": "CALCULATED",
+            "full_name": "Heat of the escaping hot gas",
+            "user_grade": "MANDATORY",
+            "value": 2333.500571538714,
+            "physical_unit": "kW",
+            "formula": "Q_preh_ae+Q_radiation_ae+Q_convroof_ae+Q_convrecov_ae+Q_stack_ae",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q^{esc}_{total}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Heat released by the escaping hot gas and its share of oxygen preheating, dissipated at Tloss"
+        },
+        {
+            "var_name": "Q_demand",
+            "type": "CALCULATED",
+            "full_name": "Fuel demand",
+            "user_grade": "MANDATORY",
+            "value": 6666.666666666666,
+            "physical_unit": "kW",
+            "formula": "Furnace_syngas_LOAD+Furnace_syngas_WALL+Furnace_syngas_ESC",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$Q_{demand}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Fuel power of the furnace: useful heat plus wall and hot gas escape losses"
+        },
+        {
+            "var_name": "Oxygen",
+            "type": "CALCULATED",
+            "full_name": "Oxygen demand",
+            "user_grade": "MANDATORY",
+            "value": 1720.1643982008425,
+            "physical_unit": "kg/h",
+            "formula": "Q_demand/LHV*v*a*3600",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{O_2}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Oxygen with the excess ratio a, from the fuel flow and the stoichiometric ratio"
+        },
+        {
+            "var_name": "TotalCO2Flow",
+            "type": "CALCULATED",
+            "full_name": "Total CO2 produced",
+            "user_grade": "MANDATORY",
+            "value": 2102.7744941241917,
+            "physical_unit": "kg/h",
+            "formula": "Q_demand/LHV*3600*specCO2em",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "CO2 produced by the combustion"
+        },
+        {
+            "var_name": "EmitCO2Flow",
+            "type": "CALCULATED",
+            "full_name": "CO2 emitted with the escaping gas",
+            "user_grade": "MANDATORY",
+            "value": 735.971072943467,
+            "physical_unit": "kg/h",
+            "formula": "Furnace_syngas_ESC/LHV*3600*specCO2em",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,emit}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "CO2 released to the environment with the escaping hot gas"
+        },
+        {
+            "var_name": "CaptureCO2Flow",
+            "type": "CALCULATED",
+            "full_name": "CO2 captured",
+            "user_grade": "MANDATORY",
+            "value": 1366.8034211807246,
+            "physical_unit": "kg/h",
+            "formula": "(Q_demand-Furnace_syngas_ESC)/LHV*3600*specCO2em",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2,capt}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "CO2 of the flue gas leaving the stack, captured once its water is condensed"
+        },
+        {
+            "var_name": "Annuity",
+            "type": "CALCULATED",
+            "full_name": "Capital recovery factor",
+            "user_grade": "MANDATORY",
+            "value": 0.07822671821227395,
+            "physical_unit": "-",
+            "formula": "(i*(i+1)**n)/((i+1)**n-1)",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\tau$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Annualization factor of the investment over n years at the interest rate i"
+        },
+        {
+            "var_name": "Spec_heaterOxyCost",
+            "type": "CALCULATED",
+            "full_name": "Specific cost of the oxy-fuel furnace",
+            "user_grade": "MANDATORY",
+            "value": 650.0,
+            "physical_unit": "EUR/kW",
+            "formula": "inst2avgratio*Spec_heaterOxyCost_installed",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$c_{oxy}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Investment per kW of average fuel power"
+        },
+        {
+            "var_name": "Cinv2_SyngOxyFur",
+            "type": "CALCULATED",
+            "full_name": "Annualized investment cost",
+            "user_grade": "MANDATORY",
+            "value": 338982.4455865204,
+            "physical_unit": "EUR/year",
+            "formula": "Spec_heaterOxyCost*Q_demand*(CEPCI_2020/CEPCI_2020)*Annuity",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$C^{inv}_{2}$",
+            "reference": "FurnacePrehSyngOxyHolder_ET.lua",
+            "description": "Annualized investment of the furnace, proportional to the fuel power"
+        }
+    ],
+    "units": [
+        {
+            "unit_description": "Furnace burning biomass syngas with oxygen instead of air, sized by a useful heat load of 1,000 kW, for the holding furnaces, which keep the molten aluminium liquid before casting. Without nitrogen, the flue gas is mostly CO2 and water: once the water is condensed, the CO2 of the stack gas is captured; only the CO2 of the escaping hot gas is emitted. The size goes up to 400 times the reference.",
+            "unit_info": {
+                "unit_name": "SyngasOxy_FurnaceHolder",
+                "full_name": "Biomass syngas oxy-fuel furnace for the holding furnaces",
+                "unit_type": "utility",
+                "minimum_capacity_multiplier": {
+                    "value": 0.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 400.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes the fuel and oxygen, and delivers the captured CO2; the CO2 of the escaping hot gas is emitted.",
+            "connectors": [
+                {
+                    "name": "BIOMASS_SYNGAS",
+                    "full_name": "Biomass syngas",
+                    "scope": "GLOBAL",
+                    "type": "FUEL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 6666.666666666666,
+                        "formula": "=Q_demand",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "Yes",
+                    "description": "Syngas fuel power (LHV) (layer BiomSyngas)"
+                },
+                {
+                    "name": "CO2_EMISSION",
+                    "full_name": "CO2 emitted",
+                    "scope": "GLOBAL",
+                    "type": "EMISSIONS",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 735.971072943467,
+                        "formula": "=EmitCO2Flow",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 released with the escaping hot gas (layer EnvCO2Em)"
+                },
+                {
+                    "name": "CO2",
+                    "full_name": "Captured CO2",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 1366.8034211807246,
+                        "formula": "=CaptureCO2Flow",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 of the flue gas, captured once the water is condensed (layer CO2)"
+                },
+                {
+                    "name": "OXYVENT",
+                    "full_name": "Oxygen",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 1720.1643982008425,
+                        "formula": "=Oxygen",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": 30,
+                        "formula": null,
+                        "unit": "°C"
+                    },
+                    "pressure": {
+                        "value": 1,
+                        "formula": null,
+                        "unit": "bar"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Low-pressure oxygen at 1 bar and 30 °C, e.g. from the cryogenic air separation unit (layer oxyvent)"
+                }
+            ],
+            "heat_streams_description": "The radiant and convective heat (radiationGas, rooftempGas) is in the separate heat cascade Holder: it heats only the holding furnaces, which keep the molten aluminium liquid before casting. The convective recovery down to Tstack and the condensation of the flue gas down to Trecycl are hot streams of the default cascade; the oxygen preheating is a cold stream. The radiant and convective shares of the wall loss and the escaping hot gas are released at Tloss in the separate heat cascade LGWH (low-grade waste heat).",
+            "heat_streams": [
+                {
+                    "name": "radiationGas",
+                    "full_name": "Radiant heat",
+                    "description": "Radiant heat with the oxygen preheating (Q_radpreh), delivered at Trad in the heat cascade Holder",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 1100.0,
+                        "formula": "=Trad",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 1100.0,
+                        "formula": "=Trad",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 574.4675765390614,
+                        "formula": "=Q_radpreh",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.0,
+                        "formula": "=dtmin_radiation",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "Holder",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "rooftempGas",
+                    "full_name": "Convective heat",
+                    "description": "Flue gas cooling from Trad to Troof in the convection section in the heat cascade Holder",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 1100.0,
+                        "formula": "=Trad",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 760.0,
+                        "formula": "=Troof",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 134.60966788126538,
+                        "formula": "=Q_convroof",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_convection",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "Holder",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "convrecGas",
+                    "full_name": "Convective recovery",
+                    "description": "Flue gas cooling from Troof to Tstack",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 760.0,
+                        "formula": "=Troof",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 100.0,
+                        "formula": "=Tstack",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 261.30112000480926,
+                        "formula": "=Q_convrecov",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_convection",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "stackGas",
+                    "full_name": "Flue gas condensation",
+                    "description": "Flue gas cooling from Tstack to Trecycl, condensing its water before the CO2 is recycled or captured",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 100.0,
+                        "formula": "=Tstack",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 30.0,
+                        "formula": "=Trecycl",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 29.693309091455603,
+                        "formula": "=Q_stack",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.0,
+                        "formula": "=dtmin_2ph",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "preheatLoad",
+                    "full_name": "Oxygen preheating",
+                    "description": "Oxygen preheating from To to Tprin",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": 25.0,
+                        "formula": "=To",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 26.0,
+                        "formula": "=Tprin",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.07167351659170176,
+                        "formula": "=Q_preh",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_convection",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "radiationGas_wl",
+                    "full_name": "Wall loss, radiant share",
+                    "description": "Radiant share of the wall loss, dissipated at Tloss",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 30.0,
+                        "formula": "=Tloss",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 30.0,
+                        "formula": "=Tloss",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 1914.8919217968712,
+                        "formula": "=Q_radpreh_wl",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 0.0,
+                        "formula": "=dtmin_0",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "LGWH",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "rooftempGas_wl",
+                    "full_name": "Wall loss, convective share",
+                    "description": "Convective share of the wall loss, dissipated at Tloss",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 30.0,
+                        "formula": "=Tloss",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 30.0,
+                        "formula": "=Tloss",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 448.6988929375512,
+                        "formula": "=Q_convroof_wl",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 0.0,
+                        "formula": "=dtmin_0",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "LGWH",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "convrecGas_wl",
+                    "full_name": "Wall loss, convective recovery",
+                    "description": "Wall loss share of the flue gas cooling from Troof to Tstack",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 760.0,
+                        "formula": "=Troof",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 100.0,
+                        "formula": "=Tstack",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 871.0037333493641,
+                        "formula": "=Q_convrecov_wl",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_convection",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "stackGas_wl",
+                    "full_name": "Wall loss, flue gas condensation",
+                    "description": "Wall loss share of the flue gas cooling from Tstack to Trecycl",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 100.0,
+                        "formula": "=Tstack",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 30.0,
+                        "formula": "=Trecycl",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 98.97769697151864,
+                        "formula": "=Q_stack_wl",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 2.0,
+                        "formula": "=dtmin_2ph",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "preheatLoad_wl",
+                    "full_name": "Oxygen preheating, wall loss share",
+                    "description": "Oxygen preheating from To to Tprin, wall loss share",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": 25.0,
+                        "formula": "=To",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 26.0,
+                        "formula": "=Tprin",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.23891172197233923,
+                        "formula": "=Q_preh_wl",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_convection",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "escHotGasloss",
+                    "full_name": "Hot gas escape",
+                    "description": "Heat of the escaping hot gas (Q_total_ae), dissipated at Tloss",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 30.0,
+                        "formula": "=Tloss",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 30.0,
+                        "formula": "=Tloss",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 2333.500571538714,
+                        "formula": "=Q_total_ae",
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 0.0,
+                        "formula": "=dtmin_0",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "LGWH",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "preheatLoad_ae",
+                    "full_name": "Oxygen preheating, hot gas escape share",
+                    "description": "Oxygen preheating from To to Tprin, hot gas escape share",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": 25.0,
+                        "formula": "=To",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 26.0,
+                        "formula": "=Tprin",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 0.16723820538063744,
+                        "formula": "=Q_preh_ae",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_convection",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "One oxy-fuel furnace, whose investment is proportional to the fuel power.",
+            "equipments": [
+                {
+                    "name": "SyngasOxy_FurnaceHolder_investment",
+                    "full_name": "Oxy-fuel furnace",
+                    "type": "Asset",
+                    "subtype": "",
+                    "reference": "",
+                    "reference_size": {
+                        "full_name": "Reference size of equipment",
+                        "value": 6666.666666666666,
+                        "formula": "=Q_demand",
+                        "unit": "kW"
+                    },
+                    "lifetime": {
+                        "full_name": "Lifetime",
+                        "value": 25.0,
+                        "formula": "=n",
+                        "unit": "year"
+                    },
+                    "year": {
+                        "full_name": "Year of reference",
+                        "value": 2020,
+                        "formula": null,
+                        "unit": "year"
+                    },
+                    "CAPEX": {
+                        "full_name": "Total investment cost for ref. size",
+                        "value": 4333333.333333333,
+                        "formula": "=Spec_heaterOxyCost*Q_demand",
+                        "unit": "EUR"
+                    },
+                    "impact": {
+                        "full_name": "Scope 3 environmental impact per unit of ref. size",
+                        "value": 0,
+                        "formula": null,
+                        "unit": "kgCO2-eq"
+                    },
+                    "interest_rate": {
+                        "full_name": "Interest rate",
+                        "value": 0.06,
+                        "formula": "=i",
+                        "unit": "-"
+                    },
+                    "F_BM": {
+                        "full_name": "Bare module factor",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "capacity_exponent": {
+                        "full_name": "Capacity exponent",
+                        "value": 1,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "parameters": [
+                        {
+                            "parameter": "Annualized investment",
+                            "value": 338982.4455865204,
+                            "formula": "=Cinv2_SyngOxyFur",
+                            "unit": "EUR/year"
+                        }
+                    ]
+                }
+            ],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        }
+    ],
+    "custom_constraints": [
+        {
+            "name": "",
+            "equation": "",
+            "type": ""
+        }
+    ]
+}

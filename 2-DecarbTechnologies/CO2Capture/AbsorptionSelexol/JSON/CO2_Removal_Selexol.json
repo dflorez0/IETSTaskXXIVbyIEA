@@ -1,0 +1,1017 @@
+{
+    "header": {
+        "uid": "",
+        "name": "CO2_Removal_Selexol",
+        "full_name": "CO2 removal from syngas with Selexol",
+        "ET_model_type": "regular",
+        "authors_and_contributors": "Oktay Boztas, EPFL IPESE research group",
+        "contact_info": "",
+        "creation_date": "",
+        "last_updated": "17.12.2026",
+        "status": "Maintained",
+        "version": "1.0",
+        "confidentiality": "Open",
+        "sharing_layer": "1",
+        "grade": "GRAY-BOX",
+        "reference_capacity": "19,849 kg/h of dry raw syngas (nonpurifsyngasdry)",
+        "TRL": "9",
+        "keywords": [
+            "CO2 removal",
+            "Pre-combustion",
+            "Physical absorption",
+            "Selexol",
+            "Syngas purification",
+            "Gasification"
+        ],
+        "description": "Removal of CO2 from the dry syngas of the co-gasification of plastics and biomass by physical absorption in Selexol (dimethyl ethers of polyethylene glycol), with solvent regeneration by flashing, power recovery in hydraulic expanders and three-stage compression of the released CO2. Values from an Aspen Plus model, for 19,849 kg/h of raw syngas.",
+        "DOI": "https://doi.org/10.1016/B978-0-323-91877-0.00018-0",
+        "main_related_publication": "Flórez-Orrego, D., Ribeiro Domingos, M., Nakashima, R.N., Teles dos Santos, M., de Oliveira Junior, S., Syngas purification by common solvents. In: Advances in Synthesis Gas: Methods, Technologies and Applications, Volume 2. Elsevier (2023), DOI: https://doi.org/10.1016/B978-0-323-91877-0.00018-0",
+        "references": "[1] Flórez-Orrego, D., Ribeiro Domingos, M., Nakashima, R.N., Teles dos Santos, M., de Oliveira Junior, S., Syngas purification by common solvents. In: Advances in Synthesis Gas: Methods, Technologies and Applications, Volume 2. Elsevier (2023), DOI: https://doi.org/10.1016/B978-0-323-91877-0.00018-0",
+        "software": "OSMOSE, Aspen Plus",
+        "software_file": "CO2_Removal_Selexol_ET.lua",
+        "block_flow_diagram": "",
+        "url": "https://github.com/dflorez0/IETSTaskXXIVbyIEA/tree/main/2-DecarbTechnologies/CO2Capture/AbsorptionSelexol",
+        "supplementary_material": "See SUPPL MATERIAL tab",
+        "hierarchy": "process"
+    },
+    "variables": [
+        {
+            "var_name": "dtmin_gas",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of gas streams",
+            "user_grade": "MANDATORY",
+            "value": 8.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,gas}/2$",
+            "reference": "CO2_Removal_Selexol_ET.lua",
+            "description": "Minimum temperature difference contribution of gas streams"
+        },
+        {
+            "var_name": "dtmin_liq",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of liquid streams",
+            "user_grade": "MANDATORY",
+            "value": 5.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,liq}/2$",
+            "reference": "CO2_Removal_Selexol_ET.lua",
+            "description": "Minimum temperature difference contribution of liquid streams"
+        },
+        {
+            "var_name": "dtmin_2ph",
+            "type": "CONTEXT",
+            "full_name": "ΔTmin/2 of two-phase streams",
+            "user_grade": "MANDATORY",
+            "value": 2.0,
+            "physical_unit": "K",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\Delta T_{min,2ph}/2$",
+            "reference": "CO2_Removal_Selexol_ET.lua",
+            "description": "Minimum temperature difference contribution of two-phase (condensing or evaporating) streams (not used by the streams of this model)"
+        },
+        {
+            "var_name": "purifsyn_h4_ti",
+            "type": "LITERATURE",
+            "full_name": "Inlet temperature of the recycled gas cooler",
+            "user_grade": "MANDATORY",
+            "value": 76.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in,h4}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Inlet temperature of the recycled gas cooler"
+        },
+        {
+            "var_name": "purifsyn_h4_to",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of the recycled gas cooler",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{out,h4}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Outlet temperature of the recycled gas cooler"
+        },
+        {
+            "var_name": "purifsyn_h4_ho",
+            "type": "LITERATURE",
+            "full_name": "Duty of the recycled gas cooler",
+            "user_grade": "MANDATORY",
+            "value": -2.91,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{h4}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Heat of the recycled gas cooler, as an outlet enthalpy flow (negative: heat released)"
+        },
+        {
+            "var_name": "purifsyn_h5_ti",
+            "type": "LITERATURE",
+            "full_name": "Inlet temperature of the CO2 compressor intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": 84.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in,h5}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Inlet temperature of the CO2 compressor intercooler 1"
+        },
+        {
+            "var_name": "purifsyn_h5_to",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of the CO2 compressor intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": 35.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{out,h5}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Outlet temperature of the CO2 compressor intercooler 1"
+        },
+        {
+            "var_name": "purifsyn_h5_ho",
+            "type": "LITERATURE",
+            "full_name": "Duty of the CO2 compressor intercooler 1",
+            "user_grade": "MANDATORY",
+            "value": -102.2,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{h5}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Heat of the CO2 compressor intercooler 1, as an outlet enthalpy flow (negative: heat released)"
+        },
+        {
+            "var_name": "purifsyn_h6_ti",
+            "type": "LITERATURE",
+            "full_name": "Inlet temperature of the CO2 compressor intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": 97.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in,h6}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Inlet temperature of the CO2 compressor intercooler 2"
+        },
+        {
+            "var_name": "purifsyn_h6_to",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of the CO2 compressor intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": 35.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{out,h6}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Outlet temperature of the CO2 compressor intercooler 2"
+        },
+        {
+            "var_name": "purifsyn_h6_ho",
+            "type": "LITERATURE",
+            "full_name": "Duty of the CO2 compressor intercooler 2",
+            "user_grade": "MANDATORY",
+            "value": -129.4,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{h6}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Heat of the CO2 compressor intercooler 2, as an outlet enthalpy flow (negative: heat released)"
+        },
+        {
+            "var_name": "purifsyn_h7_ti",
+            "type": "LITERATURE",
+            "full_name": "Inlet temperature of the CO2 compressor intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": 97.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in,h7}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Inlet temperature of the CO2 compressor intercooler 3"
+        },
+        {
+            "var_name": "purifsyn_h7_to",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of the CO2 compressor intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": 35.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{out,h7}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Outlet temperature of the CO2 compressor intercooler 3"
+        },
+        {
+            "var_name": "purifsyn_h7_ho",
+            "type": "LITERATURE",
+            "full_name": "Duty of the CO2 compressor intercooler 3",
+            "user_grade": "MANDATORY",
+            "value": -129.8,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{h7}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Heat of the CO2 compressor intercooler 3, as an outlet enthalpy flow (negative: heat released)"
+        },
+        {
+            "var_name": "purifsyn_c5_ti",
+            "type": "LITERATURE",
+            "full_name": "Inlet temperature of the Selexol temperature adjustment",
+            "user_grade": "MANDATORY",
+            "value": 24.6,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{in,c5}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Inlet temperature of the Selexol temperature adjustment"
+        },
+        {
+            "var_name": "purifsyn_c5_to",
+            "type": "LITERATURE",
+            "full_name": "Outlet temperature of the Selexol temperature adjustment",
+            "user_grade": "MANDATORY",
+            "value": 25.0,
+            "physical_unit": "°C",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$T_{out,c5}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Outlet temperature of the Selexol temperature adjustment"
+        },
+        {
+            "var_name": "purifsyn_c5_ho",
+            "type": "LITERATURE",
+            "full_name": "Duty of the Selexol temperature adjustment",
+            "user_grade": "MANDATORY",
+            "value": 73.67,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot Q_{c5}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Heat of the Selexol temperature adjustment, as an outlet enthalpy flow (negative: heat released)"
+        },
+        {
+            "var_name": "recyclcomp",
+            "type": "LITERATURE",
+            "full_name": "Recycle compressor",
+            "user_grade": "MANDATORY",
+            "value": 2.55,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{rec}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Electricity of the compressor that recycles the flash gas to the absorber"
+        },
+        {
+            "var_name": "expander1",
+            "type": "LITERATURE",
+            "full_name": "Expander 1",
+            "user_grade": "MANDATORY",
+            "value": -61.98,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{exp,1}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Power recovered by hydraulic expander 1 on the rich solvent (negative)"
+        },
+        {
+            "var_name": "expander2",
+            "type": "LITERATURE",
+            "full_name": "Expander 2",
+            "user_grade": "MANDATORY",
+            "value": -63.09,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{exp,2}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Power recovered by hydraulic expander 2 (negative)"
+        },
+        {
+            "var_name": "expander3",
+            "type": "LITERATURE",
+            "full_name": "Expander 3",
+            "user_grade": "MANDATORY",
+            "value": -34.72,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{exp,3}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Power recovered by hydraulic expander 3 (negative)"
+        },
+        {
+            "var_name": "expander4",
+            "type": "LITERATURE",
+            "full_name": "Expander 4",
+            "user_grade": "MANDATORY",
+            "value": -234.4,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{exp,4}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Power recovered by hydraulic expander 4 (negative)"
+        },
+        {
+            "var_name": "circpump1",
+            "type": "LITERATURE",
+            "full_name": "Solvent pump 1",
+            "user_grade": "MANDATORY",
+            "value": 19.83,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{pump,1}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Electricity of the Selexol circulation pump 1"
+        },
+        {
+            "var_name": "circpump2",
+            "type": "LITERATURE",
+            "full_name": "Solvent pump 2",
+            "user_grade": "MANDATORY",
+            "value": 292.23,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{pump,2}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Electricity of the Selexol circulation pump 2, back to the absorber pressure"
+        },
+        {
+            "var_name": "co2comp1",
+            "type": "LITERATURE",
+            "full_name": "CO2 compressor 1",
+            "user_grade": "MANDATORY",
+            "value": 124.45,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{CO_2,1}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Electricity of CO2 compressor stage 1"
+        },
+        {
+            "var_name": "co2comp2",
+            "type": "LITERATURE",
+            "full_name": "CO2 compressor 2",
+            "user_grade": "MANDATORY",
+            "value": 128.94,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{CO_2,2}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Electricity of CO2 compressor stage 2"
+        },
+        {
+            "var_name": "co2comp3",
+            "type": "LITERATURE",
+            "full_name": "CO2 compressor 3",
+            "user_grade": "MANDATORY",
+            "value": 128.79,
+            "physical_unit": "kW",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{CO_2,3}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Electricity of CO2 compressor stage 3"
+        },
+        {
+            "var_name": "co2captured",
+            "type": "LITERATURE",
+            "full_name": "CO2 removed",
+            "user_grade": "MANDATORY",
+            "value": 8281.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{CO_2}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "CO2 removed from the syngas"
+        },
+        {
+            "var_name": "co2captured_molf",
+            "type": "LITERATURE",
+            "full_name": "CO2 removed (molar)",
+            "user_grade": "MANDATORY",
+            "value": 193.8,
+            "physical_unit": "kmol/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot n_{CO_2}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Molar flow of the removed CO2 stream: 95.6 mol% CO2, 1 bar, 35 °C"
+        },
+        {
+            "var_name": "nonpurifsyngasdry",
+            "type": "LITERATURE",
+            "full_name": "Raw syngas",
+            "user_grade": "MANDATORY",
+            "value": 19849.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{syn,raw}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Dry syngas before the CO2 removal: 22.8 % CO2, 18.0 % CO, 58.4 % H2, 0.5 % CH4 (molar)"
+        },
+        {
+            "var_name": "nonpurifsyngasdry_molf",
+            "type": "LITERATURE",
+            "full_name": "Raw syngas (molar)",
+            "user_grade": "MANDATORY",
+            "value": 1210.0,
+            "physical_unit": "kmol/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot n_{syn,raw}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Molar flow of the dry syngas before the CO2 removal"
+        },
+        {
+            "var_name": "purifsyngasdry",
+            "type": "LITERATURE",
+            "full_name": "Purified syngas",
+            "user_grade": "MANDATORY",
+            "value": 11568.0,
+            "physical_unit": "kg/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot m_{syn,pur}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Dry syngas after the CO2 removal: 8.9 % CO2, 21.2 % CO, 69.2 % H2, 0.06 % CH4 (molar)"
+        },
+        {
+            "var_name": "purifsyngasdry_molf",
+            "type": "LITERATURE",
+            "full_name": "Purified syngas (molar)",
+            "user_grade": "MANDATORY",
+            "value": 1016.0,
+            "physical_unit": "kmol/h",
+            "formula": null,
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot n_{syn,pur}$",
+            "reference": "Aspen Plus model, via CO2_Removal_Selexol_ET.lua",
+            "description": "Molar flow of the dry syngas after the CO2 removal"
+        },
+        {
+            "var_name": "e_demand",
+            "type": "CALCULATED",
+            "full_name": "Electricity demand",
+            "user_grade": "MANDATORY",
+            "value": 302.6,
+            "physical_unit": "kW",
+            "formula": "recyclcomp+expander1+expander2+expander3+expander4+circpump1+circpump2+co2comp1+co2comp2+co2comp3",
+            "min_bound": null,
+            "max_bound": null,
+            "latex_syntax": "$\\dot W_{net}$",
+            "reference": "CO2_Removal_Selexol_ET.lua",
+            "description": "Net electricity: compressors and pumps minus the power recovered by the expanders; positive, since the expanders do not cover the demand"
+        }
+    ],
+    "units": [
+        {
+            "unit_description": "Absorption of the CO2 of the raw syngas in Selexol at high pressure, flash regeneration of the solvent with the flash gas recycled to the absorber, and compression of the released CO2 in three intercooled stages. It removes 8,281 kg/h of CO2 (95.6 mol%) from 19,849 kg/h of syngas, for 303 kW of net electricity. The unit runs at its reference size (Fmin = Fmax = 1).",
+            "unit_info": {
+                "unit_name": "CO2_Purification",
+                "full_name": "Selexol CO2 removal",
+                "unit_type": "process",
+                "minimum_capacity_multiplier": {
+                    "value": 1.0,
+                    "formula": null,
+                    "unit": "-"
+                },
+                "maximum_capacity_multiplier": {
+                    "value": 1.0,
+                    "formula": null,
+                    "unit": "-"
+                }
+            },
+            "connectors_description": "The unit takes the raw syngas and electricity, and delivers the purified syngas and the CO2.",
+            "connectors": [
+                {
+                    "name": "RAW_SYNGAS",
+                    "full_name": "Raw syngas",
+                    "scope": "GLOBAL",
+                    "type": "RAW MATERIAL",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 19849.0,
+                        "formula": "=nonpurifsyngasdry",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[0.611],CO[0.307],H2[0.072],CH4[0.005]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Dry syngas from the gasifier (layer Raw_Syngas)"
+                },
+                {
+                    "name": "ELECTRICITY",
+                    "full_name": "Electricity",
+                    "scope": "GLOBAL",
+                    "type": "ELECTRICITY",
+                    "direction": "IN",
+                    "flow": {
+                        "value": 302.6,
+                        "formula": "=e_demand",
+                        "unit": "kW"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "Net electricity of the compressors and pumps, less the expanders (layer Elec)"
+                },
+                {
+                    "name": "PURE_SYNGAS",
+                    "full_name": "Purified syngas",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 11568.0,
+                        "formula": "=purifsyngasdry",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[0.343],CO[0.520],H2[0.122],CH4[0.008]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "Yes",
+                    "description": "Syngas after the CO2 removal (layer Pure_Syngas)"
+                },
+                {
+                    "name": "CO2",
+                    "full_name": "Removed CO2",
+                    "scope": "GLOBAL",
+                    "type": "PRODUCT",
+                    "direction": "OUT",
+                    "flow": {
+                        "value": 8281.0,
+                        "formula": "=co2captured",
+                        "unit": "kg/h"
+                    },
+                    "temperature": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "pressure": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "enthalpy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "entropy": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "vapor_fraction": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "phase": {
+                        "value": "(V)",
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "composition": {
+                        "value": "CO2[1]",
+                        "formula": null,
+                        "unit": "MASSFRAC"
+                    },
+                    "method": "-",
+                    "reference_stream": "No",
+                    "description": "CO2 removed from the syngas, 95.6 mol%, 1 bar and 35 °C before the compression (layer CO2)"
+                }
+            ],
+            "heat_streams_description": "The recycle cooler and the CO2 intercoolers are hot streams; the adjustment of the solvent temperature is a small cold stream.",
+            "heat_streams": [
+                {
+                    "name": "recycled_gas",
+                    "full_name": "Recycled gas cooling",
+                    "description": "Cooling of the flash gas recycled to the absorber, from 76 to 25 °C",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 76.0,
+                        "formula": "=purifsyn_h4_ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 25.0,
+                        "formula": "=purifsyn_h4_to",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": -2.91,
+                        "formula": "=purifsyn_h4_ho",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_gas",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "interstage1",
+                    "full_name": "CO2 intercooler 1",
+                    "description": "Cooling of the CO2 after compressor stage 1",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 84.0,
+                        "formula": "=purifsyn_h5_ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 35.0,
+                        "formula": "=purifsyn_h5_to",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": -102.2,
+                        "formula": "=purifsyn_h5_ho",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_gas",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "interstage2",
+                    "full_name": "CO2 intercooler 2",
+                    "description": "Cooling of the CO2 after compressor stage 2",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 97.0,
+                        "formula": "=purifsyn_h6_ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 35.0,
+                        "formula": "=purifsyn_h6_to",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": -129.4,
+                        "formula": "=purifsyn_h6_ho",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_gas",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "interstage3",
+                    "full_name": "CO2 intercooler 3",
+                    "description": "Cooling of the CO2 after compressor stage 3",
+                    "type": "Hot",
+                    "inlet_temperature": {
+                        "value": 97.0,
+                        "formula": "=purifsyn_h7_ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 35.0,
+                        "formula": "=purifsyn_h7_to",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": -129.8,
+                        "formula": "=purifsyn_h7_ho",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 8.0,
+                        "formula": "=dtmin_gas",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                },
+                {
+                    "name": "solexol_T_correction",
+                    "full_name": "Selexol temperature adjustment",
+                    "description": "Heating of the recirculated Selexol back to 25 °C before the absorber",
+                    "type": "Cold",
+                    "inlet_temperature": {
+                        "value": 24.6,
+                        "formula": "=purifsyn_c5_ti",
+                        "unit": "°C"
+                    },
+                    "outlet_temperature": {
+                        "value": 25.0,
+                        "formula": "=purifsyn_c5_to",
+                        "unit": "°C"
+                    },
+                    "inlet_enthalpy": {
+                        "value": 0.0,
+                        "formula": null,
+                        "unit": "kW"
+                    },
+                    "outlet_enthalpy": {
+                        "value": 73.67,
+                        "formula": "=purifsyn_c5_ho",
+                        "unit": "kW"
+                    },
+                    "spec_heat_cap": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "mass_flow": {
+                        "value": null,
+                        "formula": null,
+                        "unit": "-"
+                    },
+                    "dtmin": {
+                        "value": 5.0,
+                        "formula": "=dtmin_liq",
+                        "unit": "K"
+                    },
+                    "heat_transfer_coef": {
+                        "value": 1.0,
+                        "formula": null,
+                        "unit": "kW/m2K"
+                    },
+                    "heat_cascade": "DEFAULT",
+                    "reference_stream": "No"
+                }
+            ],
+            "equipments_description": "The OSMOSE file gives no investment cost.",
+            "equipments": [],
+            "operating_cost_description": "",
+            "operating_cost": {
+                "fixed_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/year"
+                },
+                "variable_operating_cost": {
+                    "value": 0,
+                    "formula": null,
+                    "unit": "EUR/h"
+                }
+            }
+        }
+    ],
+    "custom_constraints": [
+        {
+            "name": "",
+            "equation": "",
+            "type": ""
+        }
+    ]
+}

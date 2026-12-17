@@ -1,0 +1,65 @@
+# Vacuum pressure swing adsorption {.unnumbered}
+
+{{< model-viewer JSON/VPSA_capture.json view="card" >}}
+
+## Description
+
+In vacuum pressure swing adsorption (VPSA), the flue gas flows at slightly above atmospheric pressure through beds of a solid adsorbent, such as a zeolite or an activated carbon, that holds the CO~2~ more strongly than the nitrogen. Once a bed is saturated, it is switched off line and evacuated by a vacuum pump, which releases the CO~2~; several beds work in turn so that the flow is continuous. The process needs no heat: its energy demand is the electricity of the blowers and vacuum pumps.
+
+The model is a black box of a post-combustion VPSA capture unit. Per 1,000 kg/h of CO~2~ in the flue gas, it captures 90 %, 900 kg/h, and takes 145 kW of electricity, 0.145 kWh per kg of CO~2~ in the flue gas, in the range of 131 to 185 kWh/t noted in the OSMOSE file.
+
+## Key figures
+
+Flows of the unit at its reference size. The scale factor *f* multiplies every flow on this page, as the optimization does with the unit's size. The unit has no heat streams.
+
+{{< model-viewer JSON/VPSA_capture.json view="summary" >}}
+
+### Flows
+
+{{< model-viewer JSON/VPSA_capture.json view="flows" >}}
+
+## Model
+
+Throughout this page, names written like `elec_demand` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+
+**Capture and energy.** The capture efficiency, `cap_eff`, 90 %, splits the CO~2~ in the flue gas, `co2_removal`, into the captured flow, `co2_seq`, and the CO~2~ released, `co2_rel`. The electricity demand, `elec_demand`, is the specific consumption, `elec_spec`, times the CO~2~ in the flue gas: 145 kW, or 0.161 kWh per kg of CO~2~ captured.
+
+**Investment cost.** The OSMOSE file takes an annualized capital cost of 13.32 USD per tonne of CO~2~ captured, `VPSA_cost`, for a plant treating 568 kg/s of flue gas. Over 8,760 h/year, it gives `VPSA_inv`, 105,015 USD/year at the reference size.
+
+{{< model-viewer JSON/VPSA_capture.json view="equations" >}}
+
+### Using the model
+
+The unit is a utility sized from 0 to 10^8^ times its reference flow, and enters the problem only when the parameter `add_VPSA` is 1; it is 0 by default. The plant it serves must put its CO~2~ on the `CO2inFlueGas` layer, as the [glass](../../../3-IndustrialProcesses/HeavyIndustry/Glass/index.qmd) model does. The [cement](../../../3-IndustrialProcesses/HeavyIndustry/Cement/index.qmd) model keeps its own layer, `CO2_in_flue_gas`, because it also carries the moisture evaporated in the raw mill. The [Polaris membrane model](../Membranes/index.qmd) takes it. The captured CO~2~ leaves on the `CO2` layer, from which the models of [CO~2~ injection](../CO2injection/index.qmd) take it; the CO~2~ not captured is released on `EnvCO2Em`, and the electricity comes from the `Elec` layer.
+
+### Modelling choices
+
+**Investment cost.** `VPSA_inv` is already an annualized cost, in US dollars, and it is used as such for the investment of the unit. The file also computes an annualization factor, `Annuity`, over `Number_year_ws` = 40 years at 6 %, which is not used; it was meant for an earlier cost of 1,350 USD per kW of electricity, left commented out in the file. The comment of the file gives 13.2 USD/t, the value used is 13.32 USD/t.
+
+**Layers.** The layers of the OSMOSE file were renamed to those of the other capture models: `Flue_gas` to `CO2inFlueGas`, `Captured_CO2` to `CO2`, `scope_1` to `EnvCO2Em` and `Electricity` to `Elec`.
+
+**Header.** The OSMOSE file gives no authors or references, and its title, "Vapor swing absorption CO2 capture", does not match the technology, which is an adsorption process.
+
+## Variables
+
+{{< model-viewer JSON/VPSA_capture.json view="variables" >}}
+
+## Units and connectors
+
+{{< model-viewer JSON/VPSA_capture.json view="unit" >}}
+
+## Heat integration
+
+The unit has no heat streams: the adsorption and the desorption are driven by pressure, with electricity.
+
+## Supplementary material
+
+| File | Content |
+|:--|:--|
+| [VPSA_capture.lua](Osmoses/VPSA_capture.lua) | OSMOSE (Lua) implementation of the model |
+| [VPSA_capture.json](JSON/VPSA_capture.json) | Model description in the Task XXIV JSON format |
+| [Syngas purification by common solvents](https://doi.org/10.1016/B978-0-323-91877-0.00018-0) | Book chapter on CO~2~ removal from gases (Flórez-Orrego et al., 2023) |
+
+## References
+
+{{< model-viewer JSON/VPSA_capture.json view="references" >}}
