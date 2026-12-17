@@ -32,7 +32,9 @@ Flows and duties of each unit of the central plant. Choose the unit in the list;
 
 ## Model
 
-Throughout this page, names written like `HP_COP` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+Throughout this page, names written like `HP_COP` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines. @fig-co2network shows the network.
+
+![CO~2~ district energy network: the central plant balances the vapour and liquid lines with groundwater; space heating and domestic hot water take vapour and return liquid, refrigeration and air conditioning take liquid and return vapour. Click to enlarge.](Figures/CO2network.svg){#fig-co2network .lightbox width=100% mv-src="JSON/CO2_network_CP.json"}
 
 **Network.** The liquid line is at `T_CO2_13`, 13 °C, and 51 bar, the vapour line at `T_CO2_15`, 15 °C, and 50 bar. Evaporating 1 kg/s of liquid into vapour takes 186.4 kW, `HP_Qc`, from the enthalpies of CoolProp.
 
@@ -114,8 +116,9 @@ A heat exchanger evaporates 1 kg/s of network liquid from 13 to 15 °C, which co
 | [CO2_network_DHW_ET.lua](Osmoses/CO2_network_DHW_ET.lua), [CO2_network_DHW.json](JSON/CO2_network_DHW.json) | Domestic hot water heat pump |
 | [CO2_network_REF_ET.lua](Osmoses/CO2_network_REF_ET.lua), [CO2_network_REF.json](JSON/CO2_network_REF.json) | Refrigeration unit |
 | [CO2_network_AC_ET.lua](Osmoses/CO2_network_AC_ET.lua), [CO2_network_AC.json](JSON/CO2_network_AC.json) | Air conditioning heat exchanger |
+| [CO2network.svg](Figures/CO2network.svg), [CO2network.drawio](Figures/CO2network.drawio) | Diagram of the CO~2~ network, and its editable source |
 
-: OSMOSE (Lua) implementations and Task XXIV JSON descriptions of the CO~2~ network models. {.striped}
+: OSMOSE (Lua) implementations and Task XXIV JSON descriptions of the CO~2~ network models, and the diagram of the network. {.striped}
 
 ## References
 

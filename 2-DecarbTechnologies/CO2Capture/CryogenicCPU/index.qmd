@@ -6,7 +6,7 @@
 
 Cryogenic capture separates the CO~2~ of a flue gas by cooling it until the CO~2~ desublimates as a solid, at about −100 °C for a flue gas at atmospheric pressure, while the nitrogen and oxygen stay in the gas. In the dynamically operated packed beds of Tuinier et al. (2011), the flue gas flows through a bed of packing cooled beforehand by a refrigerant: water and then CO~2~ freeze on the cold packing, and the CO~2~ is recovered by warming the bed, which is then cooled again for the next cycle. The process needs no solvent and gives a very pure CO~2~, but its whole energy demand is refrigeration, supplied by electricity. The technology is still under development.
 
-The model, by Dareen Dardor and Daniel Flórez-Orrego (EPFL IPESE), is a black box of a post-combustion capture plant with cryogenic packed beds, used in the assessment of carbon capture, use and storage pathways for secondary aluminium production of Dardor et al. (2026). Per 1,000 kg/h of CO~2~ in the flue gas, it captures 99 %, 990 kg/h, at 99.99 % purity by mass, and takes 990 kW of electricity.
+The model, by Daniel Flórez-Orrego (EPFL IPESE), is a black box of a post-combustion capture plant with cryogenic packed beds, used in the assessment of carbon capture, use and storage pathways for secondary aluminium production of Dardor et al. (2026). Per 1,000 kg/h of CO~2~ in the flue gas, it captures 99 %, 990 kg/h, at 99.99 % purity by mass, and takes 990 kW of electricity.
 
 ## Key figures
 
@@ -20,7 +20,9 @@ Flows of the unit at its reference size. The scale factor *f* multiplies every f
 
 ## Model
 
-Throughout this page, names written like `PowerCons` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+Throughout this page, names written like `PowerCons` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines. @fig-cryo shows the unit.
+
+![Cryogenic capture in packed beds: a bed cooled by the refrigerant, on whose packing the CO~2~ freezes, and a bed warmed to release it, switched in turn. Click to enlarge.](Figures/CryoCapture.svg){#fig-cryo .lightbox width=70% mv-src="JSON/CCSUnitCryo.json"}
 
 **Capture and energy.** The capture efficiency, `captureEfficiency`, 99 %, splits the CO~2~ in the flue gas, `CO2intake_ref_LOAD`, into the captured flow, `CO2fuelCaptured_ref_LOAD`, and the CO~2~ released, `CO2fuelReleased_ref_LOAD`. The packed beds need 1.8 MJ of refrigeration per kg of CO~2~ (Tuinier et al., 2011), which the model takes as 3.6 MJ, 1 kWh, of electricity per kg of CO~2~ captured, `SpecPowerCons`: 990 kW for `PowerCons`.
 
@@ -56,6 +58,8 @@ The unit has no heat streams: its refrigeration is counted as electricity.
 |:--|:--|
 | [CCSUnitCryo_ET.lua](Osmoses/CCSUnitCryo_ET.lua) | OSMOSE (Lua) implementation of the model |
 | [CCSUnitCryo.json](JSON/CCSUnitCryo.json) | Model description in the Task XXIV JSON format |
+| [CryoCapture.svg](Figures/CryoCapture.svg) | Diagram of the cryogenic capture unit |
+| [CryoCapture.drawio](Figures/CryoCapture.drawio) | Editable diagram of the cryogenic capture unit |
 
 ## References
 

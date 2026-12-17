@@ -38,7 +38,9 @@ Minimum utility requirements of the unit on its own, from its heat streams. The 
 
 ## Model
 
-Throughout this page, names written like `Q_demand` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+Throughout this page, names written like `Q_demand` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines. @fig-oxyfurnace shows the furnace.
+
+![Oxy-fuel furnace: preheating of the oxygen, radiant heat to the process, convective heat recovery, and condensation of the water from the flue gas, which leaves the CO~2~ to capture; the hot gas that escapes from the furnace carries CO~2~ that is emitted. Click to enlarge.](Figures/OxyFurnace.svg){#fig-oxyfurnace .lightbox width=85% mv-src="JSON/FurnacePrehNGOxy.json"}
 
 **Fuel and losses.** The furnace delivers a useful heat, `Furnace_natGas_LOAD`, 1,000 kW at its reference size. Part of the heat of the fuel is lost through the walls, `walllossfactor`, and with the hot gas that escapes from the furnace, `hotgasescfactor`, 10 % each; the fuel demand, `Q_demand`, is the useful heat divided by what is left, 1,250 kW of natural gas, and the losses, `Furnace_natGas_WALL` and `Furnace_natGas_ESC`, are 125 kW each.
 
@@ -156,6 +158,13 @@ The OSMOSE (Lua) implementation of each furnace, and its description in the Task
 | Ingot preheaters | [FurnacePrehNGOxyPreheater_ET.lua](Osmoses/FurnacePrehNGOxyPreheater_ET.lua), [JSON](JSON/FurnacePrehNGOxyPreheater.json) | [FurnacePrehSyngOxyPreheater_ET.lua](Osmoses/FurnacePrehSyngOxyPreheater_ET.lua), [JSON](JSON/FurnacePrehSyngOxyPreheater.json) |
 
 : Files of the oxy-fuel furnace models. {.striped}
+
+| File | Content |
+|:--|:--|
+| [OxyFurnace.svg](Figures/OxyFurnace.svg) | Diagram of the oxy-fuel furnace |
+| [OxyFurnace.drawio](Figures/OxyFurnace.drawio) | Editable diagram of the oxy-fuel furnace |
+
+: Diagram of the furnace. {.striped}
 
 ## References
 

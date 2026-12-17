@@ -35,7 +35,9 @@ Minimum utility requirements of each unit on its own, from its heat streams. Cho
 
 ## Model
 
-Throughout this page, names written like `Serpentine_mass` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+Throughout this page, names written like `Serpentine_mass` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines. @fig-mineralisation shows the process.
+
+![CO~2~ mineralization with serpentine: compression of the CO~2~, grinding of the serpentine and removal of the magnetite, heat activation at 600 °C, slurry with NaCl and NaHCO~3~, preheating, carbonation at 155 °C, separation and cooling of the products. Click to enlarge.](Figures/Mineralisation.svg){#fig-mineralisation .lightbox width=100% mv-src="JSON/CO2_Mineralisation.json" mv-links="RQ=RQ"}
 
 **CO~2~ compression.** The compression of the CO~2~ comes from an Aspen Plus model of a four-stage compressor for 2.418 t/h of CO~2~ (`FG_M`), 382.5 kW (`MC_W`): 158.2 kWh per tonne (`MCW`). Its intercoolers release 135.5 kWh/t, from 114 to 281 °C down to 95 to 144 °C, hot enough for the preheating of the slurry.
 
@@ -97,6 +99,8 @@ The chain needs heat for the activation of the serpentine, up to 600 °C, and fo
 | [CCS_Serp_ET.lua](Osmoses/CCS_Serp_ET.lua) | OSMOSE (Lua) implementation of the carbonation reactor and the cooling of its products |
 | [CCS_Minerals_ET.lua](Osmoses/CCS_Minerals_ET.lua) | OSMOSE (Lua) implementation of the markets of raw materials and products |
 | [CO2_Mineralisation.json](JSON/CO2_Mineralisation.json) | Model description of the three files in the Task XXIV JSON format |
+| [Mineralisation.svg](Figures/Mineralisation.svg) | Diagram of the mineralization process |
+| [Mineralisation.drawio](Figures/Mineralisation.drawio) | Editable diagram of the mineralization process |
 
 ## References
 

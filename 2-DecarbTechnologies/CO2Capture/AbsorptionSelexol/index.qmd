@@ -20,7 +20,9 @@ Minimum utility requirements of the unit on its own, from its heat streams.
 
 ## Model
 
-Throughout this page, names written like `e_demand` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+Throughout this page, names written like `e_demand` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines. @fig-selexol shows the unit; the OSMOSE file does not give the number of flash drums, and the figure draws two.
+
+![Selexol unit: absorber, flash regeneration of the solvent through hydraulic expanders, with the gas of the first flash recycled to the absorber, circulation of the lean solvent, and compression of the CO~2~ in three stages. Click to enlarge.](Figures/Selexol.svg){#fig-selexol .lightbox width=100% mv-src="JSON/CO2_Removal_Selexol.json"}
 
 **Mass balance.** The flows come from the Aspen Plus model: the raw syngas, `nonpurifsyngasdry`, 19,849 kg/h or 1,210 kmol/h (58.4 mol% H~2~, 18.0 % CO, 22.8 % CO~2~, 0.5 % CH~4~), is split into the purified syngas, `purifsyngasdry`, 11,568 kg/h or 1,016 kmol/h (69.2 mol% H~2~, 21.2 % CO, 8.9 % CO~2~), and the removed CO~2~, `co2captured`, 8,281 kg/h or 193.8 kmol/h.
 
@@ -70,6 +72,8 @@ The heat released comes from the intercoolers of the three-stage CO~2~ compresso
 |:--|:--|
 | [CO2_Removal_Selexol_ET.lua](Osmoses/CO2_Removal_Selexol_ET.lua) | OSMOSE (Lua) implementation of the model |
 | [CO2_Removal_Selexol.json](JSON/CO2_Removal_Selexol.json) | Model description in the Task XXIV JSON format |
+| [Selexol.svg](Figures/Selexol.svg) | Diagram of the Selexol unit |
+| [Selexol.drawio](Figures/Selexol.drawio) | Editable diagram of the Selexol unit |
 | [Syngas purification by common solvents](https://doi.org/10.1016/B978-0-323-91877-0.00018-0) | Book chapter on the removal of CO~2~ from syngas with chemical and physical solvents (Flórez-Orrego et al., 2023) |
 
 ## References

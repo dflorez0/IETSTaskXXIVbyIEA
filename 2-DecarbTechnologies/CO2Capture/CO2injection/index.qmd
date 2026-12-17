@@ -30,7 +30,9 @@ Flows of the unit at its reference size, 1 kg/h of CO~2~. The scale factor *f* m
 
 ## Model
 
-Throughout this page, names written like `spec_work_kwh` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+Throughout this page, names written like `spec_work_kwh` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines. @fig-co2inject shows the unit.
+
+![Intercooled compression of the CO~2~ to 150 bar and its injection into a storage formation. Click to enlarge.](Figures/CO2inject.svg){#fig-co2inject .lightbox width=60% mv-src="JSON/CO2_inject.json"}
 
 **Compression work.** The specific work, `spec_work_kwh`, is the isothermal work of an ideal gas, *R* *T* ln(`P_out`/`P_in`), with the gas constant of CO~2~, `R_CO2`, at `T_in` = 300 K, divided by the efficiency of the compressor, `eff_comp`, 75 %: 0.105 kWh per kg of CO~2~ compressed from 1 to 150 bar. It is taken from the `Elec` layer per kg/h of CO~2~.
 
@@ -62,13 +64,17 @@ None of the three models has heat streams: their intercooling streams are commen
 
 ## CarbFix {#carbfix}
 
-The CarbFix model, with Dareen Dardor as contributor, adds the transport of the CO~2~ to a basalt formation and its injection dissolved in water. The CO~2~ is compressed to 150 bar as in the compression model, and carried over 150 km, the distance assumed from the capture site to the basalt formations of the CarbFix Mineral Storage Atlas. With a pressure drop of 0.6 bar/km, the pipeline is recompressed from 85 to 125 bar on the way, which takes 0.0049 kWh/kg (Aspen Plus), so that its pressure stays above 75 bar. Pumping the water in which the CO~2~ is dissolved to 25 bar takes 0.075 kWh/kg, the average of the CarbFix process. The electricity demand, `Spec_work_carbfix`, is 0.185 kWh per kg of CO~2~. The transport costs 10 EUR per tonne of CO~2~ in 2017 (Rubin et al., 2021), brought to 2020 with the CEPCI, 92.0 EUR/year per kg/h; it is added to the variable investment of the compressor, `Cinv2_comp`, in `Cinv2_carbfix`. In the OSMOSE file, the unit of `Spec_work_carbfix` is written 'Eur/y', but the variable is an electricity demand in kWh/kg.
+The CarbFix model, with Dareen Dardor as contributor, adds the transport of the CO~2~ to a basalt formation and its injection dissolved in water. The CO~2~ is compressed to 150 bar as in the compression model, and carried over 150 km, the distance assumed from the capture site to the basalt formations of the CarbFix Mineral Storage Atlas. With a pressure drop of 0.6 bar/km, the pipeline is recompressed from 85 to 125 bar on the way, which takes 0.0049 kWh/kg (Aspen Plus), so that its pressure stays above 75 bar. Pumping the water in which the CO~2~ is dissolved to 25 bar takes 0.075 kWh/kg, the average of the CarbFix process. The electricity demand, `Spec_work_carbfix`, is 0.185 kWh per kg of CO~2~. The transport costs 10 EUR per tonne of CO~2~ in 2017 (Rubin et al., 2021), brought to 2020 with the CEPCI, 92.0 EUR/year per kg/h; it is added to the variable investment of the compressor, `Cinv2_comp`, in `Cinv2_carbfix`. In the OSMOSE file, the unit of `Spec_work_carbfix` is written 'Eur/y', but the variable is an electricity demand in kWh/kg. @fig-carbfix shows the chain.
+
+![CarbFix: compression to 150 bar, 150 km of pipeline with recompression, and injection of the CO~2~ dissolved in water into basalt. Click to enlarge.](Figures/CarbFix.svg){#fig-carbfix .lightbox width=85% mv-src="JSON/CO2_inject_carbfix.json"}
 
 {{< model-viewer JSON/CO2_inject_carbfix.json >}}
 
 ## Aspen Plus {#aspen}
 
-The third model computes the compression of the CO~2~ to 200 bar and its pumping to 250 bar with an Aspen Plus model, `GasesCompInterc.bkp`, which OSMOSE runs. The inlet pressure, temperature (40 °C) and flow, the outlet pressures and the efficiency of the compressor (80 %) are written to the Aspen Plus model, and the power of the compressor and of the pump, the intercooling and cooler duties and the discharge temperature are read back: in the JSON description, their formulas are the paths of the Aspen Plus variables (`<<` written, `>>` read), and their values are left blank. The compressor cost is linearized between 10,000 and 20,000 kg/h, and a maintenance cost, `Cop2_comp`, of 5 % of the annualized variable investment, `Cinv2_comp`, is added to the operating cost. The Aspen Plus file is not in the folder; contact the authors for it.
+The third model computes the compression of the CO~2~ to 200 bar and its pumping to 250 bar with an Aspen Plus model, `GasesCompInterc.bkp`, which OSMOSE runs. The inlet pressure, temperature (40 °C) and flow, the outlet pressures and the efficiency of the compressor (80 %) are written to the Aspen Plus model, and the power of the compressor and of the pump, the intercooling and cooler duties and the discharge temperature are read back: in the JSON description, their formulas are the paths of the Aspen Plus variables (`<<` written, `>>` read), and their values are left blank. The compressor cost is linearized between 10,000 and 20,000 kg/h, and a maintenance cost, `Cop2_comp`, of 5 % of the annualized variable investment, `Cinv2_comp`, is added to the operating cost. The Aspen Plus file is not in the folder; contact the authors for it. @fig-co2injectaspen shows the unit.
+
+![Aspen Plus model: intercooled compression of the CO~2~ to 200 bar, cooler, and pump to 250 bar. Click to enlarge.](Figures/CO2injectAspen.svg){#fig-co2injectaspen .lightbox width=70% mv-src="JSON/CO2_inject_Aspen.json"}
 
 {{< model-viewer JSON/CO2_inject_Aspen.json >}}
 
@@ -82,6 +88,12 @@ The third model computes the compression of the CO~2~ to 200 bar and its pumping
 | [CO2_inject_carbfix.json](JSON/CO2_inject_carbfix.json) | CarbFix model description in the Task XXIV JSON format |
 | [CO2_inject_Aspen_ET.lua](Osmoses/CO2_inject_Aspen_ET.lua) | OSMOSE (Lua) implementation of the Aspen Plus model |
 | [CO2_inject_Aspen.json](JSON/CO2_inject_Aspen.json) | Aspen Plus model description in the Task XXIV JSON format |
+| [CO2inject.svg](Figures/CO2inject.svg) | Diagram of the compression and injection |
+| [CO2inject.drawio](Figures/CO2inject.drawio) | Editable diagram of the compression and injection |
+| [CarbFix.svg](Figures/CarbFix.svg) | Diagram of the CarbFix chain |
+| [CarbFix.drawio](Figures/CarbFix.drawio) | Editable diagram of the CarbFix chain |
+| [CO2injectAspen.svg](Figures/CO2injectAspen.svg) | Diagram of the Aspen Plus compression and pumping |
+| [CO2injectAspen.drawio](Figures/CO2injectAspen.drawio) | Editable diagram of the Aspen Plus compression and pumping |
 
 ## References
 

@@ -20,7 +20,9 @@ Flows of the unit at its reference size. The scale factor *f* multiplies every f
 
 ## Model
 
-Throughout this page, names written like `elec_demand` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+Throughout this page, names written like `elec_demand` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines. @fig-vpsa shows the unit.
+
+![VPSA unit: blower, a bed in adsorption and a bed under vacuum, switched in turn, and vacuum pump. Click to enlarge.](Figures/VPSA.svg){#fig-vpsa .lightbox width=65% mv-src="JSON/VPSA_capture.json"}
 
 **Capture and energy.** The capture efficiency, `cap_eff`, 90 %, splits the CO~2~ in the flue gas, `co2_removal`, into the captured flow, `co2_seq`, and the CO~2~ released, `co2_rel`. The electricity demand, `elec_demand`, is the specific consumption, `elec_spec`, times the CO~2~ in the flue gas: 145 kW, or 0.161 kWh per kg of CO~2~ captured.
 
@@ -58,6 +60,8 @@ The unit has no heat streams: the adsorption and the desorption are driven by pr
 |:--|:--|
 | [VPSA_capture.lua](Osmoses/VPSA_capture.lua) | OSMOSE (Lua) implementation of the model |
 | [VPSA_capture.json](JSON/VPSA_capture.json) | Model description in the Task XXIV JSON format |
+| [VPSA.svg](Figures/VPSA.svg) | Diagram of the VPSA unit |
+| [VPSA.drawio](Figures/VPSA.drawio) | Editable diagram of the VPSA unit |
 | [Syngas purification by common solvents](https://doi.org/10.1016/B978-0-323-91877-0.00018-0) | Book chapter on CO~2~ removal from gases (Flórez-Orrego et al., 2023) |
 
 ## References

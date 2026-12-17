@@ -27,7 +27,9 @@ Flows and duties of the unit at its reference size. The scale factor *f* multipl
 
 ## Model
 
-Throughout this page, names written like `HeatCons` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+Throughout this page, names written like `HeatCons` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines. @fig-dac shows the plant.
+
+![Direct air capture plant: fans, amine sorbent filters regenerated at 100 °C, vacuum pump and cooling of the CO~2~. Click to enlarge.](Figures/DAC.svg){#fig-dac .lightbox width=70% mv-src="JSON/CCSUnitDAC.json"}
 
 **Energy.** The specific heat, `SpecHeatCons`, 6 MJ/kg, and electricity, `SpecPowerCons`, 0.25 kWh/kg, of the DAC plant come from the literature cited in the OSMOSE file (Sievert et al., 2024; Young et al., 2023; Gutsch and Leker, 2024; Fasihi et al., 2019; Beuttler et al., 2019; Bernal et al., 2018). With the capture efficiency, `captureEfficiency`, set to 1, as the plant has no stack, they give the regeneration heat, `HeatCons`, 1,666.7 kW at `T_regen` = 100 °C, and the electricity demand, `PowerCons`, 250 kW. The CO~2~ released by the sorbent is cooled from 100 to 25 °C with an average heat capacity, `Cp_CO2`, of 0.8825 kJ/(kg·K): 18.4 kW.
 
@@ -75,6 +77,8 @@ In the second version, the regeneration heat comes free of charge from a nearby 
 | [CCSUnitDAC.json](JSON/CCSUnitDAC.json) | DAC model description in the Task XXIV JSON format |
 | [CCSUnitDACGeoPP_ET.lua](Osmoses/CCSUnitDACGeoPP_ET.lua) | OSMOSE (Lua) implementation of the DAC model with geothermal heat |
 | [CCSUnitDACGeoPP.json](JSON/CCSUnitDACGeoPP.json) | DAC model with geothermal heat, in the Task XXIV JSON format |
+| [DAC.svg](Figures/DAC.svg) | Diagram of the direct air capture plant |
+| [DAC.drawio](Figures/DAC.drawio) | Editable diagram of the direct air capture plant |
 | [Syngas purification by common solvents](https://doi.org/10.1016/B978-0-323-91877-0.00018-0) | Book chapter on CO~2~ removal from gases (Flórez-Orrego et al., 2023) |
 
 ## References

@@ -25,7 +25,9 @@ Flows and duties of the unit at its reference size. The scale factor *f* multipl
 
 ## Model
 
-Throughout this page, names written like `SteamCons_MEA` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines.
+Throughout this page, names written like `SteamCons_MEA` are variables of the model: hover one for its definition, click it to go to its row in the [variables](#variables) table. The equations below are generated from the formulas of the model's JSON description, and each is tagged with the name of the variable it defines. @fig-mea shows the plant.
+
+![Amine capture plant: cooling and blower of the flue gas, absorber, lean/rich exchanger, stripper with its reboiler and condenser, and compression of the CO~2~ to 35 bar. Click to enlarge.](Figures/MEA.svg){#fig-mea .lightbox width=100% mv-src="JSON/CCS_MEA.json"}
 
 **Flue gas.** The CO~2~ flow in the flue gas, `CO2_in_refLOAD`, and its molar fraction, `xCO2`, give the molar flow of the flue gas, `F`, 0.54 kmol/s, and the yearly capture size, `YearlyCaptureSize`, 0.135 Mt/year at 8,760 h/year. The capture efficiency, `captureEfficiency`, splits the CO~2~ into the captured flow, `CO2Captured_ref`, and the CO~2~ released with the treated flue gas, `CO2NetEmission_ref`.
 
@@ -71,6 +73,8 @@ The reboiler is a cold stream at 133.5 °C, 15,185 kW. The cooling of the captur
 |:--|:--|
 | [CCS_MEA.lua](Osmoses/CCS_MEA.lua) | OSMOSE (Lua) implementation of the model |
 | [CCS_MEA.json](JSON/CCS_MEA.json) | Model description in the Task XXIV JSON format |
+| [MEA.svg](Figures/MEA.svg) | Diagram of the amine capture plant |
+| [MEA.drawio](Figures/MEA.drawio) | Editable diagram of the amine capture plant |
 | [Syngas purification by common solvents](https://doi.org/10.1016/B978-0-323-91877-0.00018-0) | Book chapter on CO~2~ removal by chemical and physical solvents (Flórez-Orrego et al., 2023) |
 
 ## References
