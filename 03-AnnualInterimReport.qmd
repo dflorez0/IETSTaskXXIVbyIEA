@@ -11,7 +11,7 @@ The coordination of Task XXIV is funded by the Swiss Federal Office of Energy (S
   </a>
   <div class="report-info">
     <p class="report-kicker">Interim report · 31 December 2026</p>
-    <p class="report-title">IETS TCP Task XXIV by IEA</p>
+    <p class="report-title">IETS TCP Task XXIV</p>
     <p class="report-subtitle">Coordination of the Task “Process Integration for Industry Decarbonization” of the Technology Collaboration Programme (TCP) on Industrial Energy-Related Technologies and Systems (IETS)</p>
     <p class="report-authors">Daniel Flórez-Orrego, Oktay Boztas, Meire Ribeiro Domingos, Pullah Bhatnagar, Vibhu Baibhav, François Maréchal · EPFL</p>
     <p class="report-actions">
@@ -77,7 +77,7 @@ Each entry opens the report at its first page.
   </a>
   <div class="report-info">
     <p class="report-kicker">Interim report · 31 December 2025</p>
-    <p class="report-title">IETS TCP Task XXIV by IEA</p>
+    <p class="report-title">IETS TCP Task XXIV</p>
     <p class="report-subtitle">Coordination of the Task “Process Integration for Industry Decarbonization” of the Technology Collaboration Programme (TCP) on Industrial Energy-Related Technologies and Systems (IETS)</p>
     <p class="report-authors">Daniel Flórez-Orrego, Oktay Boztas, Meire Ribeiro Domingos, Pullah Bhatnagar, François Maréchal · EPFL</p>
     <p class="report-actions">
