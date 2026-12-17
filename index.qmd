@@ -1,10 +1,10 @@
 ---
-title: "Database of IEA Task XXIV Process Integration for Industry Decarbonization"
+title: "Database of IETS Task XXIV Process Integration for Industry Decarbonization"
 ---
 
 # About this models database {.unnumbered}
 
-This is the **Database of IEA Task XXIV Process Integration for Industry Decarbonization**, developed within the IEA Technology Collaboration Programme on Industrial Energy-Related Technologies and Systems (IETS).
+This is the **Database of IETS Task XXIV Process Integration for Industry Decarbonization**, developed within the IEA Technology Collaboration Programme on Industrial Energy-Related Technologies and Systems (IETS).
 
 It collects and documents the **ex-ante models** contributed by the Task participants — industrial processes, decarbonization technologies and energy systems — described with a common template so that they can be combined in process integration and industrial symbiosis studies.
 
@@ -31,5 +31,5 @@ The Task gathers participants from Belgium, Canada, Denmark, France, Germany, It
 ---
 
 ::: {.text-muted .small}
-Last modified: 11.12.2026
+Last modified: 17.12.2026
 :::

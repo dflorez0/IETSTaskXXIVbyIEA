@@ -1,5 +1,5 @@
-Database of IEA Task XXIV Process Integration for Industry Decarbonization
-(IETS IEA Task XXIV).
+Database of IETS Task XXIV Process Integration for Industry Decarbonization
+(IEA IETS Task XXIV).
 
 Documentation of the models contributed by the Task participants, built with
 [Quarto](https://quarto.org) as a website project.
