@@ -11,6 +11,6 @@ Technologies that capture, transport, use and store CO~2~.
 | Oxy-fuel combustion | [Oxy-fuel furnaces](OxyComb/index.qmd) | Documented |
 | CO~2~ mineralization | [CO~2~ mineralization with serpentine](CO2Mineralisation/index.qmd) | Documented |
 | CO~2~ transport and injection | [CO~2~ compression and injection](CO2injection/index.qmd) | Documented |
-| CO~2~ networks | [CO~2~ district energy networks](CO2Transportation/index.qmd) | Documented |
+
 
 : {.striped}
